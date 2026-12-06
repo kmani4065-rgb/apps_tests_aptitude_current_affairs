@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 2 - Aptitude & Current Affairs Practice Exam (50 Questions)</title>
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --primary-dark: #1557b0;
+      --success: #188038;
+      --danger: #d93025;
+      --whatsapp: #25D366;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #202124;
+      --muted: #5f6368;
+      --border: #dadce0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      padding: 24px;
+    }
+    h1 { font-size: 1.5rem; color: var(--primary); margin-bottom: 8px; }
+    h2 { font-size: 1.25rem; margin-bottom: 12px; }
+    p { margin-bottom: 12px; color: var(--muted); }
+    .hidden { display: none !important; }
+    .input-group { margin: 16px 0; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.2s;
+      margin: 6px 4px 6px 0;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-whatsapp { background: var(--whatsapp); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+
+    /* Top Bar during Exam */
+    .exam-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--bg);
+      position: sticky;
+      top: 0;
+      background: var(--card);
+      z-index: 10;
+    }
+    .timer {
+      font-weight: 700;
+      color: var(--danger);
+      background: #fce8e6;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 1.05rem;
+    }
+    .section-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+    .badge-apt { background: #e8f0fe; color: #1967d2; }
+    .badge-ca { background: #fef7e0; color: #b06000; }
+
+    /* Question Cards */
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .q-title { font-weight: 600; margin-bottom: 12px; color: var(--text); }
+    .option-label {
+      display: flex;
+      align-items: center;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .option-label:hover { background: #f1f3f4; }
+    .option-label input { margin-right: 10px; transform: scale(1.2); }
+
+    /* Score Summary & Keysheet */
+    .score-box {
+      background: #e8f0fe;
+      border-left: 5px solid var(--primary);
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      line-height: 1.8;
+    }
+    .review-item {
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+    .correct-ans { color: var(--success); font-weight: 600; }
+    .wrong-ans { color: var(--danger); font-weight: 600; }
+
+    /* Print / PDF Styling */
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { box-shadow: none; max-width: 100%; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- SCREEN 1: START SCREEN -->
+  <div id="startScreen">
+    <h1>Day 2: Aptitude & Current Affairs Test (50 Questions)</h1>
+    <p>Read the instructions carefully before starting your exam.</p>
+    <ul style="margin-left: 20px; margin-bottom: 16px; color: #3c4043;">
+      <li>Total Questions: <strong id="totalQCount">50</strong> (25 Aptitude + 25 Current Affairs)</li>
+      <li>Duration: <strong>50 Minutes</strong></li>
+      <li>Each correct answer carries <strong>1 mark</strong> (No negative marking).</li>
+    </ul>
+
+    <div class="input-group">
+      <label for="studentName">Enter Student Full Name *</label>
+      <input type="text" id="studentName" placeholder="e.g., Manikanta" required />
+    </div>
+
+    <button type="button" id="startBtn" class="btn btn-primary" onclick="startExam()">Start Test</button>
+    <p id="errorMsg" style="color: #d93025; font-size: 0.9rem; margin-top: 8px;" class="hidden">Please enter your name to start the exam.</p>
+  </div>
+
+  <!-- SCREEN 2: EXAM SCREEN -->
+  <div id="examScreen" class="hidden">
+    <div class="exam-header">
+      <div>
+        <strong id="displayStudentName">Student</strong>
+        <div style="font-size: 0.85rem; color: var(--muted);">Day 2 Practice Module • 50 Questions</div>
+      </div>
+      <div class="timer" id="timerDisplay">50:00</div>
+    </div>
+
+    <div id="questionsContainer"></div>
+
+    <button type="button" class="btn btn-success" onclick="submitExam()">Submit Exam</button>
+  </div>
+
+  <!-- SCREEN 3: RESULT & KEYSHEET SCREEN -->
+  <div id="resultScreen" class="hidden">
+    <h1>Exam Result & Answer Keysheet</h1>
+    <div class="score-box" id="scoreSummary"></div>
+
+    <div class="no-print" style="margin-bottom: 20px;">
+      <button type="button" class="btn btn-primary" onclick="downloadPDF()">Download / Save Keysheet PDF</button>
+      <button type="button" class="btn btn-whatsapp" onclick="shareWhatsApp()">Send Marks on WhatsApp</button>
+      <button type="button" class="btn btn-outline" onclick="location.reload()">Retake Test</button>
+    </div>
+
+    <h2>Detailed Answer Keysheet</h2>
+    <div id="keysheetContainer"></div>
+  </div>
+</div>
+
+<script>
+  const questions = [
+    // PART A: APTITUDE (Questions 1 to 25)
+    {
+      section: "Aptitude",
+      q: "1. What is the smallest prime number greater than 50?",
+      options: ["51", "53", "57", "59"],
+      answer: 1
+    },
+    {
+      section: "Aptitude",
+      q: "2. Find the remainder when 7^19 + 2 is divided by 6.",
+      options: ["1", "2", "3", "5"],
+      answer: 2
+    },
+    {
+      section: "Aptitude",
+      q: "3. What is the unit digit in the product (347^153) × (621^72)?",
+      options: ["1", "3", "7", "9"],
+      answer: 2
+    },
+    {
+      section: "Aptitude",
+      q: "4. The sum of two numbers is 45 and their difference is 9. What is their ratio?",
+      options: ["2 : 1", "3 : 2", "5 : 3", "4 : 3"],
+      answer: 1
+    },
+    {
+      section: "Aptitude",
+      q: "5. Find the HCF of 108, 288, and 360.",
+      options: ["18", "36", "54", "72"],
+      answer: 1
+    },
+    {
+      section: "Aptitude",
+      q: "6. Three bells toll together at intervals of 9, 12, and 15 minutes respectively. If they start tolling together, after what time will they next toll together?",
+      options: ["1.5 hours", "2 hours", "2.5 hours", "3 hours"],
+      answer: 3
+    },
+    {
+      section: "Aptitude",
+      q: "7. The average of 5 consecutive odd numbers is 27. What is the largest of these numbers?",
+      options: ["29", "31", "33", "35"],
+      answer: 1
+    },
+    {
+      section: "Aptitude",
+      q: "8. A batsman makes a score of 87 runs in the 17th inning and thus increases his average by 3. Find his average after the 17th inning.",
+      options: ["36", "39", "42", "45"],
+      answer: 1
+    },
+    {
+      section: "Aptitude",
+      q: "9. If A's salary is 25% more than B's salary, by what percentage is B's salary less than A's?",
+      options: ["15%", "20%", "25%", "30%"],
+      answer: 1
+    },
+    {
+      section: "Aptitude",
+      q: "10. In an election between two candidates, one got 55% of the total valid votes and 20% of the votes were invalid. If the total number of votes was 7500, how many valid votes did the other candidate get?",
+      options: ["2700", "2900", "3000", "3100"],
+      answer: 0
+    },
+    {
+      section: "Aptitude",
+      q: "11. A vendor bought toffees at 6 for a rupee. How many for a rupee must he sell to gain 20%?",
+      options: ["3", "4", "5", "6"],
+      answer: 2
+    },
+    {
+      section: "Aptitude",
+      q: "12. By selling an article for Rs. 450, a man loses 25%. At what price should he sell it to gain 25%?",
+      options: ["Rs. 600", "Rs. 700", "Rs. 750", "Rs. 800"],
+      answer: 2
+    },
+    {
+      section: "Aptitude",
+      q: "13. At what rate percent per annum will a sum of money triple itself in 16 years at simple interest?",
+      options: ["10%", "12.5%", "15%", "18%"],
+      answer: 1
+    },
+    {
+      section: "Aptitude",
+      q: "14. The difference between compound interest and simple interest on Rs. 5,000 for 2 years at 8% per annum is:",
+      options: ["Rs. 24", "Rs. 32", "Rs. 40", "Rs. 48"],
+      answer: 1
+    },
+    {
+      section: "Aptitude",
+      q: "15. A and B together can complete a piece of work in 12 days, while A alone can finish it in 20 days. In how many days can B alone finish the work?",
+      options: ["24 days", "28 days", "30 days", "32 days"],
+      answer: 2
+    },
+    {
+      section: "Aptitude",
+      q: "16. Two pipes A and B can fill a tank in 20 and 30 minutes respectively. If both pipes are used together, how long will it take to fill the tank?",
+      options: ["10 mins", "12 mins", "15 mins", "25 mins"],
+      answer: 1
+    },
+    {
+      section: "Aptitude",
+      q: "17. A train 240 m long passes a pole in 24 seconds. How long will it take to pass a platform 650 m long?",
+      options: ["65 sec", "89 sec", "100 sec", "150 sec"],
+      answer: 1
+    },
+    {
+      section: "Aptitude",
+      q: "18. A boat can travel with a speed of 13 km/hr in still water. If the speed of the stream is 4 km/hr, find the time taken by the boat to go 68 km downstream.",
+      options: ["2 hours", "3 hours", "4 hours", "5 hours"],
+      answer: 2
+    },
+    {
+      section: "Aptitude",
+      q: "19. The present ages of three persons are in proportions 4 : 7 : 9. Eight years ago, the sum of their ages was 56. Find the present age of the eldest person.",
+      options: ["28 years", "32 years", "36 years", "40 years"],
+      answer: 2
+    },
+    {
+      section: "Aptitude",
+      q: "20. A mixture contains alcohol and water in the ratio 4 : 3. If 5 liters of water is added to the mixture, the ratio becomes 4 : 5. Find the quantity of alcohol in the given mixture.",
+      options: ["8 liters", "10 liters", "12 liters", "15 liters"],
+      answer: 1
+    },
+    {
+      section: "Aptitude",
+      q: "21. Find the missing term in the series: 3, 7, 15, 31, 63, ?",
+      options: ["95", "115", "127", "131"],
+      answer: 2
+    },
+    {
+      section: "Aptitude",
+      q: "22. In a certain code language, COMPUTER is written as RFUVQNPC. How is MEDICINE written in that code?",
+      options: ["EOJDJEFM", "EOJDEJFM", "MFEJDJOE", "MFEDJJOE"],
+      answer: 0
+    },
+    {
+      section: "Aptitude",
+      q: "23. Pointing to a photograph, a man said, 'I have no brother or sister, but that man's father is my father's son.' Whose photograph was it?",
+      options: ["His own", "His son's", "His father's", "His nephew's"],
+      answer: 1
+    },
+    {
+      section: "Aptitude",
+      q: "24. Two dice are thrown simultaneously. What is the probability of getting two numbers whose product is even?",
+      options: ["1/2", "3/4", "3/8", "5/16"],
+      answer: 1
+    },
+    {
+      section: "Aptitude",
+      q: "25. The area of a rectangle is 460 square meters. If the length is 15% more than the breadth, what is the breadth of the rectangular field?",
+      options: ["15 m", "20 m", "23 m", "25 m"],
+      answer: 1
+    },
+
+    // PART B: CURRENT AFFAIRS & GENERAL AWARENESS (Questions 26 to 50)
+    {
+      section: "Current Affairs",
+      q: "26. Which mission of ISRO successfully demonstrated autonomous space docking technology under the SpaDeX program?",
+      options: ["Gaganyaan-1", "SpaDeX (Space Docking Experiment)", "Chandrayaan-4", "Aditya-L2"],
+      answer: 1
+    },
+    {
+      section: "Current Affairs",
+      q: "27. Which city hosted the 2026 G20 Leaders' Summit?",
+      options: ["Rio de Janeiro", "Johannesburg", "Miami", "New Delhi"],
+      answer: 2
+    },
+    {
+      section: "Current Affairs",
+      q: "28. What is the primary objective of India's 'PM Surya Ghar: Muft Bijli Yojana'?",
+      options: ["Free rural Wi-Fi", "Rooftop solar installation for 1 crore households", "Electric tractor subsidies", "Free agricultural pumps"],
+      answer: 1
+    },
+    {
+      section: "Current Affairs",
+      q: "29. Which Indian state launched the 'Talliki Vandanam' and 'Deepam-2' welfare schemes for women and education?",
+      options: ["Telangana", "Andhra Pradesh", "Karnataka", "Odisha"],
+      answer: 1
+    },
+    {
+      section: "Current Affairs",
+      q: "30. Who regulates the Unified Payments Interface (UPI) ecosystem in India?",
+      options: ["SEBI", "NPCI", "SIDBI", "NABARD"],
+      answer: 1
+    },
+    {
+      section: "Current Affairs",
+      q: "31. Which country officially joined BRICS as a full member in 2025, expanding the bloc's Southeast Asian representation?",
+      options: ["Thailand", "Indonesia", "Vietnam", "Malaysia"],
+      answer: 1
+    },
+    {
+      section: "Current Affairs",
+      q: "32. The 'Anusandhan National Research Foundation (ANRF)' was established by the Government of India to promote:",
+      options: ["Border infrastructure", "Scientific research and innovation", "Organic farming exports", "Maritime shipbuilding"],
+      answer: 1
+    },
+    {
+      section: "Current Affairs",
+      q: "33. Which Indian city is home to the headquarters of the International Financial Services Centres Authority (IFSCA)?",
+      options: ["Mumbai", "Bengaluru", "GIFT City (Gandhinagar)", "Hyderabad"],
+      answer: 2
+    },
+    {
+      section: "Current Affairs",
+      q: "34. Under which Article of the Indian Constitution is the Finance Commission constituted every five years?",
+      options: ["Article 260", "Article 280", "Article 300A", "Article 324"],
+      answer: 1
+    },
+    {
+      section: "Current Affairs",
+      q: "35. Who headed the 16th Finance Commission of India?",
+      options: ["N.K. Singh", "Arvind Panagariya", "Urjit Patel", "Subhash Chandra Garg"],
+      answer: 1
+    },
+    {
+      section: "Current Affairs",
+      q: "36. Which indigenous Indian naval vessel is India's first nuclear-powered ballistic missile submarine?",
+      options: ["INS Vikrant", "INS Arihant", "INS Kalvari", "INS Nilgiri"],
+      answer: 1
+    },
+    {
+      section: "Current Affairs",
+      q: "37. The 'Bhashini' platform developed by MeitY is primarily focused on:",
+      options: ["Cybersecurity audits", "AI-driven Indian language translation", "Semiconductor fabrication", "Digital land records"],
+      answer: 1
+    },
+    {
+      section: "Current Affairs",
+      q: "38. Which international financial institution publishes the annual 'Global Financial Stability Report'?",
+      options: ["World Bank", "International Monetary Fund (IMF)", "Asian Development Bank", "Bank for International Settlements"],
+      answer: 1
+    },
+    {
+      section: "Current Affairs",
+      q: "39. Where is India's first semiconductor fabrication plant (fab) being set up by Tata Electronics in partnership with PSMC?",
+      options: ["Sanand, Gujarat", "Dholera, Gujarat", "Morigaon, Assam", "Sri City, Andhra Pradesh"],
+      answer: 1
+    },
+    {
+      section: "Current Affairs",
+      q: "40. Which Constitutional Amendment Act introduced the Goods and Services Tax (GST) in India?",
+      options: ["99th Amendment", "100th Amendment", "101st Amendment", "102nd Amendment"],
+      answer: 2
+    },
+    {
+      section: "Current Affairs",
+      q: "41. The 'Vadhavan Port', approved as India's 13th major port, is located in which state?",
+      options: ["Gujarat", "Maharashtra", "Tamil Nadu", "Kerala"],
+      answer: 1
+    },
+    {
+      section: "Current Affairs",
+      q: "42. Which river is associated with the Polavaram Multipurpose Irrigation Project?",
+      options: ["Krishna", "Godavari", "Tungabhadra", "Pennar"],
+      answer: 1
+    },
+    {
+      section: "Current Affairs",
+      q: "43. What does 'CBDC' stand for in the context of the Reserve Bank of India's e-Rupee initiative?",
+      options: ["Central Bank Digital Currency", "Commercial Banking Deposit Certificate", "Centralized Blockchain Data Center", "Credit Bureau Digital Code"],
+      answer: 0
+    },
+    {
+      section: "Current Affairs",
+      q: "44. Which day is observed annually as National Space Day in India to commemorate Chandrayaan-3's lunar landing?",
+      options: ["July 14", "August 15", "August 23", "September 2"],
+      answer: 2
+    },
+    {
+      section: "Current Affairs",
+      q: "45. Which schedule of the Indian Constitution deals with the allocation of powers between the Union and the States?",
+      options: ["Fifth Schedule", "Seventh Schedule", "Eighth Schedule", "Tenth Schedule"],
+      answer: 1
+    },
+    {
+      section: "Current Affairs",
+      q: "46. The 'PM-JANMAN' scheme is specifically aimed at the holistic development of:",
+      options: ["Urban street vendors", "Particularly Vulnerable Tribal Groups (PVTGs)", "Handloom weavers", "Retired defence personnel"],
+      answer: 1
+    },
+    {
+      section: "Current Affairs",
+      q: "47. Which country hosted the 2026 FIFA World Cup jointly with the United States and Mexico?",
+      options: ["Brazil", "Canada", "Argentina", "Spain"],
+      answer: 1
+    },
+    {
+      section: "Current Affairs",
+      q: "48. What is the statutory minimum age required to become a member of the Rajya Sabha in India?",
+      options: ["21 years", "25 years", "30 years", "35 years"],
+      answer: 2
+    },
+    {
+      section: "Current Affairs",
+      q: "49. Which Indian wetland was among the sites added to the Ramsar list, helping India cross 85 Ramsar sites?",
+      options: ["Nagi Bird Sanctuary", "Chilika Lake", "Loktak Lake", "Vembanad Wetland"],
+      answer: 0
+    },
+    {
+      section: "Current Affairs",
+      q: "50. Which organization releases the 'World Press Freedom Index' annually?",
+      options: ["Amnesty International", "Reporters Without Borders (RSF)", "Human Rights Watch", "UNESCO"],
+      answer: 1
+    }
+  ];
+
+  let timerInterval;
+  let timeRemaining = 50 * 60; // 50 minutes in seconds
+  let studentName = "";
+  let finalScore = 0;
+
+  document.getElementById("totalQCount").textContent = questions.length;
+
+  function startExam() {
+    const nameInput = document.getElementById("studentName").value.trim();
+    const errorMsg = document.getElementById("errorMsg");
+
+    if (!nameInput) {
+      errorMsg.classList.remove("hidden");
+      return;
+    }
+
+    errorMsg.classList.add("hidden");
+    studentName = nameInput;
+    document.getElementById("displayStudentName").textContent = "Candidate: " + studentName;
+
+    renderQuestions();
+
+    document.getElementById("startScreen").classList.add("hidden");
+    document.getElementById("examScreen").classList.remove("hidden");
+    window.scrollTo(0, 0);
+
+    startTimer();
+  }
+
+  function renderQuestions() {
+    const container = document.getElementById("questionsContainer");
+    container.innerHTML = "";
+
+    questions.forEach((item, index) => {
+      const card = document.createElement("div");
+      card.className = "q-card";
+
+      const badgeClass = item.section === "Aptitude" ? "badge-apt" : "badge-ca";
+
+      let optionsHTML = "";
+      item.options.forEach((opt, optIdx) => {
+        optionsHTML += `
+          <label class="option-label">
+            <input type="radio" name="q_${index}" value="${optIdx}" />
+            <span>${opt}</span>
+          </label>
+        `;
+      });
+
+      card.innerHTML = `
+        <span class="section-badge ${badgeClass}">${item.section}</span>
+        <div class="q-title">${item.q}</div>
+        <div>${optionsHTML}</div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  function startTimer() {
+    timerInterval = setInterval(() => {
+      timeRemaining--;
+      const mins = Math.floor(timeRemaining / 60);
+      const secs = timeRemaining % 60;
+      document.getElementById("timerDisplay").textContent =
+        String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+
+      if (timeRemaining <= 0) {
+        clearInterval(timerInterval);
+        alert("Time is up! Submitting your exam automatically.");
+        submitExam();
+      }
+    }, 1000);
+  }
+
+  function submitExam() {
+    clearInterval(timerInterval);
+    finalScore = 0;
+    let aptScore = 0;
+    let caScore = 0;
+    let attempted = 0;
+
+    const keysheetContainer = document.getElementById("keysheetContainer");
+    keysheetContainer.innerHTML = "";
+
+    questions.forEach((item, index) => {
+      const selected = document.querySelector(`input[name="q_${index}"]:checked`);
+      const userVal = selected ? parseInt(selected.value, 10) : -1;
+      if (userVal !== -1) attempted++;
+
+      const isCorrect = userVal === item.answer;
+      if (isCorrect) {
+        finalScore++;
+        if (item.section === "Aptitude") aptScore++;
+        else caScore++;
+      }
+
+      const userText = userVal === -1 ? "Not Answered" : item.options[userVal];
+      const correctText = item.options[item.answer];
+
+      const reviewDiv = document.createElement("div");
+      reviewDiv.className = "review-item";
+      reviewDiv.innerHTML = `
+        <div><strong>${item.q}</strong> <small style="color:#5f6368;">(${item.section})</small></div>
+        <div>Your Answer: <span class="${isCorrect ? 'correct-ans' : 'wrong-ans'}">${userText}</span></div>
+        <div>Correct Answer: <span class="correct-ans">${correctText}</span></div>
+      `;
+      keysheetContainer.appendChild(reviewDiv);
+    });
+
+    const percentage = ((finalScore / questions.length) * 100).toFixed(1);
+    document.getElementById("scoreSummary").innerHTML = `
+      <div><strong>Student Name:</strong> ${studentName}</div>
+      <div><strong>Total Score:</strong> ${finalScore} / ${questions.length} (${percentage}%)</div>
+      <div><strong>Section Breakdown:</strong> Aptitude: ${aptScore}/25 | Current Affairs: ${caScore}/25</div>
+      <div><strong>Attempted:</strong> ${attempted} / ${questions.length}</div>
+    `;
+
+    document.getElementById("examScreen").classList.add("hidden");
+    document.getElementById("resultScreen").classList.remove("hidden");
+    window.scrollTo(0, 0);
+  }
+
+  function downloadPDF() {
+    window.print();
+  }
+
+  function shareWhatsApp() {
+    const text = `*Day 2 Exam Result (50 Qs)*\nName: ${studentName}\nTotal Score: ${finalScore} / ${questions.length}\nStatus: Completed`;
+    const url = "https://api.whatsapp.com/send?text=" + encodeURIComponent(text);
+    window.open(url, "_blank");
+  }
+</script>
+
+</body>
+</html>
