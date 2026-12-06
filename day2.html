@@ -1,803 +1,317 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Day 2: Aptitude &amp; Current Affairs Practice Test (50 Questions)</title>
-<style>
-  :root {
-    --primary: #1e3a8a;
-    --primary-light: #2563eb;
-    --accent: #0f766e;
-    --whatsapp: #16a34a;
-    --bg: #f1f5f9;
-    --card: #ffffff;
-    --text: #0f172a;
-    --muted: #475569;
-    --border: #cbd5e1;
-    --correct-bg: #dcfce7;
-    --correct-border: #16a34a;
-    --wrong-bg: #fee2e2;
-    --wrong-border: #dc2626;
-    --unattempted-bg: #fef9c3;
-    --unattempted-border: #ca8a04;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.55;
-    padding-bottom: 40px;
-  }
-  header {
-    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-    color: #fff;
-    padding: 18px 16px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.18);
-  }
-  .header-inner {
-    max-width: 960px;
-    margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-  }
-  .title-block h1 {
-    font-size: 1.18rem;
-    font-weight: 700;
-  }
-  .title-block p {
-    font-size: 0.82rem;
-    color: #cbd5e1;
-  }
-  .timer-pill {
-    background: #ef4444;
-    color: #fff;
-    font-weight: 700;
-    padding: 7px 14px;
-    border-radius: 999px;
-    font-size: 0.95rem;
-    letter-spacing: 0.5px;
-    white-space: nowrap;
-  }
-  .container {
-    max-width: 960px;
-    margin: 18px auto;
-    padding: 0 14px;
-  }
-  .tabs {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 16px;
-    flex-wrap: wrap;
-  }
-  .tab-btn {
-    padding: 9px 16px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    border-radius: 8px;
-    font-weight: 600;
-    font-size: 0.9rem;
-    cursor: pointer;
-    color: var(--muted);
-  }
-  .tab-btn.active {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-  }
-  .card {
-    background: var(--card);
-    border-radius: 12px;
-    padding: 20px;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
-    border: 1px solid #e2e8f0;
-    margin-bottom: 18px;
-  }
-  .grid-info {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 12px;
-    margin: 16px 0;
-  }
-  .info-box {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    padding: 12px;
-  }
-  .info-box span {
-    display: block;
-    font-size: 0.78rem;
-    color: var(--muted);
-    text-transform: uppercase;
-    font-weight: 600;
-  }
-  .info-box strong {
-    font-size: 1rem;
-    color: var(--primary);
-  }
-  .form-group {
-    margin-top: 16px;
-  }
-  .form-group label {
-    display: block;
-    font-weight: 600;
-    margin-bottom: 6px;
-    font-size: 0.92rem;
-  }
-  .form-group input {
-    width: 100%;
-    max-width: 380px;
-    padding: 11px 14px;
-    border: 1.5px solid var(--border);
-    border-radius: 8px;
-    font-size: 1rem;
-  }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 12px 20px;
-    border: none;
-    border-radius: 8px;
-    font-size: 0.98rem;
-    font-weight: 700;
-    cursor: pointer;
-    text-decoration: none;
-    transition: opacity 0.15s;
-  }
-  .btn:hover { opacity: 0.92; }
-  .btn-primary { background: var(--primary-light); color: #fff; margin-top: 14px; }
-  .btn-submit { background: #0f766e; color: #fff; width: 100%; font-size: 1.05rem; padding: 14px; margin-top: 10px; }
-  .btn-whatsapp { background: var(--whatsapp); color: #fff; }
-  .btn-pdf { background: #b91c1c; color: #fff; }
-  .btn-print { background: #334155; color: #fff; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 2 - Aptitude & Current Affairs Practice Exam</title>
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --primary-dark: #1557b0;
+      --success: #188038;
+      --danger: #d93025;
+      --whatsapp: #25D366;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #202124;
+      --muted: #5f6368;
+      --border: #dadce0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      padding: 24px;
+    }
+    h1 { font-size: 1.5rem; color: var(--primary); margin-bottom: 8px; }
+    h2 { font-size: 1.25rem; margin-bottom: 12px; }
+    p { margin-bottom: 12px; color: var(--muted); }
+    .hidden { display: none !important; }
+    .input-group { margin: 16px 0; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.2s;
+      margin: 6px 4px 6px 0;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-whatsapp { background: var(--whatsapp); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
 
-  .filter-bar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    background: #fff;
-    padding: 12px 16px;
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
-    margin-bottom: 16px;
-  }
-  .filter-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .pill {
-    padding: 6px 12px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: #f8fafc;
-    font-size: 0.82rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .pill.active {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-  }
-  .question-card {
-    background: #fff;
-    border-radius: 10px;
-    padding: 16px;
-    margin-bottom: 14px;
-    border: 1.5px solid #e2e8f0;
-  }
-  .question-card.res-correct { border-color: var(--correct-border); background: #f0fdf4; }
-  .question-card.res-wrong { border-color: var(--wrong-border); background: #fef2f2; }
-  .question-card.res-unattempted { border-color: var(--unattempted-border); background: #fefce8; }
+    /* Top Bar during Exam */
+    .exam-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--bg);
+      position: sticky;
+      top: 0;
+      background: var(--card);
+      z-index: 10;
+    }
+    .timer {
+      font-weight: 700;
+      color: var(--danger);
+      background: #fce8e6;
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
 
-  .q-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--muted);
-    margin-bottom: 8px;
-  }
-  .q-badge {
-    background: #e0e7ff;
-    color: #1e3a8a;
-    padding: 2px 8px;
-    border-radius: 4px;
-  }
-  .q-text {
-    font-weight: 600;
-    font-size: 0.98rem;
-    margin-bottom: 12px;
-  }
-  .options {
-    display: grid;
-    gap: 8px;
-  }
-  .option-label {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 10px 12px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: #fff;
-    cursor: pointer;
-    font-size: 0.93rem;
-  }
-  .option-label:hover { background: #f8fafc; }
-  .option-label input { margin-top: 4px; accent-color: var(--primary); }
-  .opt-correct {
-    background: var(--correct-bg) !important;
-    border-color: var(--correct-border) !important;
-    font-weight: 700;
-  }
-  .opt-wrong {
-    background: var(--wrong-bg) !important;
-    border-color: var(--wrong-border) !important;
-    text-decoration: line-through;
-  }
-  .explanation {
-    margin-top: 10px;
-    padding: 10px 12px;
-    background: #eff6ff;
-    border-left: 4px solid var(--primary-light);
-    border-radius: 6px;
-    font-size: 0.88rem;
-    color: #1e293b;
-  }
-  .scorecard-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 10px;
-    margin: 14px 0;
-  }
-  .stat-box {
-    padding: 12px;
-    border-radius: 8px;
-    text-align: center;
-    border: 1px solid #e2e8f0;
-    background: #f8fafc;
-  }
-  .stat-box .num {
-    font-size: 1.35rem;
-    font-weight: 800;
-    display: block;
-  }
-  .stat-box .lbl {
-    font-size: 0.78rem;
-    color: var(--muted);
-    font-weight: 600;
-  }
-  .action-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 14px;
-  }
-  .notes-section h3 {
-    color: var(--primary);
-    margin: 14px 0 8px;
-    font-size: 1.05rem;
-  }
-  .notes-section ul {
-    padding-left: 20px;
-  }
-  .notes-section li {
-    margin-bottom: 6px;
-    font-size: 0.93rem;
-  }
-  .hidden { display: none !important; }
-  .status-banner {
-    background: #ecfdf5;
-    border: 1px solid #10b981;
-    color: #065f46;
-    padding: 10px 14px;
-    border-radius: 8px;
-    font-size: 0.88rem;
-    font-weight: 600;
-    margin-top: 12px;
-  }
-  @media print {
-    header, .tabs, .filter-bar, .action-bar, #intro-card, #submit-area { display: none !important; }
-    body { background: #fff; }
-    .question-card { break-inside: avoid; border: 1px solid #999; }
-  }
-</style>
+    /* Question Cards */
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .q-title { font-weight: 600; margin-bottom: 12px; color: var(--text); }
+    .option-label {
+      display: flex;
+      align-items: center;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .option-label:hover { background: #f1f3f4; }
+    .option-label input { margin-right: 10px; transform: scale(1.2); }
+
+    /* Score Summary & Keysheet */
+    .score-box {
+      background: #e8f0fe;
+      border-left: 5px solid var(--primary);
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .review-item {
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+    .correct-ans { color: var(--success); font-weight: 600; }
+    .wrong-ans { color: var(--danger); font-weight: 600; }
+
+    /* Print / PDF Styling */
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { box-shadow: none; max-width: 100%; }
+      .no-print { display: none !important; }
+    }
+  </style>
 </head>
 <body>
 
-<header>
-  <div class="header-inner">
-    <div class="title-block">
-      <h1>Day 2: Aptitude &amp; Current Affairs Practice Test (50 Questions)</h1>
-      <p>APPSC Group 1 &amp; Group 2 | UPSC CSE Prelims Foundation Module</p>
-    </div>
-    <div class="timer-pill" id="timer-display">Time Left: 50:00</div>
-  </div>
-</header>
-
 <div class="container">
-  <div class="tabs">
-    <button class="tab-btn active" id="tab-test" onclick="switchTab('test')">Practice Test (50 MCQs)</button>
-    <button class="tab-btn" id="tab-notes" onclick="switchTab('notes')">Day 2 Quick-Reference Notes</button>
-  </div>
-
-  <!-- TAB 1: PRACTICE TEST -->
-  <div id="view-test">
-    <!-- START SCREEN -->
-    <div class="card" id="intro-card">
-      <h2>Ready to Begin Day 2 Combined Practice Test?</h2>
-      <p style="margin-top:6px; color:var(--muted);">
-        Enter your name below and click <strong>Start Test Now</strong> to unlock all 50 questions (25 Quantitative Aptitude + 25 Current Affairs &amp; GS) and start the 50-minute countdown timer.
-      </p>
-      <div class="grid-info">
-        <div class="info-box"><span>Total Questions</span><strong>50 MCQs</strong></div>
-        <div class="info-box"><span>Time Limit</span><strong>50 Minutes</strong></div>
-        <div class="info-box"><span>Aptitude (Day 2)</span><strong>Q1 – Q25 (Number System)</strong></div>
-        <div class="info-box"><span>Current Affairs (Week 1)</span><strong>Q26 – Q50 (Dec 2025–Jan 2026 &amp; AP)</strong></div>
-      </div>
-      <div class="form-group">
-        <label for="student-name">Student Name *</label>
-        <input type="text" id="student-name" placeholder="Enter your full name (e.g., Ravi Kumar)" required>
-      </div>
-      <button class="btn btn-primary" onclick="startTest()">▶ Start Test Now</button>
-    </div>
-
-    <!-- PERFORMANCE SCORECARD (Shown after submit) -->
-    <div class="card hidden" id="scorecard">
-      <h2 id="sc-title">Performance Scorecard — Candidate</h2>
-      <p style="font-size:0.86rem; color:var(--muted); margin-top:4px;">
-        Marking Scheme: <strong>+1.00</strong> Correct | <strong>-0.33</strong> Wrong | <strong>0</strong> Unattempted
-      </p>
-      <div class="scorecard-grid">
-        <div class="stat-box" style="background:#eff6ff; border-color:#93c5fd;">
-          <span class="num" style="color:#1d4ed8;" id="sc-net">0.00</span>
-          <span class="lbl">Net Score (+1 / -0.33)</span>
-        </div>
-        <div class="stat-box" style="background:#f0fdf4; border-color:#86efac;">
-          <span class="num" style="color:#15803d;" id="sc-correct">0</span>
-          <span class="lbl">Correct Answers</span>
-        </div>
-        <div class="stat-box" style="background:#fef2f2; border-color:#fca5a5;">
-          <span class="num" style="color:#b91c1c;" id="sc-wrong">0</span>
-          <span class="lbl">Wrong Answers</span>
-        </div>
-        <div class="stat-box" style="background:#fefce8; border-color:#fde047;">
-          <span class="num" style="color:#a16207;" id="sc-unattempted">50</span>
-          <span class="lbl">Unattempted</span>
-        </div>
-        <div class="stat-box">
-          <span class="num" id="sc-apt">0 / 25</span>
-          <span class="lbl">Aptitude Correct</span>
-        </div>
-        <div class="stat-box">
-          <span class="num" id="sc-ca">0 / 25</span>
-          <span class="lbl">Current Affairs Correct</span>
-        </div>
-      </div>
-
-      <div class="status-banner" id="pdf-status-msg">
-        ✅ Your Answer Key &amp; Scorecard PDF has been generated and downloaded to your phone!
-      </div>
-
-      <div class="action-bar">
-        <button class="btn btn-whatsapp" onclick="shareWhatsApp()">📲 Send Marks on WhatsApp</button>
-        <button class="btn btn-pdf" onclick="downloadResultPDF()">⬇ Download Keysheet PDF Again</button>
-        <button class="btn btn-print" onclick="window.print()">🖨 Print / Save Full Page PDF</button>
-      </div>
-    </div>
-
-    <!-- EXAM AREA -->
-    <div id="exam-area" class="hidden">
-      <div class="filter-bar">
-        <div class="filter-pills" id="filter-pills">
-          <button class="pill active" onclick="filterQuestions('all', this)">All Questions (50)</button>
-          <button class="pill" onclick="filterQuestions('apt', this)">Aptitude (1–25)</button>
-          <button class="pill" onclick="filterQuestions('ca', this)">Current Affairs (26–50)</button>
-          <button class="pill hidden" id="pill-wrong" onclick="filterQuestions('wrong', this)">Wrong Only</button>
-          <button class="pill hidden" id="pill-unattempted" onclick="filterQuestions('unattempted', this)">Unattempted Only</button>
-        </div>
-        <div style="font-weight:700; font-size:0.9rem; color:var(--primary);" id="progress-text">
-          Answered: 0 / 50
-        </div>
-      </div>
-
-      <div id="questions-container"></div>
-
-      <div class="card" id="submit-area">
-        <p style="font-size:0.9rem; color:var(--muted);">
-          Review your answers above. When you submit, your PDF Keysheet will download automatically to your device and you can send your marks directly on WhatsApp.
-        </p>
-        <button class="btn btn-submit" onclick="submitTest(false)">✔ Submit Test, Download Keysheet PDF &amp; View Answer Key</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- TAB 2: QUICK REFERENCE NOTES -->
-  <div id="view-notes" class="card notes-section hidden">
-    <h2>Day 2 Quick-Reference Notes (Schedule Aligned)</h2>
-    <h3>Part A: Number System &amp; Simplification Shortcuts (Days 1–3 Focus)</h3>
-    <ul>
-      <li><strong>Remainder Theorem Trick:</strong> When dividing a^n by (a + 1), remainder is 1 if n is even, and a (or -1) if n is odd. When dividing a^n by (a - 1), remainder is always 1.</li>
-      <li><strong>Divisibility by 88 &amp; 99:</strong> For 88, check divisibility by both 8 (last 3 digits) and 11 (alternating digit sum difference = 0 or 11k). For 99, check both 9 and 11.</li>
-      <li><strong>Recurring Decimals to Fractions:</strong> Pure recurring 0.abab... = ab/99. Mixed recurring 0.abcbc... = (abc - a)/990.</li>
-      <li><strong>Trailing Zeros in n!:</strong> Divide n repeatedly by 5 and sum the integer quotients: [n/5] + [n/25] + [n/125] + ...</li>
-      <li><strong>Sum of Cubes Formula:</strong> 1³ + 2³ + ... + n³ = [n(n + 1)/2]².</li>
+  <!-- SCREEN 1: START SCREEN -->
+  <div id="startScreen">
+    <h1>Day 2: Aptitude & Current Affairs Test</h1>
+    <p>Read the instructions carefully before starting your exam.</p>
+    <ul style="margin-left: 20px; margin-bottom: 16px; color: #3c4043;">
+      <li>Total Questions: <strong id="totalQCount">10</strong></li>
+      <li>Duration: <strong>15 Minutes</strong></li>
+      <li>Each correct answer carries <strong>1 mark</strong> (No negative marking).</li>
     </ul>
 
-    <h3>Part B: Current Affairs &amp; GS Core Pillars (Dec 2025 – Jan 2026 &amp; AP Focus)</h3>
-    <ul>
-      <li><strong>National Events (Jan 2026):</strong> 77th Republic Day Celebrations on Jan 26, 2026; Padma Awards 2026 (7 Padma Vibhushan); National Voters' Day on Jan 25 marking ECI foundation (1950).</li>
-      <li><strong>Space &amp; Digital Initiatives:</strong> ISRO SpaDeX (Space Docking Experiment); BHASHINI AI translation platform for 22 scheduled languages; PM Surya Ghar Muft Bijli Yojana (300 units free solar electricity).</li>
-      <li><strong>Andhra Pradesh Flagship Schemes &amp; Geography:</strong> Talliki Vandanam (school mothers' assistance), NTR Bharosa (₹4,000 social pension), Deepam 2.0 (3 free LPG cylinders/year), Pattiseema Lift Irrigation (Godavari-Krishna link), Seshachalam Hills Biosphere Reserve (Red Sanders).</li>
-      <li><strong>Polity &amp; Economy Essentials:</strong> Article 280 (Finance Commission), Tenth Schedule (Anti-Defection), Articles 20 &amp; 21 (non-suspendable during emergency), GST Council chaired by Union Finance Minister.</li>
-    </ul>
+    <div class="input-group">
+      <label for="studentName">Enter Student Full Name *</label>
+      <input type="text" id="studentName" placeholder="e.g., Sai Kiran" required />
+    </div>
+
+    <button type="button" id="startBtn" class="btn btn-primary" onclick="startExam()">Start Test</button>
+    <p id="errorMsg" style="color: #d93025; font-size: 0.9rem; margin-top: 8px;" class="hidden">Please enter your name to start the exam.</p>
+  </div>
+
+  <!-- SCREEN 2: EXAM SCREEN -->
+  <div id="examScreen" class="hidden">
+    <div class="exam-header">
+      <div>
+        <strong id="displayStudentName">Student</strong>
+        <div style="font-size: 0.85rem; color: var(--muted);">Day 2 Practice Module</div>
+      </div>
+      <div class="timer" id="timerDisplay">15:00</div>
+    </div>
+
+    <div id="questionsContainer"></div>
+
+    <button type="button" class="btn btn-success" onclick="submitExam()">Submit Exam</button>
+  </div>
+
+  <!-- SCREEN 3: RESULT & KEYSHEET SCREEN -->
+  <div id="resultScreen" class="hidden">
+    <h1>Exam Result & Answer Keysheet</h1>
+    <div class="score-box" id="scoreSummary"></div>
+
+    <div class="no-print" style="margin-bottom: 20px;">
+      <button type="button" class="btn btn-primary" onclick="downloadPDF()">Download / Save Keysheet PDF</button>
+      <button type="button" class="btn btn-whatsapp" onclick="shareWhatsApp()">Send Marks on WhatsApp</button>
+      <button type="button" class="btn btn-outline" onclick="location.reload()">Retake Test</button>
+    </div>
+
+    <h2>Detailed Answer Keysheet</h2>
+    <div id="keysheetContainer"></div>
   </div>
 </div>
 
 <script>
-const QUESTIONS = [{"id": 1, "section": "Aptitude", "topic": "Number System & Simplification", "q": "What is the remainder when 17^200 is divided by 18?", "options": ["1", "17", "16", "0"], "ans": 0, "exp": "17 is congruent to -1 (mod 18). Therefore, 17^200 ≡ (-1)^200 = 1 (mod 18)."}, {"id": 2, "section": "Aptitude", "topic": "Number System & Simplification", "q": "Find the unit digit of the product: (2467)^153 × (341)^72.", "options": ["7", "1", "9", "3"], "ans": 0, "exp": "Unit digit of 7^153: 153 ÷ 4 leaves remainder 1, so 7^1 = 7. Unit digit of 1^72 is 1. Product = 7 × 1 = 7."}, {"id": 3, "section": "Aptitude", "topic": "Number System & Simplification", "q": "If the 8-digit number 2074x4y2 is divisible by 88, then what is the value of (4x + 3y)?", "options": ["45", "36", "49", "42"], "ans": 0, "exp": "Divisible by 88 means divisible by 8 and 11. Last 3 digits 4y2 divisible by 8 gives y = 3 or 7. For y = 7, alternating sum: (2+7+x+7) - (0+4+4+2) = 6 + x. For divisibility by 11, x = 5. Then 4(5) + 3(7) = 20 + 21 = 41? Wait: let's check y = 3: 432 ÷ 8 = 54 (divisible!). Alternating sum for y = 3: (2+7+x+3) - (0+4+4+2) = 12 + x - 10 = 2 + x. Divisible by 11 => x = 9. Then 4(9) + 3(3) = 36 + 9 = 45!"}, {"id": 4, "section": "Aptitude", "topic": "Number System & Simplification", "q": "Simplify: 18 ÷ [26 - {25 - (15 - 5) ÷ 2}]", "options": ["3", "2", "6", "9"], "ans": 0, "exp": "Inner bracket: (15 - 5) = 10; 10 ÷ 2 = 5. Curly bracket: 25 - 5 = 20. Square bracket: 26 - 20 = 6. Finally: 18 ÷ 6 = 3."}, {"id": 5, "section": "Aptitude", "topic": "Number System & Simplification", "q": "What is the value of 0.363636... + 0.636363...?", "options": ["1", "0.99", "99/100", "10/9"], "ans": 0, "exp": "0.36 bar = 36/99 = 4/11. 0.63 bar = 63/99 = 7/11. Sum = 4/11 + 7/11 = 11/11 = 1."}, {"id": 6, "section": "Aptitude", "topic": "Number System & Simplification", "q": "Which of the following fractions is the largest: 7/8, 13/16, 31/40, 63/80?", "options": ["7/8", "13/16", "31/40", "63/80"], "ans": 0, "exp": "Convert all to denominator 80: 7/8 = 70/80, 13/16 = 65/80, 31/40 = 62/80, 63/80 = 63/80. Largest is 70/80 = 7/8."}, {"id": 7, "section": "Aptitude", "topic": "Number System & Simplification", "q": "When a number N is divided by 56, the remainder is 29. What will be the remainder when N is divided by 8?", "options": ["5", "4", "3", "7"], "ans": 0, "exp": "56 is a multiple of 8. Divide the remainder 29 by 8: 29 = 8 × 3 + 5. Remainder is 5."}, {"id": 8, "section": "Aptitude", "topic": "Number System & Simplification", "q": "Find the number of trailing zeros in 125! (125 factorial).", "options": ["31", "28", "30", "25"], "ans": 0, "exp": "Number of zeros = [125/5] + [125/25] + [125/125] = 25 + 5 + 1 = 31."}, {"id": 9, "section": "Aptitude", "topic": "Number System & Simplification", "q": "What is the sum of all prime numbers between 60 and 80?", "options": ["278", "281", "272", "351"], "ans": 3, "exp": "Primes between 60 and 80 are 61, 67, 71, 73, 79. Sum = 61 + 67 + 71 + 73 + 79 = 351."}, {"id": 10, "section": "Aptitude", "topic": "Number System & Simplification", "q": "Evaluate: (0.85 × 0.85 - 0.15 × 0.15) ÷ (0.85 - 0.15)", "options": ["1.0", "0.7", "0.85", "1.15"], "ans": 0, "exp": "Using a² - b² = (a - b)(a + b): (0.85 - 0.15)(0.85 + 0.15) / (0.85 - 0.15) = 0.85 + 0.15 = 1.0."}, {"id": 11, "section": "Aptitude", "topic": "Number System & Simplification", "q": "What is the smallest 4-digit number divisible by 18, 24, and 32?", "options": ["1152", "1008", "1296", "1440"], "ans": 0, "exp": "LCM of 18, 24, 32 is 288. Multiples of 288: 288×3 = 864, 288×4 = 1152."}, {"id": 12, "section": "Aptitude", "topic": "Number System & Simplification", "q": "If 3^(x - y) = 27 and 3^(x + y) = 243, then what is the value of x?", "options": ["4", "2", "3", "5"], "ans": 0, "exp": "x - y = 3 and x + y = 5. Adding both equations gives 2x = 8, so x = 4."}, {"id": 13, "section": "Aptitude", "topic": "Number System & Simplification", "q": "Find the remainder when (2^31) is divided by 5.", "options": ["3", "2", "4", "1"], "ans": 0, "exp": "2^1 ≡ 2, 2^2 ≡ 4, 2^3 ≡ 3, 2^4 ≡ 1 (mod 5). 31 = 4×7 + 3, so 2^31 ≡ 2^3 = 8 ≡ 3 (mod 5)."}, {"id": 14, "section": "Aptitude", "topic": "Number System & Simplification", "q": "How many numbers between 200 and 600 are divisible by both 4 and 6?", "options": ["33", "34", "32", "35"], "ans": 0, "exp": "LCM(4, 6) = 12. Multiples of 12 up to 599: [599/12] = 49. Multiples up to 200: [200/12] = 16. Count = 49 - 16 = 33."}, {"id": 15, "section": "Aptitude", "topic": "Number System & Simplification", "q": "Simplify: (5/6 ÷ 5/7) × 6/7 + 1/7", "options": ["8/7", "1", "6/7", "9/7"], "ans": 0, "exp": "(5/6 ÷ 5/7) = (5/6) × (7/5) = 7/6. Then (7/6) × (6/7) = 1. Finally 1 + 1/7 = 8/7."}, {"id": 16, "section": "Aptitude", "topic": "Number System & Simplification", "q": "What is the unit digit of 7^95 - 3^58?", "options": ["4", "6", "0", "8"], "ans": 0, "exp": "7^95: 95 mod 4 = 3 => unit digit of 7^3 is 3. 3^58: 58 mod 4 = 2 => unit digit of 3^2 is 9. Borrowing 1: 13 - 9 = 4."}, {"id": 17, "section": "Aptitude", "topic": "Number System & Simplification", "q": "If 1³ + 2³ + 3³ + ... + 10³ = 3025, then find 2³ + 4³ + 6³ + ... + 20³.", "options": ["24200", "6050", "12100", "48400"], "ans": 0, "exp": "Factor out 2³ = 8: 8 × (1³ + 2³ + ... + 10³) = 8 × 3025 = 24200."}, {"id": 18, "section": "Aptitude", "topic": "Number System & Simplification", "q": "The sum of two numbers is 45 and their difference is 1/9 of their sum. Find their product.", "options": ["500", "450", "480", "504"], "ans": 0, "exp": "x + y = 45; x - y = 45/9 = 5. Solving gives x = 25, y = 20. Product = 25 × 20 = 500."}, {"id": 19, "section": "Aptitude", "topic": "Number System & Simplification", "q": "Which of the following numbers is completely divisible by 99?", "options": ["114345", "135792", "913464", "357240"], "ans": 0, "exp": "Divisible by 9 and 11. For 114345: sum of digits = 18 (divisible by 9). Alternating sum: (1+4+4) - (1+3+5) = 9 - 9 = 0 (divisible by 11)."}, {"id": 20, "section": "Aptitude", "topic": "Number System & Simplification", "q": "What is the value of √(0.0169 × 0.0009)?", "options": ["0.0039", "0.039", "0.00039", "0.39"], "ans": 0, "exp": "√(169 × 9 × 10^-8) = 13 × 3 × 10^-4 = 39 × 10^-4 = 0.0039."}, {"id": 21, "section": "Aptitude", "topic": "Number System & Simplification", "q": "A student was asked to multiply a number by 3/2, but instead divided it by 3/2. His result was 10 less than the correct answer. Find the number.", "options": ["12", "15", "18", "24"], "ans": 0, "exp": "(3/2)x - (2/3)x = 10 => (5/6)x = 10 => x = 12."}, {"id": 22, "section": "Aptitude", "topic": "Number System & Simplification", "q": "Find the total number of prime factors in the expression: 4^11 × 7^5 × 11^2.", "options": ["29", "18", "25", "31"], "ans": 0, "exp": "4^11 = (2²)^11 = 2^22. Total prime factors = 22 + 5 + 2 = 29."}, {"id": 23, "section": "Aptitude", "topic": "Number System & Simplification", "q": "What is the remainder when (67^67 + 67) is divided by 68?", "options": ["66", "1", "0", "67"], "ans": 0, "exp": "67 ≡ -1 (mod 68). (-1)^67 + (-1) = -1 - 1 = -2 ≡ 66 (mod 68)."}, {"id": 24, "section": "Aptitude", "topic": "Number System & Simplification", "q": "Express 0.2343434... as a fraction in simplest form.", "options": ["116/495", "232/990", "234/999", "117/495"], "ans": 0, "exp": "Let x = 0.23434... 10x = 2.3434..., 1000x = 234.3434... Subtracting: 990x = 232 => x = 232/990 = 116/495."}, {"id": 25, "section": "Aptitude", "topic": "Number System & Simplification", "q": "If n is a natural number, then (6n² + 6n) is always divisible by which greatest number?", "options": ["12", "6", "18", "24"], "ans": 0, "exp": "6n(n + 1): Since n(n+1) is always a product of two consecutive integers, it is divisible by 2. Thus 6 × 2 = 12 always divides it."}, {"id": 26, "section": "Current Affairs & GS", "topic": "Dec 2025 – Jan 2026 & AP/GS", "q": "Who was the Chief Guest at India's 77th Republic Day celebrations on January 26, 2026?", "options": ["President of Indonesia", "President of France", "Prime Minister of Japan", "President of Egypt"], "ans": 0, "exp": "Indonesia's President attended as Chief Guest at Kartavya Path on January 26, 2026, marking close bilateral strategic ties."}, {"id": 27, "section": "Current Affairs & GS", "topic": "Dec 2025 – Jan 2026 & AP/GS", "q": "How many Padma Vibhushan awards were conferred in the Padma Awards 2026 list announced on Republic Day eve?", "options": ["5", "7", "9", "11"], "ans": 1, "exp": "Seven eminent personalities were awarded the Padma Vibhushan in 2026 across fields including public affairs, medicine, art, and literature."}, {"id": 28, "section": "Current Affairs & GS", "topic": "Dec 2025 – Jan 2026 & AP/GS", "q": "Which city hosted the 2026 G20 Leaders' Summit under the rotating presidency?", "options": ["Washington D.C. / Miami (USA)", "Johannesburg (South Africa)", "Rio de Janeiro (Brazil)", "New Delhi (India)"], "ans": 0, "exp": "Following South Africa's 2025 presidency, the United States assumed the G20 Presidency for 2026."}, {"id": 29, "section": "Current Affairs & GS", "topic": "Dec 2025 – Jan 2026 & AP/GS", "q": "Under the Andhra Pradesh 'Talliki Vandanam' welfare scheme, financial assistance is provided primarily to support:", "options": ["Mothers sending children to school", "Women entrepreneurs in MSMEs", "Pregnant women for hospital delivery", "Elderly women pensioners"], "ans": 0, "exp": "Talliki Vandanam provides annual financial support to mothers to encourage school enrollment and reduce dropout rates in Andhra Pradesh."}, {"id": 30, "section": "Current Affairs & GS", "topic": "Dec 2025 – Jan 2026 & AP/GS", "q": "Which Indian state won the Best Tableau Award in the States/UTs category at the Republic Day Parade 2026?", "options": ["Uttar Pradesh", "Maharashtra", "Andhra Pradesh", "Gujarat"], "ans": 0, "exp": "Uttar Pradesh's tableau showcasing cultural heritage and spiritual tourism won the top honour in the States/UTs category."}, {"id": 31, "section": "Current Affairs & GS", "topic": "Dec 2025 – Jan 2026 & AP/GS", "q": "What is the primary objective of the 'PM Surya Ghar: Muft Bijli Yojana' expanded in the 2025–26 cycle?", "options": ["Installing rooftop solar panels for 1 crore households", "Providing free solar pumps to all factories", "Electrifying all national highways", "Subsidizing electric buses in tier-3 towns"], "ans": 0, "exp": "The scheme aims to provide up to 300 units of free electricity per month to 1 crore households through rooftop solar installations."}, {"id": 32, "section": "Current Affairs & GS", "topic": "Dec 2025 – Jan 2026 & AP/GS", "q": "Which constitutional article empowers the President of India to constitute the Finance Commission every five years?", "options": ["Article 280", "Article 324", "Article 356", "Article 263"], "ans": 0, "exp": "Article 280 provides for the establishment of a Finance Commission to recommend tax devolution between the Union and States."}, {"id": 33, "section": "Current Affairs & GS", "topic": "Dec 2025 – Jan 2026 & AP/GS", "q": "The 'NTR Bharosa' pension scheme in Andhra Pradesh enhanced monthly social security pension for elderly and widows to:", "options": ["₹4,000", "₹3,000", "₹5,000", "₹2,500"], "ans": 0, "exp": "The Andhra Pradesh government raised the monthly social security pension for elderly, widows, and weavers from ₹3,000 to ₹4,000."}, {"id": 34, "section": "Current Affairs & GS", "topic": "Dec 2025 – Jan 2026 & AP/GS", "q": "Which ISRO mission successfully demonstrated autonomous space docking technology (SpaDeX) ahead of Bharatiya Antariksh Station?", "options": ["SpaDeX (Space Docking Experiment)", "Aditya-L1", "XPoSat", "NISAR"], "ans": 0, "exp": "ISRO's SpaDeX mission tested orbital rendezvous and docking between two small spacecraft, a vital step for future space stations."}, {"id": 35, "section": "Current Affairs & GS", "topic": "Dec 2025 – Jan 2026 & AP/GS", "q": "The 'Deepam 2.0' scheme launched by the Andhra Pradesh government provides eligible households with:", "options": ["3 free LPG cylinders per year", "Free LED bulbs and fans", "Subsidized solar stoves", "Free piped natural gas connection"], "ans": 0, "exp": "Under Deepam 2.0, eligible BPL families in Andhra Pradesh receive three free cooking gas (LPG) cylinders annually."}, {"id": 36, "section": "Current Affairs & GS", "topic": "Dec 2025 – Jan 2026 & AP/GS", "q": "Which country hosted the COP30 UN Climate Change Conference in late 2025?", "options": ["Brazil (Belém)", "Azerbaijan (Baku)", "UAE (Dubai)", "India (New Delhi)"], "ans": 0, "exp": "COP30 was hosted in Belém, Brazil, located at the gateway to the Amazon rainforest."}, {"id": 37, "section": "Current Affairs & GS", "topic": "Dec 2025 – Jan 2026 & AP/GS", "q": "In the Indian Constitution, the anti-defection provisions are contained in which Schedule?", "options": ["Tenth Schedule", "Ninth Schedule", "Eleventh Schedule", "Eighth Schedule"], "ans": 0, "exp": "Inserted by the 52nd Amendment Act of 1985, the Tenth Schedule deals with disqualification on grounds of defection."}, {"id": 38, "section": "Current Affairs & GS", "topic": "Dec 2025 – Jan 2026 & AP/GS", "q": "Which river's water is diverted to the Krishna river basin through the Pattiseema Lift Irrigation Project in Andhra Pradesh?", "options": ["Godavari", "Pennar", "Tungabhadra", "Vamsadhara"], "ans": 0, "exp": "Pattiseema Lift Irrigation Project links the Godavari river to the Krishna river via the Polavaram Right Main Canal."}, {"id": 39, "section": "Current Affairs & GS", "topic": "Dec 2025 – Jan 2026 & AP/GS", "q": "What does 'Viksit Bharat @2047' primarily envision for India by its 100th year of independence?", "options": ["Becoming a developed economy", "Achieving 100% nuclear energy", "Eliminating all state taxes", "Replacing all currency with CBDC"], "ans": 0, "exp": "Viksit Bharat @2047 is the Government of India's roadmap to transform India into a developed nation by 2047."}, {"id": 40, "section": "Current Affairs & GS", "topic": "Dec 2025 – Jan 2026 & AP/GS", "q": "Which organization publishes the 'World Economic Outlook' report bi-annually?", "options": ["International Monetary Fund (IMF)", "World Bank", "World Economic Forum", "Asian Development Bank"], "ans": 0, "exp": "The International Monetary Fund (IMF) releases the World Economic Outlook in April and October each year."}, {"id": 41, "section": "Current Affairs & GS", "topic": "Dec 2025 – Jan 2026 & AP/GS", "q": "Amaravati, the capital city of Andhra Pradesh, is situated on the southern banks of which river?", "options": ["Krishna", "Godavari", "Penna", "Nagavali"], "ans": 0, "exp": "Amaravati is located along the southern bank of the Krishna River in Guntur/NTR region of Andhra Pradesh."}, {"id": 42, "section": "Current Affairs & GS", "topic": "Dec 2025 – Jan 2026 & AP/GS", "q": "Which Fundamental Right under the Indian Constitution cannot be suspended even during a National Emergency?", "options": ["Articles 20 and 21", "Articles 14 and 19", "Articles 25 and 28", "Articles 19 and 32"], "ans": 0, "exp": "Under Article 359 (as amended by the 44th Amendment), Articles 20 and 21 can never be suspended during an emergency."}, {"id": 43, "section": "Current Affairs & GS", "topic": "Dec 2025 – Jan 2026 & AP/GS", "q": "What is the name of India's indigenously developed AI-led language translation platform supporting 22 scheduled languages?", "options": ["BHASHINI", "PARAM", "DIKSHA", "UMANG"], "ans": 0, "exp": "BHASHINI (Bhasha Interface for India) enables voice-based digital access and real-time translation across Indian languages."}, {"id": 44, "section": "Current Affairs & GS", "topic": "Dec 2025 – Jan 2026 & AP/GS", "q": "Which bird sanctuary in Andhra Pradesh is famous for migratory Spot-billed Pelicans and Painted Storks?", "options": ["Nelapattu Bird Sanctuary", "Koundinya Wildlife Sanctuary", "Rollapadu Wildlife Sanctuary", "Papikonda National Park"], "ans": 0, "exp": "Nelapattu Bird Sanctuary in Tirupati district is one of the largest breeding habitats for spot-billed pelicans in South Asia."}, {"id": 45, "section": "Current Affairs & GS", "topic": "Dec 2025 – Jan 2026 & AP/GS", "q": "Who chairs the Goods and Services Tax (GST) Council in India?", "options": ["Union Finance Minister", "Prime Minister", "RBI Governor", "NITI Aayog Vice-Chairman"], "ans": 0, "exp": "Under Article 279A, the Union Finance Minister serves as the Chairperson of the GST Council."}, {"id": 46, "section": "Current Affairs & GS", "topic": "Dec 2025 – Jan 2026 & AP/GS", "q": "Which Indian classical dance form originated in the Krishna district of Andhra Pradesh?", "options": ["Kuchipudi", "Bharatanatyam", "Kathakali", "Odissi"], "ans": 0, "exp": "Kuchipudi originated in the village of Kuchelapuram (Kuchipudi) in Krishna district, Andhra Pradesh."}, {"id": 47, "section": "Current Affairs & GS", "topic": "Dec 2025 – Jan 2026 & AP/GS", "q": "The 'National Voters' Day' is celebrated across India every year on January 25 to mark the foundation day of:", "options": ["Election Commission of India", "Supreme Court of India", "Parliament of India", "NITI Aayog"], "ans": 0, "exp": "The Election Commission of India was established on January 25, 1950, one day before India became a Republic."}, {"id": 48, "section": "Current Affairs & GS", "topic": "Dec 2025 – Jan 2026 & AP/GS", "q": "Which port in Andhra Pradesh is the deepest landlocked and protected port on the east coast of India?", "options": ["Visakhapatnam Port", "Krishnapatnam Port", "Kakinada Port", "Gangavaram Port"], "ans": 0, "exp": "Visakhapatnam Port is renowned as India's deepest natural/landlocked protected port on the eastern seaboard."}, {"id": 49, "section": "Current Affairs & GS", "topic": "Dec 2025 – Jan 2026 & AP/GS", "q": "In monetary policy, what happens when the Reserve Bank of India (RBI) increases the Cash Reserve Ratio (CRR)?", "options": ["Liquidity in the banking system decreases", "Banks get more funds to lend", "Interest rates automatically fall to zero", "Fiscal deficit of the government vanishes"], "ans": 0, "exp": "Raising CRR requires banks to hold a higher share of deposits with the RBI, absorbing excess liquidity from the economy."}, {"id": 50, "section": "Current Affairs & GS", "topic": "Dec 2025 – Jan 2026 & AP/GS", "q": "Which biosphere reserve in Andhra Pradesh is renowned for Red Sanders (Pterocarpus santalinus) and Tirumala hills?", "options": ["Seshachalam Hills Biosphere Reserve", "Nallamala Forest Reserve", " Kambalakonda Reserve", "Coringa Biosphere"], "ans": 0, "exp": "Seshachalam Hills was designated as Andhra Pradesh's first Biosphere Reserve and is endemic to Red Sanders."}];
-const TEACHER_WHATSAPP = "917993550450";
-
-let studentName = "";
-let userAnswers = new Array(QUESTIONS.length).fill(null);
-let isSubmitted = false;
-let timeLeft = 50 * 60;
-let timerInterval = null;
-let lastResultSummary = null;
-
-function switchTab(tab) {
-  document.getElementById("tab-test").classList.toggle("active", tab === "test");
-  document.getElementById("tab-notes").classList.toggle("active", tab === "notes");
-  document.getElementById("view-test").classList.toggle("hidden", tab !== "test");
-  document.getElementById("view-notes").classList.toggle("hidden", tab !== "notes");
-}
-
-function startTest() {
-  const nameInput = document.getElementById("student-name").value.trim();
-  if (!nameInput) {
-    alert("Please enter your Student Name before starting the test.");
-    document.getElementById("student-name").focus();
-    return;
-  }
-  studentName = nameInput;
-  document.getElementById("intro-card").classList.add("hidden");
-  document.getElementById("exam-area").classList.remove("hidden");
-  renderQuestions();
-  startTimer();
-}
-
-function startTimer() {
-  updateTimerUI();
-  timerInterval = setInterval(() => {
-    timeLeft--;
-    updateTimerUI();
-    if (timeLeft <= 0) {
-      clearInterval(timerInterval);
-      alert("Time is up! Your test is being submitted automatically.");
-      submitTest(true);
+  // Add or edit your Day 2 questions here
+  const questions = [
+    {
+      q: "1. If a train 150 meters long passes a telegraph pole in 12 seconds, what is the speed of the train in km/hr?",
+      options: ["40 km/hr", "45 km/hr", "50 km/hr", "54 km/hr"],
+      answer: 1
+    },
+    {
+      q: "2. What is the next number in the series: 2, 6, 12, 20, 30, ?",
+      options: ["36", "40", "42", "44"],
+      answer: 2
+    },
+    {
+      q: "3. A sum of money doubles itself at simple interest in 10 years. What is the rate of interest per annum?",
+      options: ["8%", "10%", "12%", "15%"],
+      answer: 1
+    },
+    {
+      q: "4. Which Indian state is the largest producer of solar energy as of recent national energy reports?",
+      options: ["Gujarat", "Rajasthan", "Karnataka", "Tamil Nadu"],
+      answer: 1
+    },
+    {
+      q: "5. The ratio of two numbers is 3:4 and their HCF is 4. What is their LCM?",
+      options: ["12", "16", "24", "48"],
+      answer: 3
+    },
+    {
+      q: "6. Which organization publishes the annual World Economic Outlook report?",
+      options: ["World Bank", "IMF", "WTO", "WEF"],
+      answer: 1
+    },
+    {
+      q: "7. If 20% of A = 30% of B, then A : B is equal to:",
+      options: ["2 : 3", "3 : 2", "1 : 2", "4 : 3"],
+      answer: 1
+    },
+    {
+      q: "8. Article 21A of the Indian Constitution deals with:",
+      options: ["Right to Privacy", "Right to Education", "Right to Equality", "Protection of Environment"],
+      answer: 1
+    },
+    {
+      q: "9. A man buys an article for Rs. 800 and sells it for Rs. 920. What is his gain percentage?",
+      options: ["12%", "15%", "18%", "20%"],
+      answer: 1
+    },
+    {
+      q: "10. Which city hosted the COP29 UN Climate Change Conference?",
+      options: ["Dubai", "Baku", "Sharm El-Sheikh", "Glasgow"],
+      answer: 1
     }
-  }, 1000);
-}
+  ];
 
-function updateTimerUI() {
-  const mins = Math.floor(Math.max(0, timeLeft) / 60);
-  const secs = Math.max(0, timeLeft) % 60;
-  document.getElementById("timer-display").textContent =
-    `Time Left: ${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
-}
+  let timerInterval;
+  let timeRemaining = 15 * 60; // 15 minutes in seconds
+  let studentName = "";
+  let finalScore = 0;
 
-function renderQuestions() {
-  const container = document.getElementById("questions-container");
-  container.innerHTML = "";
-  const letters = ["A", "B", "C", "D"];
+  document.getElementById("totalQCount").textContent = questions.length;
 
-  QUESTIONS.forEach((item, idx) => {
-    const card = document.createElement("div");
-    card.className = "question-card";
-    card.id = `q-card-${idx}`;
-    card.dataset.section = idx < 25 ? "apt" : "ca";
+  function startExam() {
+    const nameInput = document.getElementById("studentName").value.trim();
+    const errorMsg = document.getElementById("errorMsg");
 
-    let optionsHtml = "";
-    item.options.forEach((opt, optIdx) => {
-      const checked = userAnswers[idx] === optIdx ? "checked" : "";
-      const disabled = isSubmitted ? "disabled" : "";
-      let optClass = "option-label";
-      if (isSubmitted) {
-        if (optIdx === item.ans) optClass += " opt-correct";
-        else if (userAnswers[idx] === optIdx && optIdx !== item.ans) optClass += " opt-wrong";
-      }
-      optionsHtml += `
-        <label class="${optClass}">
-          <input type="radio" name="q_${idx}" value="${optIdx}" ${checked} ${disabled} onchange="selectOption(${idx}, ${optIdx})">
-          <span><strong>(${letters[optIdx]})</strong> ${opt}</span>
-        </label>
-      `;
-    });
-
-    let statusTag = "";
-    let expHtml = "";
-    if (isSubmitted) {
-      if (userAnswers[idx] === item.ans) {
-        card.classList.add("res-correct");
-        card.dataset.result = "correct";
-        statusTag = `<span style="color:#15803d;">✔ Correct (+1.00)</span>`;
-      } else if (userAnswers[idx] === null) {
-        card.classList.add("res-unattempted");
-        card.dataset.result = "unattempted";
-        statusTag = `<span style="color:#a16207;">• Unattempted (0.00)</span>`;
-      } else {
-        card.classList.add("res-wrong");
-        card.dataset.result = "wrong";
-        statusTag = `<span style="color:#b91c1c;">✘ Wrong (-0.33)</span>`;
-      }
-      expHtml = `<div class="explanation"><strong>Correct Answer: (${letters[item.ans]})</strong> — ${item.exp}</div>`;
-    }
-
-    card.innerHTML = `
-      <div class="q-meta">
-        <span class="q-badge">Q${item.id} • ${item.section}</span>
-        <span>${statusTag}</span>
-      </div>
-      <div class="q-text">${item.id}. ${item.q}</div>
-      <div class="options">${optionsHtml}</div>
-      ${expHtml}
-    `;
-    container.appendChild(card);
-  });
-}
-
-function selectOption(qIdx, optIdx) {
-  if (isSubmitted) return;
-  userAnswers[qIdx] = optIdx;
-  const answeredCount = userAnswers.filter(v => v !== null).length;
-  document.getElementById("progress-text").textContent = `Answered: ${answeredCount} / ${QUESTIONS.length}`;
-}
-
-function filterQuestions(mode, btn) {
-  document.querySelectorAll("#filter-pills .pill").forEach(p => p.classList.remove("active"));
-  if (btn) btn.classList.add("active");
-
-  document.querySelectorAll(".question-card").forEach(card => {
-    let show = true;
-    if (mode === "apt") show = card.dataset.section === "apt";
-    else if (mode === "ca") show = card.dataset.section === "ca";
-    else if (mode === "wrong") show = card.dataset.result === "wrong";
-    else if (mode === "unattempted") show = card.dataset.result === "unattempted";
-    card.classList.toggle("hidden", !show);
-  });
-}
-
-function submitTest(autoSubmit) {
-  if (!autoSubmit) {
-    const answeredCount = userAnswers.filter(v => v !== null).length;
-    if (!confirm(`You have answered ${answeredCount} out of 50 questions. Submit test now?`)) {
+    if (!nameInput) {
+      errorMsg.classList.remove("hidden");
       return;
     }
+
+    errorMsg.classList.add("hidden");
+    studentName = nameInput;
+    document.getElementById("displayStudentName").textContent = "Candidate: " + studentName;
+
+    renderQuestions();
+
+    document.getElementById("startScreen").classList.add("hidden");
+    document.getElementById("examScreen").classList.remove("hidden");
+    window.scrollTo(0, 0);
+
+    startTimer();
   }
-  isSubmitted = true;
-  clearInterval(timerInterval);
 
-  let correct = 0, wrong = 0, unattempted = 0;
-  let aptCorrect = 0, caCorrect = 0;
+  function renderQuestions() {
+    const container = document.getElementById("questionsContainer");
+    container.innerHTML = "";
 
-  QUESTIONS.forEach((item, idx) => {
-    if (userAnswers[idx] === null) {
-      unattempted++;
-    } else if (userAnswers[idx] === item.ans) {
-      correct++;
-      if (idx < 25) aptCorrect++;
-      else caCorrect++;
-    } else {
-      wrong++;
-    }
-  });
+    questions.forEach((item, index) => {
+      const card = document.createElement("div");
+      card.className = "q-card";
 
-  const netScore = (correct * 1.0 - wrong * 0.33).toFixed(2);
-  lastResultSummary = {
-    studentName,
-    netScore,
-    correct,
-    wrong,
-    unattempted,
-    aptCorrect,
-    caCorrect,
-    dateStr: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })
-  };
+      let optionsHTML = "";
+      item.options.forEach((opt, optIdx) => {
+        optionsHTML += `
+          <label class="option-label">
+            <input type="radio" name="q_${index}" value="${optIdx}" />
+            <span>${opt}</span>
+          </label>
+        `;
+      });
 
-  document.getElementById("sc-title").textContent = `Performance Scorecard — ${studentName}`;
-  document.getElementById("sc-net").textContent = netScore;
-  document.getElementById("sc-correct").textContent = correct;
-  document.getElementById("sc-wrong").textContent = wrong;
-  document.getElementById("sc-unattempted").textContent = unattempted;
-  document.getElementById("sc-apt").textContent = `${aptCorrect} / 25`;
-  document.getElementById("sc-ca").textContent = `${caCorrect} / 25`;
-
-  document.getElementById("scorecard").classList.remove("hidden");
-  document.getElementById("submit-area").classList.add("hidden");
-  document.getElementById("pill-wrong").classList.remove("hidden");
-  document.getElementById("pill-unattempted").classList.remove("hidden");
-
-  renderQuestions();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-
-  // Automatically download PDF Keysheet & Scorecard on submit
-  setTimeout(() => {
-    downloadResultPDF();
-  }, 300);
-}
-
-function shareWhatsApp() {
-  if (!lastResultSummary) return;
-  const r = lastResultSummary;
-  const msg =
-    `*Day 2 Practice Test Result (50 MCQs)*\n` +
-    `Student Name: *${r.studentName}*\n` +
-    `Date: ${r.dateStr}\n` +
-    `Net Score: *${r.netScore} / 50*\n` +
-    `Correct: ${r.correct} | Wrong: ${r.wrong} | Unattempted: ${r.unattempted}\n` +
-    `Aptitude (Number System): ${r.aptCorrect}/25\n` +
-    `Current Affairs & GS: ${r.caCorrect}/25`;
-
-  const waUrl = `https://wa.me/${TEACHER_WHATSAPP}?text=${encodeURIComponent(msg)}`;
-  window.open(waUrl, "_blank");
-}
-
-// Pure Vanilla JS PDF 1.4 Generator (Zero external CDN needed, works offline & on all mobile browsers)
-function sanitizePDFText(str) {
-  return String(str)
-    .replace(/₹/g, "Rs.")
-    .replace(/×/g, "x")
-    .replace(/÷/g, "/")
-    .replace(/²/g, "^2")
-    .replace(/³/g, "^3")
-    .replace(/√/g, "sqrt")
-    .replace(/≡/g, "=")
-    .replace(/—/g, "-")
-    .replace(/–/g, "-")
-    .replace(/’/g, "'")
-    .replace(/“|”/g, '"')
-    .replace(/[^ -~]/g, " ")
-    .replace(/\/g, "\\")
-    .replace(/\(/g, "\(")
-    .replace(/\)/g, "\)");
-}
-
-function wrapText(text, maxChars) {
-  const words = text.split(/\s+/);
-  const lines = [];
-  let current = "";
-  for (const w of words) {
-    if ((current + " " + w).trim().length <= maxChars) {
-      current = (current + " " + w).trim();
-    } else {
-      if (current) lines.push(current);
-      current = w;
-    }
-  }
-  if (current) lines.push(current);
-  return lines;
-}
-
-function downloadResultPDF() {
-  if (!lastResultSummary) return;
-  const r = lastResultSummary;
-  const letters = ["A", "B", "C", "D"];
-
-  // Build printable lines for PDF
-  const pdfLines = [];
-  pdfLines.push({ text: "DAY 2: APTITUDE & CURRENT AFFAIRS PRACTICE TEST (50 MCQs)", bold: true, size: 13 });
-  pdfLines.push({ text: `Candidate: ${r.studentName}   |   Date: ${r.dateStr}`, bold: true, size: 10 });
-  pdfLines.push({ text: `Net Score: ${r.netScore} / 50  (Correct: ${r.correct}, Wrong: ${r.wrong}, Unattempted: ${r.unattempted})`, bold: true, size: 10 });
-  pdfLines.push({ text: `Section Split -> Aptitude: ${r.aptCorrect}/25  |  Current Affairs & GS: ${r.caCorrect}/25`, bold: false, size: 10 });
-  pdfLines.push({ text: "--------------------------------------------------------------------------------", bold: false, size: 9 });
-  pdfLines.push({ text: "COMPLETE ANSWER KEY, YOUR RESPONSES & EXPLANATIONS", bold: true, size: 11 });
-  pdfLines.push({ text: " ", bold: false, size: 8 });
-
-  QUESTIONS.forEach((item, idx) => {
-    const userChoice = userAnswers[idx] === null ? "Unattempted" : `${letters[userAnswers[idx]]} (${item.options[userAnswers[idx]]})`;
-    const correctChoice = `${letters[item.ans]} (${item.options[item.ans]})`;
-    const status = userAnswers[idx] === item.ans ? "[CORRECT]" : (userAnswers[idx] === null ? "[UNATTEMPTED]" : "[WRONG]");
-
-    wrapText(`Q${item.id}. ${item.q}`, 88).forEach((ln, i) => {
-      pdfLines.push({ text: ln, bold: i === 0, size: 9.5 });
+      card.innerHTML = `
+        <div class="q-title">${item.q}</div>
+        <div>${optionsHTML}</div>
+      `;
+      container.appendChild(card);
     });
-    wrapText(`   Your Answer: ${userChoice}  |  Correct: ${correctChoice}  ${status}`, 90).forEach(ln => {
-      pdfLines.push({ text: ln, bold: false, size: 9 });
-    });
-    wrapText(`   Explanation: ${item.exp}`, 90).forEach(ln => {
-      pdfLines.push({ text: ln, bold: false, size: 8.5 });
-    });
-    pdfLines.push({ text: " ", bold: false, size: 6 });
-  });
-
-  // Paginate lines into A4 pages (595 x 842 pt)
-  const pages = [];
-  let currentPage = [];
-  let y = 800;
-  for (const item of pdfLines) {
-    const lineHeight = item.size + 4;
-    if (y - lineHeight < 45) {
-      pages.push(currentPage);
-      currentPage = [];
-      y = 800;
-    }
-    currentPage.push({ ...item, y });
-    y -= lineHeight;
-  }
-  if (currentPage.length > 0) pages.push(currentPage);
-
-  // Assemble valid PDF 1.4 byte structure
-  let objects = [];
-  function addObj(content) {
-    objects.push(content);
-    return objects.length;
   }
 
-  const catalogId = addObj(""); // placeholder 1
-  const pagesId = addObj("");   // placeholder 2
-  const fontRegId = addObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");
-  const fontBoldId = addObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>");
+  function startTimer() {
+    timerInterval = setInterval(() => {
+      timeRemaining--;
+      const mins = Math.floor(timeRemaining / 60);
+      const secs = timeRemaining % 60;
+      document.getElementById("timerDisplay").textContent =
+        String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
 
-  const pageIds = [];
-  pages.forEach((pgLines, pIdx) => {
-    let stream = "BT\n";
-    pgLines.forEach(ln => {
-      const f = ln.bold ? "/F2" : "/F1";
-      stream += `${f} ${ln.size} Tf 40 ${ln.y} Td (${sanitizePDFText(ln.text)}) Tj 0 0 Td\n`;
-      stream += `1 0 0 1 0 0 Tm\n`;
-    });
-    stream += `/F1 8 Tf 260 25 Td (Page ${pIdx + 1} of ${pages.length}) Tj\n`;
-    stream += "ET";
-
-    const contentId = addObj(`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`);
-    const pageId = addObj(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 ${fontRegId} 0 R /F2 ${fontBoldId} 0 R >> >> /Contents ${contentId} 0 R >>`);
-    pageIds.push(pageId);
-  });
-
-  objects[pagesId - 1] = `<< /Type /Pages /Kids [${pageIds.map(id => id + " 0 R").join(" ")}] /Count ${pageIds.length} >>`;
-  objects[catalogId - 1] = `<< /Type /Catalog /Pages ${pagesId} 0 R >>`;
-
-  let pdf = "%PDF-1.4\n";
-  const offsets = [0];
-  objects.forEach((obj, i) => {
-    offsets.push(pdf.length);
-    pdf += `${i + 1} 0 obj\n${obj}\nendobj\n`;
-  });
-
-  const xrefPos = pdf.length;
-  pdf += `xref\n0 ${objects.length + 1}\n`;
-  pdf += "0000000000 65535 f \n";
-  for (let i = 1; i <= objects.length; i++) {
-    pdf += String(offsets[i]).padStart(10, "0") + " 00000 n \n";
+      if (timeRemaining <= 0) {
+        clearInterval(timerInterval);
+        alert("Time is up! Submitting your exam automatically.");
+        submitExam();
+      }
+    }, 1000);
   }
-  pdf += `trailer\n<< /Size ${objects.length + 1} /Root ${catalogId} 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
 
-  const blob = new Blob([pdf], { type: "application/pdf" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  const safeName = r.studentName.replace(/[^a-zA-Z0-9]/g, "_") || "Student";
-  a.href = url;
-  a.download = `Day_2_Result_Keysheet_${safeName}.pdf`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  setTimeout(() => URL.revokeObjectURL(url), 5000);
-}
-</script>
-</body>
-</html>
+  function submitExam() {
+    clearInterval(timerInterval);
+    finalScore = 0;
+    let attempted = 0;
+    const keysheetContainer = document.getElementById("keysheetContainer");
+    keysheetContainer.innerHTML = "";
+
