@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 3 - Aptitude & Current Affairs Practice Exam</title>
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --primary-dark: #1557b0;
+      --success: #188038;
+      --danger: #d93025;
+      --whatsapp: #25D366;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #202124;
+      --muted: #5f6368;
+      --border: #dadce0;
+      --badge-apt: #e8f0fe;
+      --badge-apt-text: #1967d2;
+      --badge-ca: #fef7e0;
+      --badge-ca-text: #b06000;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      padding: 24px;
+    }
+    h1 { font-size: 1.5rem; color: var(--primary); margin-bottom: 8px; }
+    h2 { font-size: 1.25rem; margin-bottom: 12px; }
+    p { margin-bottom: 12px; color: var(--muted); }
+    .hidden { display: none !important; }
+    .input-group { margin: 16px 0; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.2s;
+      margin: 6px 4px 6px 0;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-whatsapp { background: var(--whatsapp); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+
+    /* Top Bar during Exam */
+    .exam-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--bg);
+      position: sticky;
+      top: 0;
+      background: var(--card);
+      z-index: 10;
+    }
+    .timer {
+      font-weight: 700;
+      color: var(--danger);
+      background: #fce8e6;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 1.05rem;
+    }
+
+    /* Section & Question Cards */
+    .section-banner {
+      background: #f1f3f4;
+      padding: 10px 14px;
+      border-left: 4px solid var(--primary);
+      font-weight: 700;
+      margin: 20px 0 12px 0;
+      border-radius: 4px;
+    }
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .badge-apt { background: var(--badge-apt); color: var(--badge-apt-text); }
+    .badge-ca { background: var(--badge-ca); color: var(--badge-ca-text); }
+    .q-title { font-weight: 600; margin-bottom: 12px; color: var(--text); }
+    .option-label {
+      display: flex;
+      align-items: center;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .option-label:hover { background: #f1f3f4; }
+    .option-label input { margin-right: 10px; transform: scale(1.2); }
+
+    /* Score Summary & Keysheet */
+    .score-box {
+      background: #e8f0fe;
+      border-left: 5px solid var(--primary);
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .breakdown-grid {
+      display: flex;
+      gap: 12px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .breakdown-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      flex: 1;
+      min-width: 180px;
+    }
+    .review-item {
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+    .correct-ans { color: var(--success); font-weight: 600; }
+    .wrong-ans { color: var(--danger); font-weight: 600; }
+    .unans-text { color: var(--muted); font-weight: 600; }
+
+    /* Print / PDF Styling */
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { box-shadow: none; max-width: 100%; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- SCREEN 1: START SCREEN -->
+  <div id="startScreen">
+    <h1>Day 3: Aptitude & Current Affairs Test</h1>
+    <p><strong>Syllabus:</strong> Number System & Simplification (Divisibility, Remainders, Unit Digits, BODMAS) + Current Affairs (Dec 2025, Jan 2026 & Dec 2026).</p>
+    <ul style="margin-left: 20px; margin-bottom: 16px; color: #3c4043;">
+      <li>Total Questions: <strong id="totalQCount">50</strong> (25 Aptitude + 25 Current Affairs)</li>
+      <li>Duration: <strong>50 Minutes</strong></li>
+      <li>Each correct answer carries <strong>1 mark</strong> (No negative marking).</li>
+    </ul>
+
+    <div class="input-group">
+      <label for="studentName">Enter Student Full Name *</label>
+      <input type="text" id="studentName" placeholder="e.g., Sai Kiran" required />
+    </div>
+
+    <button type="button" id="startBtn" class="btn btn-primary" onclick="startExam()">Start Test</button>
+    <p id="errorMsg" style="color: #d93025; font-size: 0.9rem; margin-top: 8px;" class="hidden">Please enter your name to start the exam.</p>
+  </div>
+
+  <!-- SCREEN 2: EXAM SCREEN -->
+  <div id="examScreen" class="hidden">
+    <div class="exam-header">
+      <div>
+        <strong id="displayStudentName">Student</strong>
+        <div style="font-size: 0.85rem; color: var(--muted);">Day 3 Practice Module (50 Qs)</div>
+      </div>
+      <div class="timer" id="timerDisplay">50:00</div>
+    </div>
+
+    <div id="questionsContainer"></div>
+
+    <button type="button" class="btn btn-success" onclick="submitExam()">Submit Exam</button>
+  </div>
+
+  <!-- SCREEN 3: RESULT & KEYSHEET SCREEN -->
+  <div id="resultScreen" class="hidden">
+    <h1>Day 3 Exam Result & Answer Keysheet</h1>
+    <div class="score-box" id="scoreSummary"></div>
+
+    <div class="no-print" style="margin-bottom: 20px;">
+      <button type="button" class="btn btn-primary" onclick="downloadPDF()">Download / Save Keysheet PDF</button>
+      <button type="button" class="btn btn-whatsapp" onclick="shareWhatsApp()">Send Marks on WhatsApp</button>
+      <button type="button" class="btn btn-outline" onclick="location.reload()">Retake Test</button>
+    </div>
+
+    <h2>Detailed Answer Keysheet</h2>
+    <div id="keysheetContainer"></div>
+  </div>
+</div>
+
+<script>
+  const questions = [
+    // SECTION A: QUANTITATIVE APTITUDE (Questions 1 to 25) - Number System & Simplification
+    {
+      section: "Aptitude",
+      q: "1. What is the unit digit in the product (2467)^153 × (341)^72?",
+      options: ["1", "3", "7", "9"],
+      answer: 2
+    },
+    {
+      section: "Aptitude",
+      q: "2. If the 7-digit number 54x29y6 is divisible by 72, what is the value of (2x + 3y) for the largest possible value of y?",
+      options: ["23", "27", "32", "35"],
+      answer: 2
+    },
+    {
+      section: "Aptitude",
+      q: "3. Find the remainder when 2^31 is divided by 5.",
+      options: ["1", "2", "3", "4"],
+      answer: 2
+    },
+    {
+      section: "Aptitude",
+      q: "4. Simplify: 48 ÷ 12 × [9 ÷ 3 of 2 + (15 - 7) ÷ 4]",
+      options: ["10", "14", "16", "22"],
+      answer: 1
+    },
+    {
+      section: "Aptitude",
+      q: "5. What is the smallest 4-digit number which when divided by 12, 15, 18, and 27 leaves a remainder of 5 in each case?",
+      options: ["1080", "1085", "1125", "1185"],
+      answer: 1
+    },
+    {
+      section: "Aptitude",
+      q: "6. Find the number of trailing zeros at the end of the product 1 × 2 × 3 × ... × 125.",
+      options: ["28", "30", "31", "32"],
+      answer: 2
+    },
+    {
+      section: "Aptitude",
+      q: "7. Which of the following numbers is completely divisible by 11?",
+      options: ["4823718", "5938241", "7348912", "8192735"],
+      answer: 0
+    },
+    {
+      section: "Aptitude",
+      q: "8. Evaluate: (0.87 × 0.87 × 0.87 + 0.13 × 0.13 × 0.13) / (0.87 × 0.87 - 0.87 × 0.13 + 0.13 × 0.13)",
+      options: ["0.74", "0.87", "1.00", "1.13"],
+      answer: 2
+    },
+    {
+      section: "Aptitude",
+      q: "9. A number when divided by 296 leaves a remainder 75. When the same number is divided by 37, what will be the remainder?",
+      options: ["1", "2", "8", "11"],
+      answer: 0
+    },
+    {
+      section: "Aptitude",
+      q: "10. What is the unit digit of 7^95 - 3^58?",
+      options: ["0", "4", "6", "7"],
+      answer: 1
+    },
+    {
+      section: "Aptitude",
+      q: "11. Express the recurring decimal 0.454545... as a fraction in its simplest form.",
+      options: ["5/11", "9/20", "45/99", "45/100"],
+      answer: 0
+    },
+    {
+      section: "Aptitude",
+      q: "12. Find the sum of all natural numbers between 100 and 200 which are multiples of 3.",
+      options: ["4850", "4950", "5050", "5100"],
+      answer: 1
+    },
+    {
+      section: "Aptitude",
+      q: "13. Simplify: 1 + 1 / (1 + 1 / (1 + 2/3))",
+      options: ["8/5", "11/8", "13/8", "15/8"],
+      answer: 2
+    },
+    {
+      section: "Aptitude",
+      q: "14. How many prime numbers are there between 50 and 100?",
+      options: ["9", "10", "11", "12"],
+      answer: 1
+    },
+    {
+      section: "Aptitude",
+      q: "15. If 3^(x - y) = 27 and 3^(x + y) = 243, then what is the value of x?",
+      options: ["0", "2", "4", "6"],
+      answer: 2
+    },
+    {
+      section: "Aptitude",
+      q: "16. What is the remainder when (67^67 + 67) is divided by 68?",
+      options: ["1", "63", "66", "67"],
+      answer: 2
+    },
+    {
+      section: "Aptitude",
+      q: "17. Find the total number of factors (divisors) of 360.",
+      options: ["18", "20", "24", "30"],
+      answer: 2
+    },
+    {
+      section: "Aptitude",
+      q: "18. Simplify: sqrt(15612 + sqrt(154 + sqrt(225)))",
+      options: ["123", "125", "127", "135"],
+      answer: 1
+    },
+    {
+      section: "Aptitude",
+      q: "19. In a division sum, the divisor is 10 times the quotient and 5 times the remainder. If the remainder is 46, what is the dividend?",
+      options: ["4236", "4306", "4336", "5336"],
+      answer: 3
+    },
+    {
+      section: "Aptitude",
+      q: "20. Which of the following fractions is the largest?",
+      options: ["7/8", "13/16", "31/40", "63/80"],
+      answer: 0
+    },
+    {
+      section: "Aptitude",
+      q: "21. The sum of two numbers is 45 and their difference is 1/9 of their sum. What is their LCM?",
+      options: ["100", "150", "200", "250"],
+      answer: 0
+    },
+    {
+      section: "Aptitude",
+      q: "22. Simplify: (999 995/999) × 999",
+      options: ["990809", "998996", "998999", "999824"],
+      answer: 1
+    },
+    {
+      section: "Aptitude",
+      q: "23. What least number must be subtracted from 13601 so that the remainder is divisible by 87?",
+      options: ["23", "29", "31", "37"],
+      answer: 1
+    },
+    {
+      section: "Aptitude",
+      q: "24. If a + b + c = 13 and a^2 + b^2 + c^2 = 69, find the value of ab + bc + ca.",
+      options: ["40", "45", "50", "55"],
+      answer: 2
+    },
+    {
+      section: "Aptitude",
+      q: "25. Find the value of (1 - 1/2)(1 - 1/3)(1 - 1/4)...(1 - 1/100).",
+      options: ["1/100", "99/100", "1/50", "1/99"],
+      answer: 0
+    },
+
+    // SECTION B: CURRENT AFFAIRS (Questions 26 to 50) - Dec 2025, Jan 2026 & Dec 2026
+    {
+      section: "Current Affairs",
+      q: "26. Which country served as the host of the G20 Leaders' Summit in late 2025?",
+      options: ["Brazil", "South Africa", "United States", "India"],
+      answer: 1
+    },
+    {
+      section: "Current Affairs",
+      q: "27. National Mathematics Day is observed across India every year on December 22 to commemorate the birth anniversary of:",
+      options: ["C.V. Raman", "Srinivasa Ramanujan", "Satyendra Nath Bose", "P.C. Mahalanobis"],
+      answer: 1
+    },
+    {
+      section: "Current Affairs",
+      q: "28. Who was sworn in as the Chief Justice of India (CJI) in November 2025?",
+      options: ["Justice Sanjiv Khanna", "Justice B.R. Gavai", "Justice Surya Kant", "Justice Vikram Nath"],
+      answer: 2
+    },
+    {
+      section: "Current Affairs",
+      q: "29. Which day is observed in India as 'Good Governance Day' on December 25?",
+      options: ["Birth anniversary of Atal Bihari Vajpayee", "Birth anniversary of Sardar Patel", "Birth anniversary of Dr. B.R. Ambedkar", "Birth anniversary of Lal Bahadur Shastri"],
+      answer: 0
+    },
+    {
+      section: "Current Affairs",
+      q: "30. In January 2026, India celebrated which edition of its Republic Day on January 26?",
+      options: ["75th", "76th", "77th", "78th"],
+      answer: 2
+    },
+    {
+      section: "Current Affairs",
+      q: "31. Which Indian city traditionally hosts the Pravasi Bharatiya Divas (PBD) or serves as the focal hub for NRI engagements around January 9?",
+      options: ["Bhubaneswar", "Indore", "Varanasi", "Bengaluru"],
+      answer: 0
+    },
+    {
+      section: "Current Affairs",
+      q: "32. The Padma Awards are announced annually on the eve of which national occasion?",
+      options: ["Independence Day", "Republic Day", "Gandhi Jayanti", "Constitution Day"],
+      answer: 1
+    },
+    {
+      section: "Current Affairs",
+      q: "33. Which organization releases the annual 'World Economic Outlook' report every January and October?",
+      options: ["World Bank", "International Monetary Fund (IMF)", "World Trade Organization (WTO)", "World Economic Forum (WEF)"],
+      answer: 1
+    },
+    {
+      section: "Current Affairs",
+      q: "34. Where is the annual meeting of the World Economic Forum (WEF) held every January?",
+      options: ["Geneva, Switzerland", "Davos, Switzerland", "Vienna, Austria", "Brussels, Belgium"],
+      answer: 1
+    },
+    {
+      section: "Current Affairs",
+      q: "35. In Andhra Pradesh, which flagship irrigation project is treated as the lifeline of the state for interlinking the Godavari and Krishna rivers?",
+      options: ["Pattiseema Project", "Polavaram Project", "Veligonda Project", "Handri-Neeva Project"],
+      answer: 1
+    },
+    {
+      section: "Current Affairs",
+      q: "36. National Voters' Day is celebrated in India on January 25 to mark the foundation day of which constitutional body?",
+      options: ["Union Public Service Commission", "Election Commission of India", "Comptroller and Auditor General", "Finance Commission"],
+      answer: 1
+    },
+    {
+      section: "Current Affairs",
+      q: "37. Which Indian space mission focuses on human spaceflight to Low Earth Orbit (LEO) with a three-member crew?",
+      options: ["Chandrayaan-4", "Aditya-L1", "Gaganyaan", "Shukrayaan-1"],
+      answer: 2
+    },
+    {
+      section: "Current Affairs",
+      q: "38. Under the 'One Nation One Election' framework discussed in Parliament, simultaneous elections are proposed for:",
+      options: ["Lok Sabha and Rajya Sabha", "Lok Sabha and State Legislative Assemblies", "Rajya Sabha and State Legislative Councils", "Panchayats and Municipalities only"],
+      answer: 1
+    },
+    {
+      section: "Current Affairs",
+      q: "39. Which Indian state launched the 'Talliki Vandanam' financial assistance scheme for school-going children's mothers?",
+      options: ["Telangana", "Andhra Pradesh", "Karnataka", "Tamil Nadu"],
+      answer: 1
+    },
+    {
+      section: "Current Affairs",
+      q: "40. Human Rights Day is observed globally every year on December 10 to mark the adoption of the UDHR by the:",
+      options: ["League of Nations", "UN General Assembly", "International Court of Justice", "European Parliament"],
+      answer: 1
+    },
+    {
+      section: "Current Affairs",
+      q: "41. Which constitutional amendment granted constitutional status to Panchayati Raj Institutions in India?",
+      options: ["71st Amendment", "73rd Amendment", "74th Amendment", "86th Amendment"],
+      answer: 1
+    },
+    {
+      section: "Current Affairs",
+      q: "42. What is the primary objective of the 'PM Surya Ghar: Muft Bijli Yojana'?",
+      options: ["Free agricultural pump sets", "Rooftop solar installation for 1 crore households", "Solar street lights in border villages", "Subsidized electric vehicles"],
+      answer: 1
+    },
+    {
+      section: "Current Affairs",
+      q: "43. National Startup Day in India is celebrated every year on:",
+      options: ["January 12", "January 15", "January 16", "January 23"],
+      answer: 2
+    },
+    {
+      section: "Current Affairs",
+      q: "44. Which day is observed as 'Parakram Diwas' on January 23 across India?",
+      options: ["Birth anniversary of Netaji Subhas Chandra Bose", "Birth anniversary of Bhagat Singh", "Birth anniversary of Swami Vivekananda", "Birth anniversary of Chandrashekhar Azad"],
+      answer: 0
+    },
+    {
+      section: "Current Affairs",
+      q: "45. The Reserve Bank of India's Monetary Policy Committee (MPC) consists of how many members?",
+      options: ["4 members", "5 members", "6 members", "8 members"],
+      answer: 2
+    },
+    {
+      section: "Current Affairs",
+      q: "46. Which tiger reserve in Andhra Pradesh is the largest tiger reserve in India by area?",
+      options: ["Kawal Tiger Reserve", "Nagarjunasagar-Srisailam Tiger Reserve", "Amrabad Tiger Reserve", "Papikonda National Park"],
+      answer: 1
+    },
+    {
+      section: "Current Affairs",
+      q: "47. 'Vijay Diwas' is commemorated every year on December 16 to honor India's victory in which war?",
+      options: ["1962 Sino-Indian War", "1965 Indo-Pak War", "1971 Indo-Pak War", "1999 Kargil War"],
+      answer: 2
+    },
+    {
+      section: "Current Affairs",
+      q: "48. Which Article of the Indian Constitution deals with the presentation of the Annual Financial Statement (Union Budget)?",
+      options: ["Article 110", "Article 112", "Article 117", "Article 280"],
+      answer: 1
+    },
+    {
+      section: "Current Affairs",
+      q: "49. Which Indian classical dance form originated in the Krishna district of Andhra Pradesh?",
+      options: ["Bharatanatyam", "Kuchipudi", "Mohiniyattam", "Odissi"],
+      answer: 1
+    },
+    {
+      section: "Current Affairs",
+      q: "50. National Energy Conservation Day is observed in India every year on:",
+      options: ["December 5", "December 14", "December 23", "December 29"],
+      answer: 1
+    }
+  ];
+
+  let timerInterval;
+  let timeRemaining = 50 * 60; // 50 minutes in seconds
+  let studentName = "";
+  let totalScore = 0;
+  let aptScore = 0;
+  let caScore = 0;
+  let correctCount = 0;
+  let wrongCount = 0;
+  let unansweredCount = 0;
+
+  document.getElementById("totalQCount").textContent = questions.length;
+
+  function startExam() {
+    const nameInput = document.getElementById("studentName").value.trim();
+    const errorMsg = document.getElementById("errorMsg");
+
+    if (!nameInput) {
+      errorMsg.classList.remove("hidden");
+      return;
+    }
+
+    errorMsg.classList.add("hidden");
+    studentName = nameInput;
+    document.getElementById("displayStudentName").textContent = "Candidate: " + studentName;
+
+    renderQuestions();
+
+    document.getElementById("startScreen").classList.add("hidden");
+    document.getElementById("examScreen").classList.remove("hidden");
+    window.scrollTo(0, 0);
+
+    startTimer();
+  }
+
+  function renderQuestions() {
+    const container = document.getElementById("questionsContainer");
+    container.innerHTML = "";
+
+    questions.forEach((item, index) => {
+      if (index === 0) {
+        const secA = document.createElement("div");
+        secA.className = "section-banner";
+        secA.textContent = "Section A: Quantitative Aptitude (Q1 - Q25)";
+        container.appendChild(secA);
+      } else if (index === 25) {
+        const secB = document.createElement("div");
+        secB.className = "section-banner";
+        secB.textContent = "Section B: Current Affairs & General Awareness (Q26 - Q50)";
+        container.appendChild(secB);
+      }
+
+      const card = document.createElement("div");
+      card.className = "q-card";
+
+      const badgeClass = item.section === "Aptitude" ? "badge-apt" : "badge-ca";
+
+      let optionsHTML = "";
+      item.options.forEach((opt, optIdx) => {
+        optionsHTML += `
+          <label class="option-label">
+            <input type="radio" name="q_${index}" value="${optIdx}" />
+            <span>${opt}</span>
+          </label>
+        `;
+      });
+
+      card.innerHTML = `
+        <span class="badge ${badgeClass}">${item.section}</span>
+        <div class="q-title">${item.q}</div>
+        <div>${optionsHTML}</div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  function startTimer() {
+    timerInterval = setInterval(() => {
+      timeRemaining--;
+      const mins = Math.floor(timeRemaining / 60);
+      const secs = timeRemaining % 60;
+      document.getElementById("timerDisplay").textContent =
+        String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+
+      if (timeRemaining <= 0) {
+        clearInterval(timerInterval);
+        alert("Time is up! Submitting your exam automatically.");
+        submitExam();
+      }
+    }, 1000);
+  }
+
+  function submitExam() {
+    clearInterval(timerInterval);
+    totalScore = 0;
+    aptScore = 0;
+    caScore = 0;
+    correctCount = 0;
+    wrongCount = 0;
+    unansweredCount = 0;
+
+    const keysheetContainer = document.getElementById("keysheetContainer");
+    keysheetContainer.innerHTML = "";
+
+    questions.forEach((item, index) => {
+      const selected = document.querySelector(`input[name="q_${index}"]:checked`);
+      const userVal = selected ? parseInt(selected.value, 10) : -1;
+
+      const isCorrect = userVal === item.answer;
+      if (userVal === -1) {
+        unansweredCount++;
+      } else if (isCorrect) {
+        correctCount++;
+        totalScore++;
+        if (item.section === "Aptitude") aptScore++;
+        else caScore++;
+      } else {
+        wrongCount++;
+      }
+
+      const userText = userVal === -1 ? "Not Answered" : item.options[userVal];
+      const correctText = item.options[item.answer];
+      const statusClass = userVal === -1 ? "unans-text" : (isCorrect ? "correct-ans" : "wrong-ans");
+
+      const reviewDiv = document.createElement("div");
+      reviewDiv.className = "review-item";
+      reviewDiv.innerHTML = `
+        <div><strong>${item.q}</strong></div>
+        <div>Your Answer: <span class="${statusClass}">${userText}</span></div>
+        <div>Correct Answer: <span class="correct-ans">${correctText}</span></div>
+      `;
+      keysheetContainer.appendChild(reviewDiv);
+    });
+
+    const percentage = ((totalScore / questions.length) * 100).toFixed(1);
+    document.getElementById("scoreSummary").innerHTML = `
+      <p style="color:#202124; margin-bottom:4px;"><strong>Student Name:</strong> ${studentName}</p>
+      <p style="color:#202124; margin-bottom:4px;"><strong>Total Score:</strong> ${totalScore} / ${questions.length} (${percentage}%)</p>
+      <p style="color:#202124; margin-bottom:8px;"><strong>Correct:</strong> ${correctCount} | <strong>Wrong:</strong> ${wrongCount} | <strong>Unanswered:</strong> ${unansweredCount}</p>
+      <div class="breakdown-grid">
+        <div class="breakdown-card">
+          <div style="font-size:0.85rem; color:var(--muted);">Quantitative Aptitude</div>
+          <div style="font-size:1.1rem; font-weight:700; color:var(--primary);">${aptScore} / 25</div>
+        </div>
+        <div class="breakdown-card">
+          <div style="font-size:0.85rem; color:var(--muted);">Current Affairs</div>
+          <div style="font-size:1.1rem; font-weight:700; color:var(--badge-ca-text);">${caScore} / 25</div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("examScreen").classList.add("hidden");
+    document.getElementById("resultScreen").classList.remove("hidden");
+    window.scrollTo(0, 0);
+  }
+
+  function downloadPDF() {
+    window.print();
+  }
+
+  function shareWhatsApp() {
+    const text = `*Day 3 Exam Result*
+Name: ${studentName}
+Total Score: ${totalScore} / ${questions.length}
+Correct: ${correctCount} | Wrong: ${wrongCount} | Unanswered: ${unansweredCount}
+Aptitude: ${aptScore}/25 | Current Affairs: ${caScore}/25`;
+    const url = "https://api.whatsapp.com/send?text=" + encodeURIComponent(text);
+    window.open(url, "_blank");
+  }
+</script>
+
+</body>
+</html>
