@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 4 - Aptitude & Current Affairs Practice Exam</title>
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --primary-dark: #1557b0;
+      --success: #188038;
+      --danger: #d93025;
+      --whatsapp: #25D366;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #202124;
+      --muted: #5f6368;
+      --border: #dadce0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      padding: 24px;
+    }
+    h1 { font-size: 1.5rem; color: var(--primary); margin-bottom: 8px; }
+    h2 { font-size: 1.25rem; margin-bottom: 12px; }
+    p { margin-bottom: 12px; color: var(--muted); }
+    .hidden { display: none !important; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .badge-apt { background: #e8f0fe; color: #1967d2; }
+    .badge-ca { background: #fef7e0; color: #b06000; }
+    .syllabus-box {
+      background: #f8f9fa;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+    }
+    .input-group { margin: 16px 0; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.2s;
+      margin: 6px 4px 6px 0;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-whatsapp { background: var(--whatsapp); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+
+    .exam-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--bg);
+      position: sticky;
+      top: 0;
+      background: var(--card);
+      z-index: 10;
+    }
+    .timer {
+      font-weight: 700;
+      color: var(--danger);
+      background: #fce8e6;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 1.05rem;
+    }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .q-title { font-weight: 600; margin-bottom: 12px; color: var(--text); font-size: 1.02rem; }
+    .option-label {
+      display: flex;
+      align-items: center;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .option-label:hover { background: #f1f3f4; }
+    .option-label input { margin-right: 10px; transform: scale(1.2); }
+
+    .score-box {
+      background: #e8f0fe;
+      border-left: 5px solid var(--primary);
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .breakdown-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .review-item {
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    .correct-ans { color: var(--success); font-weight: 600; }
+    .wrong-ans { color: var(--danger); font-weight: 600; }
+    .explanation-box {
+      margin-top: 6px;
+      font-size: 0.9rem;
+      color: #3c4043;
+      background: #f8f9fa;
+      padding: 8px 12px;
+      border-radius: 6px;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { box-shadow: none; max-width: 100%; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- SCREEN 1: START SCREEN -->
+  <div id="startScreen">
+    <h1>Day 4: Aptitude & Current Affairs Mock Test</h1>
+    <p>Daily Practice Schedule &bull; UPSC Group 1 & Group 2 / State PSC Pattern</p>
+
+    <div class="syllabus-box">
+      <strong>Today's Syllabus Coverage:</strong>
+      <ul style="margin-left: 20px; margin-top: 6px; color: #3c4043;">
+        <li><strong>Quantitative Aptitude (Q1–Q25):</strong> HCF, LCM & Averages (Prime factorization, fraction HCF/LCM, weighted average, age-based averages)</li>
+        <li><strong>Current Affairs (Q26–Q50):</strong> Dec 2025 & Jan 2026 Compilations + Dec 2026 National, International & AP State Updates</li>
+      </ul>
+    </div>
+
+    <ul style="margin-left: 20px; margin-bottom: 16px; color: #3c4043;">
+      <li>Total Questions: <strong id="totalQCount">50</strong></li>
+      <li>Duration: <strong>50 Minutes</strong></li>
+      <li>Marking Scheme: <strong>+1 mark</strong> for each correct answer (No negative marking)</li>
+    </ul>
+
+    <div class="input-group">
+      <label for="studentName">Enter Student Full Name *</label>
+      <input type="text" id="studentName" placeholder="e.g., Sai Kiran" required />
+    </div>
+
+    <button type="button" id="startBtn" class="btn btn-primary" onclick="startExam()">Start Test</button>
+    <p id="errorMsg" style="color: #d93025; font-size: 0.9rem; margin-top: 8px;" class="hidden">Please enter your name to start the exam.</p>
+  </div>
+
+  <!-- SCREEN 2: EXAM SCREEN -->
+  <div id="examScreen" class="hidden">
+    <div class="exam-header">
+      <div>
+        <strong id="displayStudentName">Student</strong>
+        <div style="font-size: 0.85rem; color: var(--muted);">Day 4 &bull; HCF, LCM, Averages & Current Affairs</div>
+      </div>
+      <div class="timer" id="timerDisplay">50:00</div>
+    </div>
+
+    <div id="questionsContainer"></div>
+
+    <div style="margin-top: 20px; text-align: right;">
+      <button type="button" class="btn btn-success" onclick="submitExam()">Submit Exam</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: RESULT & KEYSHEET SCREEN -->
+  <div id="resultScreen" class="hidden">
+    <h1>Day 4 Exam Result & Answer Keysheet</h1>
+    <div class="score-box" id="scoreSummary"></div>
+
+    <div class="no-print" style="margin-bottom: 20px;">
+      <button type="button" class="btn btn-primary" onclick="downloadPDF()">Download / Save Keysheet PDF</button>
+      <button type="button" class="btn btn-whatsapp" onclick="shareWhatsApp()">Send Marks on WhatsApp</button>
+      <button type="button" class="btn btn-outline" onclick="location.reload()">Retake Test</button>
+    </div>
+
+    <h2>Detailed Answer Keysheet & Explanations</h2>
+    <div id="keysheetContainer"></div>
+  </div>
+</div>
+
+<script>
+  const questions = [{"section": "Quantitative Aptitude", "q": "1. Find the Highest Common Factor (HCF) of 144, 180, and 192.", "options": ["6", "12", "18", "24"], "answer": 1, "explanation": "Prime factorization: 144 = 2^4 × 3^2, 180 = 2^2 × 3^2 × 5, 192 = 2^6 × 3. Common factors with lowest powers = 2^2 × 3 = 12."}, {"section": "Quantitative Aptitude", "q": "2. What is the Least Common Multiple (LCM) of 24, 36, and 40?", "options": ["120", "240", "360", "480"], "answer": 2, "explanation": "24 = 2^3 × 3, 36 = 2^2 × 3^2, 40 = 2^3 × 5. LCM = 2^3 × 3^2 × 5 = 8 × 9 × 5 = 360."}, {"section": "Quantitative Aptitude", "q": "3. Find the HCF of the fractions 2/3, 8/9, 64/81, and 10/27.", "options": ["2/81", "2/3", "160/3", "160/81"], "answer": 0, "explanation": "HCF of fractions = HCF(2, 8, 64, 10) / LCM(3, 9, 81, 27) = 2 / 81."}, {"section": "Quantitative Aptitude", "q": "4. Find the LCM of the fractions 3/4, 6/7, and 9/8.", "options": ["3/56", "18", "9/2", "18/56"], "answer": 1, "explanation": "LCM of fractions = LCM(3, 6, 9) / HCF(4, 7, 8) = 18 / 1 = 18."}, {"section": "Quantitative Aptitude", "q": "5. Two numbers are in the ratio 3 : 4 and their LCM is 84. What is the greater number?", "options": ["21", "24", "28", "84"], "answer": 2, "explanation": "Let the numbers be 3x and 4x. LCM = 12x = 84 => x = 7. Greater number = 4 × 7 = 28."}, {"section": "Quantitative Aptitude", "q": "6. The product of two numbers is 4107. If the HCF of these numbers is 37, then the greater number is:", "options": ["101", "107", "111", "185"], "answer": 2, "explanation": "Let the numbers be 37a and 37b. 37a × 37b = 4107 => ab = 3. Co-prime pairs for (a, b) = (1, 3). Greater number = 37 × 3 = 111."}, {"section": "Quantitative Aptitude", "q": "7. Find the greatest number that will divide 43, 91, and 183 so as to leave the same remainder in each case.", "options": ["4", "7", "9", "13"], "answer": 0, "explanation": "Required number = HCF of (91 - 43), (183 - 91), and (183 - 43) = HCF(48, 92, 140) = 4."}, {"section": "Quantitative Aptitude", "q": "8. Six bells commence tolling together and toll at intervals of 2, 4, 6, 8, 10, and 12 seconds respectively. In 30 minutes, how many times do they toll together?", "options": ["10", "15", "16", "18"], "answer": 2, "explanation": "LCM(2, 4, 6, 8, 10, 12) = 120 seconds = 2 minutes. In 30 minutes, they toll together (30 / 2) + 1 = 16 times."}, {"section": "Quantitative Aptitude", "q": "9. The least multiple of 7, which leaves a remainder of 4, when divided by 6, 9, 15, and 18 is:", "options": ["74", "94", "184", "364"], "answer": 3, "explanation": "LCM(6, 9, 15, 18) = 90. Number is 90k + 4. For k = 4, 90(4) + 4 = 364, which is divisible by 7."}, {"section": "Quantitative Aptitude", "q": "10. Find the HCF of 1.08, 0.36, and 0.9.", "options": ["0.03", "0.09", "0.18", "0.36"], "answer": 2, "explanation": "Converting to hundredths: 108, 36, 90. HCF(108, 36, 90) = 18. Dividing by 100 gives 0.18."}, {"section": "Quantitative Aptitude", "q": "11. Three numbers are in the ratio 1 : 2 : 3 and their HCF is 12. The numbers are:", "options": ["4, 8, 12", "5, 10, 15", "10, 20, 30", "12, 24, 36"], "answer": 3, "explanation": "Numbers are 1×12, 2×12, 3×12 = 12, 24, 36."}, {"section": "Quantitative Aptitude", "q": "12. Find the smallest number of five digits exactly divisible by 16, 24, 36, and 54.", "options": ["10000", "10080", "10368", "10800"], "answer": 2, "explanation": "LCM(16, 24, 36, 54) = 432. Smallest 5-digit number = 10000. 10000 = 432 × 23 + 64. Required number = 10000 + (432 - 64) = 10368."}, {"section": "Quantitative Aptitude", "q": "13. Find the average of first 40 natural numbers.", "options": ["20", "20.5", "21", "40.5"], "answer": 1, "explanation": "Average of first n natural numbers = (n + 1) / 2 = (40 + 1) / 2 = 20.5."}, {"section": "Quantitative Aptitude", "q": "14. The average of 20 numbers is zero. Of them, at the most, how many may be greater than zero?", "options": ["0", "1", "10", "19"], "answer": 3, "explanation": "Sum of 20 numbers = 0. Thus, 19 numbers can be positive and the 20th number can be equal to the negative sum of those 19."}, {"section": "Quantitative Aptitude", "q": "15. The average weight of 8 persons increases by 2.5 kg when a new person comes in place of one of them weighing 65 kg. What is the weight of the new person?", "options": ["76 kg", "76.5 kg", "85 kg", "80 kg"], "answer": 2, "explanation": "Total weight increased = 8 × 2.5 = 20 kg. Weight of new person = 65 + 20 = 85 kg."}, {"section": "Quantitative Aptitude", "q": "16. A class has 30 boys and 20 girls. The average score of boys is 70 and that of girls is 80. Find the weighted average score of the entire class.", "options": ["74", "75", "76", "72"], "answer": 0, "explanation": "Weighted average = (30×70 + 20×80) / (30 + 20) = (2100 + 1600) / 50 = 3700 / 50 = 74."}, {"section": "Quantitative Aptitude", "q": "17. The average age of a husband, wife, and their child 3 years ago was 27 years and that of wife and the child 5 years ago was 20 years. The present age of the husband is:", "options": ["35 years", "40 years", "50 years", "45 years"], "answer": 1, "explanation": "Sum of present ages of H+W+C = (27×3) + 9 = 90. Sum of present ages of W+C = (20×2) + 10 = 50. Husband's present age = 90 - 50 = 40 years."}, {"section": "Quantitative Aptitude", "q": "18. A batsman makes a score of 87 runs in the 17th inning and thus increases his average by 3. Find his average after 17th inning.", "options": ["36", "39", "42", "45"], "answer": 1, "explanation": "Let average after 17 innings be x. Then 16(x - 3) + 87 = 17x => 16x - 48 + 87 = 17x => x = 39."}, {"section": "Quantitative Aptitude", "q": "19. The average of 7 consecutive odd numbers is 25. What is the largest of these numbers?", "options": ["29", "31", "33", "27"], "answer": 1, "explanation": "The middle (4th) number is 25. The 7 consecutive odd numbers are 19, 21, 23, 25, 27, 29, 31. Largest = 31."}, {"section": "Quantitative Aptitude", "q": "20. The average monthly income of P and Q is Rs. 5050. The average monthly income of Q and R is Rs. 6250 and the average monthly income of P and R is Rs. 5200. What is the monthly income of P?", "options": ["Rs. 3500", "Rs. 4000", "Rs. 4050", "Rs. 5000"], "answer": 1, "explanation": "P+Q = 10100, Q+R = 12500, P+R = 10400. Adding all: 2(P+Q+R) = 33000 => P+Q+R = 16500. P = 16500 - 12500 = 4000."}, {"section": "Quantitative Aptitude", "q": "21. The average of 50 numbers is 38. If two numbers, namely 45 and 55 are discarded, the average of the remaining numbers is:", "options": ["36.5", "37.0", "37.5", "37.52"], "answer": 2, "explanation": "Total sum = 50 × 38 = 1900. Remaining sum = 1900 - (45 + 55) = 1800. New average = 1800 / 48 = 37.5."}, {"section": "Quantitative Aptitude", "q": "22. The average age of 36 students in a group is 14 years. When teacher's age is included to it, the average increases by one. What is the teacher's age in years?", "options": ["31", "36", "51", "50"], "answer": 2, "explanation": "Teacher's age = (37 × 15) - (36 × 14) = 555 - 504 = 51 years."}, {"section": "Quantitative Aptitude", "q": "23. A library has an average of 510 visitors on Sundays and 240 on other days. The average number of visitors per day in a month of 30 days beginning with a Sunday is:", "options": ["250", "276", "280", "285"], "answer": 3, "explanation": "A 30-day month starting with Sunday has 5 Sundays and 25 other days. Average = (5×510 + 25×240) / 30 = (2550 + 6000) / 30 = 8550 / 30 = 285."}, {"section": "Quantitative Aptitude", "q": "24. The average weight of A, B, and C is 45 kg. If the average weight of A and B be 40 kg and that of B and C be 43 kg, then the weight of B is:", "options": ["17 kg", "20 kg", "26 kg", "31 kg"], "answer": 3, "explanation": "A+B+C = 135; A+B = 80; B+C = 86. B = (A+B) + (B+C) - (A+B+C) = 80 + 86 - 135 = 31 kg."}, {"section": "Quantitative Aptitude", "q": "25. In a family, the average age of a father and a mother is 35 years. The average age of the father, mother, and their only son is 27 years. What is the age of the son?", "options": ["10 years", "10.5 years", "11 years", "12 years"], "answer": 2, "explanation": "F + M = 70. F + M + S = 81. Son's age = 81 - 70 = 11 years."}, {"section": "Current Affairs", "q": "26. Which country hosted the G20 Leaders' Summit at the end of 2025 before handing over the presidency for 2026?", "options": ["Brazil", "South Africa", "United States", "India"], "answer": 1, "explanation": "South Africa held the G20 Presidency in 2025 and hosted the summit in Johannesburg before handing over to the United States for 2026."}, {"section": "Current Affairs", "q": "27. Who was awarded the Padma Vibhushan in the 2026 Republic Day Honours list for distinguished service in Public Affairs?", "options": ["M. Venkaiah Naidu", "O. Rajagopal", "S. M. Krishna", "Sharad Pawar"], "answer": 2, "explanation": "Former Karnataka CM and External Affairs Minister S. M. Krishna was posthumously honoured with the Padma Vibhushan in the Republic Day 2026 honours."}, {"section": "Current Affairs", "q": "28. What is the primary objective of the 'Viksit Bharat Sankalp' rural infrastructure sprint launched across states in January 2026?", "options": ["100% saturation of flagship central welfare schemes", "Privatization of rural cooperative banks", "Replacement of MGNREGA with urban vouchers", "Export subsidies for IT parks"], "answer": 0, "explanation": "The campaign focused on last-mile saturation of flagship welfare schemes including housing, clean water, and financial inclusion."}, {"section": "Current Affairs", "q": "29. Which Indian state topped the Good Governance Index (GGI) composite rankings released in December 2025?", "options": ["Gujarat", "Maharashtra", "Tamil Nadu", "Andhra Pradesh"], "answer": 0, "explanation": "Gujarat retained the top spot among Group A states in the composite Good Governance Index rankings."}, {"section": "Current Affairs", "q": "30. National Voters' Day is observed across India every year on January 25 to commemorate the foundation day of:", "options": ["Supreme Court of India", "Election Commission of India", "NITI Aayog", "Union Public Service Commission"], "answer": 1, "explanation": "National Voters' Day marks the foundation of the Election Commission of India on January 25, 1950."}, {"section": "Current Affairs", "q": "31. Which tableau won the Best Tableau Award among States/UTs during the 77th Republic Day Parade on January 26, 2026?", "options": ["Uttar Pradesh", "Andhra Pradesh", "Odisha", "Uttarakhand"], "answer": 0, "explanation": "Uttar Pradesh's tableau showcasing cultural heritage and modern infrastructure won top honours at the 2026 Republic Day Parade."}, {"section": "Current Affairs", "q": "32. In January 2026, which Indian space mission successfully demonstrated autonomous orbital docking in Low Earth Orbit (LEO)?", "options": ["SpaDeX", "Aditya-L1", "XPoSat", "Gaganyaan-G1"], "answer": 0, "explanation": "ISRO's Space Docking Experiment (SpaDeX) successfully demonstrated autonomous satellite docking in January 2026."}, {"section": "Current Affairs", "q": "33. Under Andhra Pradesh's 'Talliki Vandanam' welfare initiative, financial assistance is provided annually to mothers for:", "options": ["Maternal nutrition only", "Educating school-going children from Class 1 to 12", "Starting micro-dairy enterprises", "Purchasing solar rooftop panels"], "answer": 1, "explanation": "Talliki Vandanam provides annual financial support to mothers/guardians for each school-going child to curb dropout rates."}, {"section": "Current Affairs", "q": "34. Which city hosted the 18th Pravasi Bharatiya Divas (PBD) Convention in January 2025/2026 cycle?", "options": ["Bhubaneswar", "Indore", "Varanasi", "Visakhapatnam"], "answer": 0, "explanation": "Bhubaneswar, Odisha hosted the 18th Pravasi Bharatiya Divas convention celebrating the Indian diaspora."}, {"section": "Current Affairs", "q": "35. Who took charge as the Chief Executive Officer (CEO) of NITI Aayog following the recent administrative reshuffle?", "options": ["B. V. R. Subrahmanyam", "Parameswaran Iyer", "Suman Bery", "Amitabh Kant"], "answer": 0, "explanation": "B. V. R. Subrahmanyam continues to serve as CEO of NITI Aayog, driving state-level economic transformation initiatives."}, {"section": "Current Affairs", "q": "36. What is the theme of the Union Cabinet's newly approved 'National Critical Mineral Mission'?", "options": ["Securing domestic and overseas supply chains for lithium, cobalt, and rare earths", "Exporting raw iron ore to European steel plants", "Banning all deep-sea exploration in the Indian Ocean", "Replacing coal thermal plants by 2027"], "answer": 0, "explanation": "The National Critical Mineral Mission aims to secure self-reliance in critical minerals essential for clean energy and electronics."}, {"section": "Current Affairs", "q": "37. Which country assumed the chairmanship of BRICS for the year 2026?", "options": ["Russia", "Brazil", "India", "South Africa"], "answer": 2, "explanation": "Following Russia (2024) and Brazil (2025), India assumed the BRICS chairmanship in 2026."}, {"section": "Current Affairs", "q": "38. The Polavaram Irrigation Project in Andhra Pradesh is being constructed across which major river?", "options": ["Krishna", "Godavari", "Penna", "Tungabhadra"], "answer": 1, "explanation": "Polavaram is a multi-purpose national irrigation project located on the Godavari River in Andhra Pradesh."}, {"section": "Current Affairs", "q": "39. Which Indian wetland was recently added to the Ramsar List of Wetlands of International Importance, taking India's tally past 85?", "options": ["Nanjarayan Bird Sanctuary", "Chilika Lake", "Keoladeo National Park", "Loktak Lake"], "answer": 0, "explanation": "Nanjarayan Bird Sanctuary (along with Kazhuveli and Tawa Reservoir) expanded India's Ramsar network."}, {"section": "Current Affairs", "q": "40. In December 2026 PIB updates, the 'PM Surya Ghar: Muft Bijli Yojana' crossed which major installation milestone?", "options": ["10 lakh rooftop solar installations", "50 lakh wind turbines", "100% nuclear grid transition", "5 lakh electric tractors"], "answer": 0, "explanation": "PM Surya Ghar: Muft Bijli Yojana surpassed 10 lakh residential rooftop solar installations across India."}, {"section": "Current Affairs", "q": "41. Which Indian Naval Ship was commissioned in December 2025/2026 as part of Project 17A stealth frigates?", "options": ["INS Nilgiri", "INS Vikrant", "INS Arihant", "INS Karanj"], "answer": 0, "explanation": "INS Nilgiri is the lead ship of the Project 17A class of stealth guided-missile frigates built by Mazagon Dock Shipbuilders."}, {"section": "Current Affairs", "q": "42. Who was appointed as the Chairperson of the 16th Finance Commission of India?", "options": ["Arvind Panagariya", "N. K. Singh", "Y. V. Reddy", "Vijay Kelkar"], "answer": 0, "explanation": "Former NITI Aayog Vice-Chairman Dr. Arvind Panagariya heads the 16th Finance Commission."}, {"section": "Current Affairs", "q": "43. Which state government launched the 'Deepam-2' scheme providing three free LPG cylinders per year to eligible households?", "options": ["Telangana", "Andhra Pradesh", "Karnataka", "Odisha"], "answer": 1, "explanation": "The Government of Andhra Pradesh launched the Deepam-2 scheme delivering three free cooking gas cylinders annually to eligible families."}, {"section": "Current Affairs", "q": "44. Good Governance Day is celebrated in India every year on December 25 to mark the birth anniversary of:", "options": ["Atal Bihari Vajpayee", "Madan Mohan Malaviya", "Chaudhary Charan Singh", "P. V. Narasimha Rao"], "answer": 0, "explanation": "December 25 is observed as Good Governance Day in honour of former Prime Minister Atal Bihari Vajpayee."}, {"section": "Current Affairs", "q": "45. Which organization releases the 'Financial Stability Report (FSR)' biannually in June and December?", "options": ["SEBI", "Reserve Bank of India (RBI)", "Ministry of Finance", "NITI Aayog"], "answer": 1, "explanation": "The Reserve Bank of India publishes the Financial Stability Report every June and December assessing systemic risks."}, {"section": "Current Affairs", "q": "46. What is the name of India's indigenously developed AI-driven language translation platform promoted for governance and education?", "options": ["Bhashini", "PARAM-Siddhi", "AIRAWAT", "DIKSHA"], "answer": 0, "explanation": "Bhashini (BHASHa INterface for India) is the National Language Translation Mission enabling real-time Indian language AI translation."}, {"section": "Current Affairs", "q": "47. Which city in Andhra Pradesh is being developed as a major green hydrogen hub under the National Green Hydrogen Mission?", "options": ["Pudimadaka (near Visakhapatnam)", "Kurnool", "Tirupati", "Anantapur"], "answer": 0, "explanation": "NTPC Green Energy's Green Hydrogen Hub at Pudimadaka near Visakhapatnam is a flagship project under the National Green Hydrogen Mission."}, {"section": "Current Affairs", "q": "48. National Girl Child Day is observed across India on which date in January?", "options": ["January 12", "January 15", "January 24", "January 30"], "answer": 2, "explanation": "National Girl Child Day is celebrated every year on January 24 by the Ministry of Women and Child Development."}, {"section": "Current Affairs", "q": "49. Which Indian classical dancer and Padma Vibhushan awardee is celebrated for popularizing Kuchipudi globally?", "options": ["Yamini Krishnamurthy", "Birju Maharaj", "Kelucharan Mohapatra", "Rukmini Devi Arundale"], "answer": 0, "explanation": "Dr. Yamini Krishnamurthy was an iconic exponent of Bharatanatyam and Kuchipudi dance forms."}, {"section": "Current Affairs", "q": "50. In Union Cabinet approvals of December 2026, 'One Nation One Subscription (ONOS)' aims to provide:", "options": ["Countrywide access to international scholarly research journals for government higher education institutions", "Single OTT subscription for all citizens", "Unified metro card across 50 cities", "Single GST registration for foreign tourists"], "answer": 0, "explanation": "One Nation One Subscription (ONOS) provides nationwide access to high-impact international scholarly journals for students and researchers in public institutions."}];
+
+  let timerInterval;
+  let timeRemaining = 50 * 60;
+  let studentName = "";
+  let finalScore = 0;
+  let aptScore = 0;
+  let caScore = 0;
+  let totalUnanswered = 0;
+  let totalWrong = 0;
+
+  document.getElementById("totalQCount").textContent = questions.length;
+
+  function startExam() {
+    const nameInput = document.getElementById("studentName").value.trim();
+    const errorMsg = document.getElementById("errorMsg");
+
+    if (!nameInput) {
+      errorMsg.classList.remove("hidden");
+      return;
+    }
+
+    errorMsg.classList.add("hidden");
+    studentName = nameInput;
+    document.getElementById("displayStudentName").textContent = "Candidate: " + studentName;
+
+    renderQuestions();
+
+    document.getElementById("startScreen").classList.add("hidden");
+    document.getElementById("examScreen").classList.remove("hidden");
+    window.scrollTo(0, 0);
+
+    startTimer();
+  }
+
+  function renderQuestions() {
+    const container = document.getElementById("questionsContainer");
+    container.innerHTML = "";
+
+    questions.forEach((item, index) => {
+      const card = document.createElement("div");
+      card.className = "q-card";
+
+      const badgeClass = item.section === "Quantitative Aptitude" ? "badge-apt" : "badge-ca";
+
+      let optionsHTML = "";
+      item.options.forEach((opt, optIdx) => {
+        optionsHTML += `
+          <label class="option-label">
+            <input type="radio" name="q_${index}" value="${optIdx}" />
+            <span>${opt}</span>
+          </label>
+        `;
+      });
+
+      card.innerHTML = `
+        <span class="badge ${badgeClass}">${item.section}</span>
+        <div class="q-title">${item.q}</div>
+        <div>${optionsHTML}</div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  function startTimer() {
+    timerInterval = setInterval(() => {
+      timeRemaining--;
+      const mins = Math.floor(timeRemaining / 60);
+      const secs = timeRemaining % 60;
+      document.getElementById("timerDisplay").textContent =
+        String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+
+      if (timeRemaining <= 0) {
+        clearInterval(timerInterval);
+        alert("Time is up! Submitting your exam automatically.");
+        submitExam();
+      }
+    }, 1000);
+  }
+
+  function submitExam() {
+    clearInterval(timerInterval);
+    finalScore = 0;
+    aptScore = 0;
+    caScore = 0;
+    totalUnanswered = 0;
+    totalWrong = 0;
+    let attempted = 0;
+
+    const keysheetContainer = document.getElementById("keysheetContainer");
+    keysheetContainer.innerHTML = "";
+
+    questions.forEach((item, index) => {
+      const selected = document.querySelector(`input[name="q_${index}"]:checked`);
+      const userVal = selected ? parseInt(selected.value, 10) : -1;
+
+      if (userVal === -1) {
+        totalUnanswered++;
+      } else {
+        attempted++;
+      }
+
+      const isCorrect = userVal === item.answer;
+      if (isCorrect) {
+        finalScore++;
+        if (item.section === "Quantitative Aptitude") {
+          aptScore++;
+        } else {
+          caScore++;
+        }
+      } else if (userVal !== -1) {
+        totalWrong++;
+      }
+
+      const userText = userVal === -1 ? "Not Answered" : item.options[userVal];
+      const correctText = item.options[item.answer];
+
+      const reviewDiv = document.createElement("div");
+      reviewDiv.className = "review-item";
+      reviewDiv.innerHTML = `
+        <div><strong>${item.q}</strong></div>
+        <div style="margin-top:4px;">Your Answer: <span class="${isCorrect ? 'correct-ans' : 'wrong-ans'}">${userText}</span></div>
+        <div>Correct Answer: <span class="correct-ans">${correctText}</span></div>
+        <div class="explanation-box"><strong>Explanation:</strong> ${item.explanation}</div>
+      `;
+      keysheetContainer.appendChild(reviewDiv);
+    });
+
+    const percentage = ((finalScore / questions.length) * 100).toFixed(1);
+    document.getElementById("scoreSummary").innerHTML = `
+      <p style="color:#202124; margin-bottom:4px;"><strong>Student Name:</strong> ${studentName}</p>
+      <p style="color:#202124; margin-bottom:4px;"><strong>Total Score:</strong> ${finalScore} / ${questions.length} (${percentage}%)</p>
+      <p style="color:#202124; margin-bottom:8px;"><strong>Correct:</strong> ${finalScore} | <strong>Wrong:</strong> ${totalWrong} | <strong>Unanswered:</strong> ${totalUnanswered}</p>
+      <div class="breakdown-grid">
+        <div class="breakdown-card">
+          <strong>Quantitative Aptitude</strong>
+          <div style="font-size:1.1rem; color:#1967d2; font-weight:700;">${aptScore} / 25</div>
+        </div>
+        <div class="breakdown-card">
+          <strong>Current Affairs</strong>
+          <div style="font-size:1.1rem; color:#b06000; font-weight:700;">${caScore} / 25</div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("examScreen").classList.add("hidden");
+    document.getElementById("resultScreen").classList.remove("hidden");
+    window.scrollTo(0, 0);
+  }
+
+  function downloadPDF() {
+    window.print();
+  }
+
+  function shareWhatsApp() {
+    const text = `*Day 4 Exam Result*\nName: ${studentName}\nTotal Score: ${finalScore} / ${questions.length}\nCorrect: ${finalScore} | Wrong: ${totalWrong} | Unanswered: ${totalUnanswered}\nAptitude: ${aptScore}/25 | Current Affairs: ${caScore}/25`;
+    const url = "https://api.whatsapp.com/send?text=" + encodeURIComponent(text);
+    window.open(url, "_blank");
+  }
+</script>
+
+</body>
+</html>
