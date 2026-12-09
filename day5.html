@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 5 - Aptitude & Current Affairs Practice Exam</title>
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --primary-dark: #1557b0;
+      --success: #188038;
+      --danger: #d93025;
+      --warning: #f9ab00;
+      --whatsapp: #25D366;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #202124;
+      --muted: #5f6368;
+      --border: #dadce0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      padding: 24px;
+    }
+    h1 { font-size: 1.5rem; color: var(--primary); margin-bottom: 8px; }
+    h2 { font-size: 1.2rem; margin: 16px 0 12px; color: var(--text); }
+    p { margin-bottom: 12px; color: var(--muted); }
+    .hidden { display: none !important; }
+    .input-group { margin: 16px 0; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.2s;
+      margin: 6px 4px 6px 0;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-whatsapp { background: var(--whatsapp); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+
+    /* Top Bar during Exam */
+    .exam-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--bg);
+      position: sticky;
+      top: 0;
+      background: var(--card);
+      z-index: 10;
+    }
+    .timer {
+      font-weight: 700;
+      color: var(--danger);
+      background: #fce8e6;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 1.05rem;
+    }
+
+    /* Section Badges & Question Cards */
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .badge-apt { background: #e8f0fe; color: #1967d2; }
+    .badge-ca { background: #fef7e0; color: #b06000; }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .q-title { font-weight: 600; margin-bottom: 12px; color: var(--text); }
+    .option-label {
+      display: flex;
+      align-items: center;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .option-label:hover { background: #f1f3f4; }
+    .option-label input { margin-right: 10px; transform: scale(1.2); }
+
+    /* Score Summary & Keysheet */
+    .score-box {
+      background: #e8f0fe;
+      border-left: 5px solid var(--primary);
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .stat-card {
+      background: #fff;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .review-item {
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    .correct-ans { color: var(--success); font-weight: 600; }
+    .wrong-ans { color: var(--danger); font-weight: 600; }
+    .unans-ans { color: var(--muted); font-weight: 600; }
+    .explanation {
+      margin-top: 6px;
+      font-size: 0.9rem;
+      color: #3c4043;
+      background: #f8f9fa;
+      padding: 8px 10px;
+      border-radius: 6px;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { box-shadow: none; max-width: 100%; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- SCREEN 1: START SCREEN -->
+  <div id="startScreen">
+    <h1>Day 5: Aptitude & Current Affairs Practice Exam</h1>
+    <p>Daily Practice Series — HCF, LCM & Averages (Day 5) + Current Affairs</p>
+    <ul style="margin-left: 20px; margin-bottom: 16px; color: #3c4043;">
+      <li>Total Questions: <strong id="totalQCount">50</strong> (25 Quantitative Aptitude + 25 Current Affairs)</li>
+      <li>Duration: <strong>50 Minutes</strong></li>
+      <li>Marking Scheme: <strong>+1 mark</strong> for each correct answer (No negative marking)</li>
+    </ul>
+
+    <div class="input-group">
+      <label for="studentName">Enter Student Full Name *</label>
+      <input type="text" id="studentName" placeholder="e.g., Sai Kiran" required />
+    </div>
+
+    <button type="button" id="startBtn" class="btn btn-primary" onclick="startExam()">Start Test</button>
+    <p id="errorMsg" style="color: #d93025; font-size: 0.9rem; margin-top: 8px;" class="hidden">Please enter your full name to start the exam.</p>
+  </div>
+
+  <!-- SCREEN 2: EXAM SCREEN -->
+  <div id="examScreen" class="hidden">
+    <div class="exam-header">
+      <div>
+        <strong id="displayStudentName">Candidate</strong>
+        <div style="font-size: 0.85rem; color: var(--muted);">Day 5 • 50 Questions</div>
+      </div>
+      <div class="timer" id="timerDisplay">50:00</div>
+    </div>
+
+    <div id="questionsContainer"></div>
+
+    <button type="button" class="btn btn-success" onclick="submitExam()">Submit Exam</button>
+  </div>
+
+  <!-- SCREEN 3: RESULT & KEYSHEET SCREEN -->
+  <div id="resultScreen" class="hidden">
+    <h1>Day 5 Exam Result & Answer Keysheet</h1>
+    <div class="score-box" id="scoreSummary"></div>
+
+    <div class="no-print" style="margin-bottom: 20px;">
+      <button type="button" class="btn btn-primary" onclick="downloadPDF()">Download / Save Keysheet PDF</button>
+      <button type="button" class="btn btn-whatsapp" onclick="shareWhatsApp()">Send Marks on WhatsApp</button>
+      <button type="button" class="btn btn-outline" onclick="location.reload()">Retake Test</button>
+    </div>
+
+    <h2>Detailed Answer Keysheet & Explanations</h2>
+    <div id="keysheetContainer"></div>
+  </div>
+</div>
+
+<script>
+  const questions = [
+    // SECTION A: QUANTITATIVE APTITUDE (Q1 - Q25) - HCF, LCM & Averages (Days 4-6 Block)
+    {
+      section: "Aptitude",
+      q: "1. Find the greatest number that will divide 43, 91, and 183 so as to leave the same remainder in each case.",
+      options: ["4", "7", "9", "13"],
+      answer: 0,
+      explanation: "Required number = HCF of (91 - 43), (183 - 91), and (183 - 43) = HCF of (48, 92, 140) = 4."
+    },
+    {
+      section: "Aptitude",
+      q: "2. The LCM of two numbers is 48. The numbers are in the ratio 2 : 3. What is the sum of the two numbers?",
+      options: ["28", "32", "40", "64"],
+      answer: 2,
+      explanation: "Let the numbers be 2x and 3x. Their LCM = 6x = 48 => x = 8. Sum = 2x + 3x = 5x = 40."
+    },
+    {
+      section: "Aptitude",
+      q: "3. Three bells ring at intervals of 12, 15, and 18 minutes respectively. If they ring together at 9:00 AM, when will they next ring together?",
+      options: ["11:00 AM", "11:30 AM", "12:00 PM", "12:30 PM"],
+      answer: 2,
+      explanation: "LCM of 12, 15, and 18 = 180 minutes = 3 hours. 9:00 AM + 3 hours = 12:00 PM."
+    },
+    {
+      section: "Aptitude",
+      q: "4. What is the least number which when divided by 5, 6, 7, and 8 leaves a remainder 3, but when divided by 9 leaves no remainder?",
+      options: ["1677", "1683", "2523", "3363"],
+      answer: 1,
+      explanation: "LCM of 5, 6, 7, 8 = 840. Number is of form 840k + 3. For k = 2, 840(2) + 3 = 1683, which is divisible by 9."
+    },
+    {
+      section: "Aptitude",
+      q: "5. The HCF and LCM of two numbers are 11 and 385 respectively. If one number lies between 75 and 125, find that number.",
+      options: ["77", "88", "99", "110"],
+      answer: 0,
+      explanation: "Product of numbers = 11 × 385 = 4235. Numbers are 11a and 11b where ab = 385/11 = 35. Pairs (a,b) = (5,7) => numbers are 55 and 77."
+    },
+    {
+      section: "Aptitude",
+      q: "6. Find the LCM of 2/3, 4/9, and 8/15.",
+      options: ["8/3", "8/45", "2/45", "16/3"],
+      answer: 0,
+      explanation: "LCM of fractions = LCM of numerators (2, 4, 8) / HCF of denominators (3, 9, 15) = 8/3."
+    },
+    {
+      section: "Aptitude",
+      q: "7. Find the greatest 4-digit number which is exactly divisible by 15, 24, and 36.",
+      options: ["9960", "9720", "9840", "9900"],
+      answer: 1,
+      explanation: "LCM of 15, 24, 36 = 360. Dividing 9999 by 360 gives remainder 279. Greatest 4-digit number = 9999 - 279 = 9720."
+    },
+    {
+      section: "Aptitude",
+      q: "8. The traffic lights at three different road crossings change after every 48 seconds, 72 seconds, and 108 seconds respectively. If they change simultaneously at 8:20:00 hours, at what time will they change simultaneously again?",
+      options: ["8:27:12 hrs", "8:27:24 hrs", "8:27:36 hrs", "8:27:48 hrs"],
+      answer: 0,
+      explanation: "LCM of 48, 72, 108 = 432 seconds = 7 minutes 12 seconds. Next simultaneous change = 8:27:12 hrs."
+    },
+    {
+      section: "Aptitude",
+      q: "9. Two numbers are in the ratio 15 : 11. If their HCF is 13, find the larger number.",
+      options: ["143", "165", "195", "221"],
+      answer: 2,
+      explanation: "Numbers are 15 × 13 = 195 and 11 × 13 = 143. The larger number is 195."
+    },
+    {
+      section: "Aptitude",
+      q: "10. Find the minimum number of square tiles required to pave the floor of a room 15 m 17 cm long and 9 m 2 cm broad.",
+      options: ["780", "814", "840", "902"],
+      answer: 1,
+      explanation: "Length = 1517 cm, Breadth = 902 cm. Side of each square tile = HCF(1517, 902) = 41 cm. Number of tiles = (1517 × 902) / (41 × 41) = 37 × 22 = 814."
+    },
+    {
+      section: "Aptitude",
+      q: "11. The average of 20 numbers is zero. Of them, at the most, how many may be greater than zero?",
+      options: ["0", "1", "10", "19"],
+      answer: 3,
+      explanation: "Sum of 20 numbers = 0. It is possible that 19 of these numbers are positive and their sum is 'a', while the 20th number is '-a'."
+    },
+    {
+      section: "Aptitude",
+      q: "12. The average weight of 8 persons increases by 2.5 kg when a new person comes in place of one of them weighing 65 kg. What is the weight of the new person?",
+      options: ["76 kg", "76.5 kg", "85 kg", "80 kg"],
+      answer: 2,
+      explanation: "Total weight increased = 8 × 2.5 = 20 kg. Weight of new person = 65 + 20 = 85 kg."
+    },
+    {
+      section: "Aptitude",
+      q: "13. A batsman makes a score of 87 runs in the 17th inning and thus increases his average by 3. Find his average after the 17th inning.",
+      options: ["36", "39", "42", "45"],
+      answer: 1,
+      explanation: "Let average after 17th inning be x. Then 16(x - 3) + 87 = 17x => 16x - 48 + 87 = 17x => x = 39."
+    },
+    {
+      section: "Aptitude",
+      q: "14. The average of 7 consecutive numbers is 20. What is the largest of these numbers?",
+      options: ["20", "22", "23", "24"],
+      answer: 2,
+      explanation: "For 7 consecutive numbers, the middle (4th) number is the average = 20. The numbers are 17, 18, 19, 20, 21, 22, 23. Largest = 23."
+    },
+    {
+      section: "Aptitude",
+      q: "15. The average age of husband, wife, and their child 3 years ago was 27 years and that of wife and the child 5 years ago was 20 years. What is the present age of the husband?",
+      options: ["35 years", "40 years", "45 years", "50 years"],
+      answer: 1,
+      explanation: "Sum of present ages of H+W+C = (27 × 3) + 9 = 90 years. Sum of present ages of W+C = (20 × 2) + 10 = 50 years. Husband's age = 90 - 50 = 40 years."
+    },
+    {
+      section: "Aptitude",
+      q: "16. In a class of 30 students, the average weight of 20 boys is 50 kg and that of 10 girls is 44 kg. Find the average weight of the whole class.",
+      options: ["46 kg", "47 kg", "48 kg", "49 kg"],
+      answer: 2,
+      explanation: "Total weight = (20 × 50) + (10 × 44) = 1000 + 440 = 1440 kg. Average = 1440 / 30 = 48 kg."
+    },
+    {
+      section: "Aptitude",
+      q: "17. The average of 50 numbers was calculated as 38. It was later discovered that two numbers 45 and 55 were wrongly read as 54 and 65. Find the correct average.",
+      options: ["37.62", "37.80", "38.20", "38.38"],
+      answer: 0,
+      explanation: "Correct sum = (50 × 38) - (54 + 65) + (45 + 55) = 1900 - 119 + 100 = 1881. Correct average = 1881 / 50 = 37.62."
+    },
+    {
+      section: "Aptitude",
+      q: "18. Find the average of the first 40 natural numbers.",
+      options: ["20", "20.5", "21", "40"],
+      answer: 1,
+      explanation: "Average of first n natural numbers = (n + 1) / 2 = (40 + 1) / 2 = 20.5."
+    },
+    {
+      section: "Aptitude",
+      q: "19. The average monthly income of P and Q is Rs. 5,050. The average monthly income of Q and R is Rs. 6,250 and the average monthly income of P and R is Rs. 5,200. What is the monthly income of P?",
+      options: ["Rs. 3,500", "Rs. 4,000", "Rs. 4,050", "Rs. 5,000"],
+      answer: 1,
+      explanation: "P+Q = 10100; Q+R = 12500; P+R = 10400. Adding all: 2(P+Q+R) = 33000 => P+Q+R = 16500. P = 16500 - 12500 = Rs. 4,000."
+    },
+    {
+      section: "Aptitude",
+      q: "20. The average temperature of Monday, Tuesday, and Wednesday was 40°C. The average temperature of Tuesday, Wednesday, and Thursday was 41°C. If the temperature on Thursday was 42°C, what was the temperature on Monday?",
+      options: ["38°C", "39°C", "40°C", "41°C"],
+      answer: 1,
+      explanation: "M+T+W = 120; T+W+Th = 123. Subtracting: Th - M = 3 => 42 - M = 3 => M = 39°C."
+    },
+    {
+      section: "Aptitude",
+      q: "21. A car travels from A to B at a speed of 40 km/hr and returns from B to A at a speed of 60 km/hr. Find the average speed for the entire journey.",
+      options: ["45 km/hr", "48 km/hr", "50 km/hr", "52 km/hr"],
+      answer: 1,
+      explanation: "Average speed = (2xy) / (x + y) = (2 × 40 × 60) / (40 + 60) = 4800 / 100 = 48 km/hr."
+    },
+    {
+      section: "Aptitude",
+      q: "22. What is the HCF of 2³ × 3² × 5 and 2² × 3³ × 7?",
+      options: ["12", "18", "36", "72"],
+      answer: 2,
+      explanation: "HCF takes the lowest power of common prime factors: 2² × 3² = 4 × 9 = 36."
+    },
+    {
+      section: "Aptitude",
+      q: "23. The average of 11 results is 50. If the average of the first 6 results is 49 and that of the last 6 results is 52, find the 6th result.",
+      options: ["48", "50", "52", "56"],
+      answer: 3,
+      explanation: "6th result = (6 × 49) + (6 × 52) - (11 × 50) = 294 + 312 - 550 = 606 - 550 = 56."
+    },
+    {
+      section: "Aptitude",
+      q: "24. Find the least number which when diminished by 7 is divisible by 12, 16, 18, 21, and 28.",
+      options: ["1008", "1015", "1022", "1032"],
+      answer: 1,
+      explanation: "LCM of 12, 16, 18, 21, 28 = 1008. Required number = 1008 + 7 = 1015."
+    },
+    {
+      section: "Aptitude",
+      q: "25. The average age of a class of 39 students is 15 years. If the age of the teacher is included, the average increases by 3 months. Find the age of the teacher.",
+      options: ["20 years", "25 years", "30 years", "35 years"],
+      answer: 1,
+      explanation: "New average = 15.25 years for 40 persons. Teacher's age = (40 × 15.25) - (39 × 15) = 610 - 585 = 25 years."
+    },
+
+    // SECTION B: CURRENT AFFAIRS & GENERAL AWARENESS (Q26 - Q50) - Week 1 (Dec 2025 & Jan 2026) + Dec 2026
+    {
+      section: "Current Affairs",
+      q: "26. Which country hosted the 2026 G20 Leaders' Summit?",
+      options: ["South Africa", "United States", "Brazil", "Australia"],
+      answer: 1,
+      explanation: "Following South Africa's presidency in 2025, the United States assumed the G20 presidency and hosted the 2026 G20 Leaders' Summit."
+    },
+    {
+      section: "Current Affairs",
+      q: "27. Who served as the Chief Guest at India's 77th Republic Day celebrations on January 26, 2026?",
+      options: ["President of France", "President of Indonesia", "Prime Minister of Japan", "President of Brazil"],
+      answer: 1,
+      explanation: "Indonesia's leadership was invited as the Chief Guest for India's 77th Republic Day celebrations in New Delhi."
+    },
+    {
+      section: "Current Affairs",
+      q: "28. Which state government launched the 'Deepam 2.0' free LPG cylinder scheme for eligible households?",
+      options: ["Telangana", "Andhra Pradesh", "Tamil Nadu", "Karnataka"],
+      answer: 1,
+      explanation: "The Andhra Pradesh government launched Deepam 2.0 to provide three free LPG cylinders per year to eligible households."
+    },
+    {
+      section: "Current Affairs",
+      q: "29. ISRO's SpaDeX (Space Docking Experiment) mission is primarily designed to demonstrate which critical space technology?",
+      options: ["Reusable rocket landing", "Autonomous orbital rendezvous and docking", "Solar flare forecasting", "Deep-space laser communication"],
+      answer: 1,
+      explanation: "SpaDeX demonstrates autonomous rendezvous, docking, and undocking of two spacecraft in low-Earth orbit, essential for Bharatiya Antariksh Station."
+    },
+    {
+      section: "Current Affairs",
+      q: "30. Which Indian city is being developed as the greenfield capital of Andhra Pradesh with renewed World Bank and ADB funding support?",
+      options: ["Visakhapatnam", "Amaravati", "Kurnool", "Tirupati"],
+      answer: 1,
+      explanation: "Amaravati is being developed as the greenfield capital city of Andhra Pradesh with multilateral development bank financing."
+    },
+    {
+      section: "Current Affairs",
+      q: "31. National Voters' Day is observed across India every year on which date?",
+      options: ["January 15", "January 24", "January 25", "January 30"],
+      answer: 2,
+      explanation: "National Voters' Day is celebrated on January 25 every year to mark the foundation day of the Election Commission of India (1950)."
+    },
+    {
+      section: "Current Affairs",
+      q: "32. Which organization publishes the annual 'Global Risks Report' ahead of the Davos World Economic Forum meeting?",
+      options: ["International Monetary Fund", "World Economic Forum", "World Bank", "United Nations Development Programme"],
+      answer: 1,
+      explanation: "The World Economic Forum (WEF) publishes the Global Risks Report every January ahead of its Annual Meeting in Davos."
+    },
+    {
+      section: "Current Affairs",
+      q: "33. What is the primary objective of the 'PM Surya Ghar: Muft Bijli Yojana'?",
+      options: ["Free electricity to agricultural pumps", "Rooftop solar installation for 1 crore households", "Rural LED street lighting", "Subsidized electric vehicles for farmers"],
+      answer: 1,
+      explanation: "PM Surya Ghar: Muft Bijli Yojana aims to provide up to 300 units of free electricity per month by installing rooftop solar panels in 1 crore households."
+    },
+    {
+      section: "Current Affairs",
+      q: "34. The Polavaram Irrigation Project in Andhra Pradesh is constructed across which major river?",
+      options: ["Krishna", "Godavari", "Pennar", "Tungabhadra"],
+      answer: 1,
+      explanation: "The Polavaram Multi-purpose Irrigation Project is being built across the Godavari River in Andhra Pradesh."
+    },
+    {
+      section: "Current Affairs",
+      q: "35. Which constitutional amendment introduced the Goods and Services Tax (GST) in India?",
+      options: ["100th Amendment", "101st Amendment", "102nd Amendment", "103rd Amendment"],
+      answer: 1,
+      explanation: "The 101st Constitutional Amendment Act, 2016 paved the way for the introduction of GST in India."
+    },
+    {
+      section: "Current Affairs",
+      q: "36. Pravasi Bharatiya Divas (PBD) is celebrated on January 9 to commemorate Mahatma Gandhi's return to India from which country?",
+      options: ["United Kingdom", "South Africa", "Mauritius", "Kenya"],
+      answer: 1,
+      explanation: "Pravasi Bharatiya Divas marks Mahatma Gandhi's return from South Africa to Mumbai on January 9, 1915."
+    },
+    {
+      section: "Current Affairs",
+      q: "37. Which Indian wetland was added to the Ramsar List of Wetlands of International Importance in Andhra Pradesh?",
+      options: ["Pulicat Lake", "Kolleru Lake", "Chilika Lake", "Vembanad Lake"],
+      answer: 1,
+      explanation: "Kolleru Lake, located between the Krishna and Godavari deltas in Andhra Pradesh, is a designated Ramsar site."
+    },
+    {
+      section: "Current Affairs",
+      q: "38. Who is the ex-officio Chairman of the NITI Aayog?",
+      options: ["President of India", "Prime Minister of India", "Union Finance Minister", "Governor of RBI"],
+      answer: 1,
+      explanation: "The Prime Minister of India serves as the ex-officio Chairperson of NITI Aayog."
+    },
+    {
+      section: "Current Affairs",
+      q: "39. Which mission of the Government of India focuses on achieving Universal Health Coverage through Health and Wellness Centres and PM-JAY?",
+      options: ["Ayushman Bharat", "Mission Indradhanush", "Poshan Abhiyaan", "Janani Suraksha Yojana"],
+      answer: 0,
+      explanation: "Ayushman Bharat encompasses Ayushman Arogya Mandirs and Pradhan Mantri Jan Arogya Yojana (PM-JAY)."
+    },
+    {
+      section: "Current Affairs",
+      q: "40. Good Governance Day is observed in India every year on December 25 to mark the birth anniversary of which former Prime Minister?",
+      options: ["Lal Bahadur Shastri", "Atal Bihari Vajpayee", "P. V. Narasimha Rao", "Morarji Desai"],
+      answer: 1,
+      explanation: "December 25 is observed as Good Governance Day in honor of former Prime Minister Bharat Ratna Atal Bihari Vajpayee."
+    },
+    {
+      section: "Current Affairs",
+      q: "41. Which international financial institution releases the 'World Economic Outlook' report?",
+      options: ["World Bank", "International Monetary Fund (IMF)", "Asian Development Bank", "Bank for International Settlements"],
+      answer: 1,
+      explanation: "The International Monetary Fund (IMF) publishes the World Economic Outlook twice a year (April and October) with interim updates."
+    },
+    {
+      section: "Current Affairs",
+      q: "42. Under the Constitution of India, which schedule deals with the allocation of seats in the Rajya Sabha to States and Union Territories?",
+      options: ["Third Schedule", "Fourth Schedule", "Seventh Schedule", "Tenth Schedule"],
+      answer: 1,
+      explanation: "The Fourth Schedule of the Indian Constitution specifies the allocation of Rajya Sabha seats to states and UTs."
+    },
+    {
+      section: "Current Affairs",
+      q: "43. Which Indian spaceport serves as the primary launch centre for PSLV, GSLV, and LVM3 rockets?",
+      options: ["Vikram Sarabhai Space Centre, Thiruvananthapuram", "Satish Dhawan Space Centre, Sriharikota", "U R Rao Satellite Centre, Bengaluru", "Space Applications Centre, Ahmedabad"],
+      answer: 1,
+      explanation: "Satish Dhawan Space Centre (SDSC SHAR) at Sriharikota in Tirupati district, Andhra Pradesh, is ISRO's primary launchport."
+    },
+    {
+      section: "Current Affairs",
+      q: "44. What is the maximum financial assistance provided per family per year under Ayushman Bharat PM-JAY?",
+      options: ["Rs. 2 Lakh", "Rs. 3 Lakh", "Rs. 5 Lakh", "Rs. 10 Lakh"],
+      answer: 2,
+      explanation: "Ayushman Bharat PM-JAY provides health cover of Rs. 5 lakh per family per year for secondary and tertiary care hospitalization."
+    },
+    {
+      section: "Current Affairs",
+      q: "45. Which river is known as the 'Dakshina Ganga' (Ganga of the South)?",
+      options: ["Krishna", "Cauvery", "Godavari", "Mahanadi"],
+      answer: 2,
+      explanation: "The Godavari is the largest peninsular river system in India and is referred to as Dakshina Ganga."
+    },
+    {
+      section: "Current Affairs",
+      q: "46. National Mathematics Day is celebrated in India on December 22 to honor which mathematician?",
+      options: ["Aryabhata", "Srinivasa Ramanujan", "C. R. Rao", "Harish-Chandra"],
+      answer: 1,
+      explanation: "December 22 is observed as National Mathematics Day to commemorate the birth anniversary of Srinivasa Ramanujan."
+    },
+    {
+      section: "Current Affairs",
+      q: "47. Which Article of the Indian Constitution empowers the Supreme Court to issue writs for the enforcement of Fundamental Rights?",
+      options: ["Article 32", "Article 136", "Article 143", "Article 226"],
+      answer: 0,
+      explanation: "Article 32 grants the right to constitutional remedies and empowers the Supreme Court to issue writs."
+    },
+    {
+      section: "Current Affairs",
+      q: "48. The 'Bharatmala Pariyojana' is a flagship centrally sponsored program related to which sector?",
+      options: ["Inland Waterways", "Highways and Road Infrastructure", "Coastal Shipping", "High-Speed Rail Corridors"],
+      answer: 1,
+      explanation: "Bharatmala Pariyojana focuses on optimizing the efficiency of freight and passenger movement across India via highway development."
+    },
+    {
+      section: "Current Affairs",
+      q: "49. Which organization regulates the capital and securities markets in India?",
+      options: ["RBI", "SEBI", "IRDAI", "PFRDA"],
+      answer: 1,
+      explanation: "The Securities and Exchange Board of India (SEBI) is the statutory regulator for securities and commodity markets in India."
+    },
+    {
+      section: "Current Affairs",
+      q: "50. National Youth Day is celebrated in India on January 12 to commemorate the birth anniversary of:",
+      options: ["Subhas Chandra Bose", "Swami Vivekananda", "Bhagat Singh", "Rabindranath Tagore"],
+      answer: 1,
+      explanation: "January 12 is celebrated annually as National Youth Day on the birth anniversary of Swami Vivekananda."
+    }
+  ];
+
+  let timerInterval;
+  let timeRemaining = 50 * 60;
+  let studentName = "";
+  let totalCorrect = 0;
+  let totalWrong = 0;
+  let totalUnanswered = 0;
+
+  document.getElementById("totalQCount").textContent = questions.length;
+
+  function startExam() {
+    const nameInput = document.getElementById("studentName").value.trim();
+    const errorMsg = document.getElementById("errorMsg");
+
+    if (!nameInput) {
+      errorMsg.classList.remove("hidden");
+      return;
+    }
+
+    errorMsg.classList.add("hidden");
+    studentName = nameInput;
+    document.getElementById("displayStudentName").textContent = "Candidate: " + studentName;
+
+    renderQuestions();
+
+    document.getElementById("startScreen").classList.add("hidden");
+    document.getElementById("examScreen").classList.remove("hidden");
+    window.scrollTo(0, 0);
+
+    startTimer();
+  }
+
+  function renderQuestions() {
+    const container = document.getElementById("questionsContainer");
+    container.innerHTML = "";
+
+    questions.forEach((item, index) => {
+      const card = document.createElement("div");
+      card.className = "q-card";
+
+      const badgeClass = item.section === "Aptitude" ? "badge-apt" : "badge-ca";
+
+      let optionsHTML = "";
+      item.options.forEach((opt, optIdx) => {
+        optionsHTML += `
+          <label class="option-label">
+            <input type="radio" name="q_${index}" value="${optIdx}" />
+            <span>${opt}</span>
+          </label>
+        `;
+      });
+
+      card.innerHTML = `
+        <span class="badge ${badgeClass}">${item.section}</span>
+        <div class="q-title">${item.q}</div>
+        <div>${optionsHTML}</div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  function startTimer() {
+    timerInterval = setInterval(() => {
+      timeRemaining--;
+      const mins = Math.floor(timeRemaining / 60);
+      const secs = timeRemaining % 60;
+      document.getElementById("timerDisplay").textContent =
+        String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+
+      if (timeRemaining <= 0) {
+        clearInterval(timerInterval);
+        alert("Time is up! Submitting your exam automatically.");
+        submitExam();
+      }
+    }, 1000);
+  }
+
+  function submitExam() {
+    clearInterval(timerInterval);
+    totalCorrect = 0;
+    totalWrong = 0;
+    totalUnanswered = 0;
+
+    let aptCorrect = 0, aptTotal = 0;
+    let caCorrect = 0, caTotal = 0;
+
+    const keysheetContainer = document.getElementById("keysheetContainer");
+    keysheetContainer.innerHTML = "";
+
+    questions.forEach((item, index) => {
+      if (item.section === "Aptitude") aptTotal++;
+      else caTotal++;
+
+      const selected = document.querySelector(`input[name="q_${index}"]:checked`);
+      const userVal = selected ? parseInt(selected.value, 10) : -1;
+
+      let statusClass = "unans-ans";
+      let userText = "Not Answered";
+
+      if (userVal === -1) {
+        totalUnanswered++;
+      } else if (userVal === item.answer) {
+        totalCorrect++;
+        statusClass = "correct-ans";
+        userText = item.options[userVal];
+        if (item.section === "Aptitude") aptCorrect++;
+        else caCorrect++;
+      } else {
+        totalWrong++;
+        statusClass = "wrong-ans";
+        userText = item.options[userVal];
+      }
+
+      const correctText = item.options[item.answer];
+
+      const reviewDiv = document.createElement("div");
+      reviewDiv.className = "review-item";
+      reviewDiv.innerHTML = `
+        <div><strong>${item.q}</strong></div>
+        <div>Your Answer: <span class="${statusClass}">${userText}</span></div>
+        <div>Correct Answer: <span class="correct-ans">${correctText}</span></div>
+        <div class="explanation"><strong>Explanation:</strong> ${item.explanation}</div>
+      `;
+      keysheetContainer.appendChild(reviewDiv);
+    });
+
+    const percentage = ((totalCorrect / questions.length) * 100).toFixed(1);
+    document.getElementById("scoreSummary").innerHTML = `
+      <p style="color:#202124; margin-bottom:4px;"><strong>Student Name:</strong> ${studentName}</p>
+      <p style="color:#202124; margin-bottom:4px;"><strong>Total Score:</strong> ${totalCorrect} / ${questions.length} (${percentage}%)</p>
+      <p style="color:#202124; margin-bottom:8px;">
+        <strong>Correct:</strong> ${totalCorrect} &nbsp;|&nbsp;
+        <strong>Wrong:</strong> ${totalWrong} &nbsp;|&nbsp;
+        <strong>Unanswered:</strong> ${totalUnanswered}
+      </p>
+      <div class="breakdown-grid">
+        <div class="stat-card"><strong>Quantitative Aptitude:</strong> ${aptCorrect} / ${aptTotal}</div>
+        <div class="stat-card"><strong>Current Affairs & GA:</strong> ${caCorrect} / ${caTotal}</div>
+      </div>
+    `;
+
+    document.getElementById("examScreen").classList.add("hidden");
+    document.getElementById("resultScreen").classList.remove("hidden");
+    window.scrollTo(0, 0);
+  }
+
+  function downloadPDF() {
+    window.print();
+  }
+
+  function shareWhatsApp() {
+    const text = `*Day 5 Exam Result*
+Name: ${studentName}
+Score: ${totalCorrect} / ${questions.length}
+Correct: ${totalCorrect}
+Wrong: ${totalWrong}
+Unanswered: ${totalUnanswered}`;
+    const url = "https://api.whatsapp.com/send?text=" + encodeURIComponent(text);
+    window.open(url, "_blank");
+  }
+</script>
+
+</body>
+</html>
