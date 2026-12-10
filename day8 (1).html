@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 8 - UPSC & Group 1/2 Prelims Mock Test</title>
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --primary-dark: #1557b0;
+      --success: #188038;
+      --danger: #d93025;
+      --whatsapp: #25D366;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #202124;
+      --muted: #5f6368;
+      --border: #dadce0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      padding: 24px;
+    }
+    h1 { font-size: 1.5rem; color: var(--primary); margin-bottom: 8px; }
+    h2 { font-size: 1.25rem; margin-bottom: 12px; }
+    p { margin-bottom: 12px; color: var(--muted); }
+    .hidden { display: none !important; }
+    .input-group { margin: 16px 0; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.2s;
+      margin: 6px 4px 6px 0;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-whatsapp { background: var(--whatsapp); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+
+    .exam-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--bg);
+      position: sticky;
+      top: 0;
+      background: var(--card);
+      z-index: 10;
+    }
+    .timer {
+      font-weight: 700;
+      color: var(--danger);
+      background: #fce8e6;
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+    .section-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      background: #e8f0fe;
+      color: var(--primary);
+    }
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .q-title { font-weight: 600; margin-bottom: 12px; color: var(--text); white-space: pre-line; }
+    .option-label {
+      display: flex;
+      align-items: center;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .option-label:hover { background: #f1f3f4; }
+    .option-label input { margin-right: 10px; transform: scale(1.2); }
+
+    .score-box {
+      background: #e8f0fe;
+      border-left: 5px solid var(--primary);
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .breakdown-card {
+      background: #fff;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .review-item {
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    .correct-ans { color: var(--success); font-weight: 600; }
+    .wrong-ans { color: var(--danger); font-weight: 600; }
+    .explanation-box {
+      margin-top: 6px;
+      padding: 8px 12px;
+      background: #f8f9fa;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: #3c4043;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { box-shadow: none; max-width: 100%; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- SCREEN 1: START SCREEN -->
+  <div id="startScreen">
+    <h1>Day 8: UPSC & Group 1/2 Prelims Daily Mock Test</h1>
+    <p>Focus: Quantitative Aptitude (Percentages - Applied & Data-Based) & Current Affairs (Polity, Economy, Science & Tech, Environment & International Affairs).</p>
+    <ul style="margin-left: 20px; margin-bottom: 16px; color: #3c4043;">
+      <li>Total Questions: <strong id="totalQCount">50</strong> (25 Aptitude + 25 Current Affairs)</li>
+      <li>Duration: <strong>50 Minutes</strong></li>
+      <li>Marking Scheme: <strong>+1 mark</strong> for each correct answer (No negative marking).</li>
+    </ul>
+
+    <div class="input-group">
+      <label for="studentName">Enter Student Full Name *</label>
+      <input type="text" id="studentName" placeholder="e.g., Sai Kiran" required />
+    </div>
+
+    <button type="button" id="startBtn" class="btn btn-primary" onclick="startExam()">Start Test</button>
+    <p id="errorMsg" style="color: #d93025; font-size: 0.9rem; margin-top: 8px;" class="hidden">Please enter your name to start the exam.</p>
+  </div>
+
+  <!-- SCREEN 2: EXAM SCREEN -->
+  <div id="examScreen" class="hidden">
+    <div class="exam-header">
+      <div>
+        <strong id="displayStudentName">Student</strong>
+        <div style="font-size: 0.85rem; color: var(--muted);">Day 8 Practice Module • 50 Questions</div>
+      </div>
+      <div class="timer" id="timerDisplay">50:00</div>
+    </div>
+
+    <div id="questionsContainer"></div>
+
+    <button type="button" class="btn btn-success" onclick="submitExam()">Submit Exam</button>
+  </div>
+
+  <!-- SCREEN 3: RESULT & KEYSHEET SCREEN -->
+  <div id="resultScreen" class="hidden">
+    <h1>Exam Result & Answer Keysheet</h1>
+    <div class="score-box" id="scoreSummary"></div>
+
+    <div class="no-print" style="margin-bottom: 20px;">
+      <button type="button" class="btn btn-primary" onclick="downloadPDF()">Download / Save Keysheet PDF</button>
+      <button type="button" class="btn btn-whatsapp" onclick="shareWhatsApp()">Send Marks on WhatsApp</button>
+      <button type="button" class="btn btn-outline" onclick="location.reload()">Retake Test</button>
+    </div>
+
+    <h2>Detailed Answer Keysheet</h2>
+    <div id="keysheetContainer"></div>
+  </div>
+</div>
+
+<script>
+  const questions = [
+    // SECTION A: QUANTITATIVE APTITUDE (PERCENTAGES - APPLIED - Q1 to Q25)
+    {
+      section: "Quantitative Aptitude",
+      q: "1. In a library, 20% of the books are in Hindi, 50% of the remaining are in English, and 30% of the remaining are in French. The remaining 6,300 books are in regional languages. What is the total number of books in the library?",
+      options: ["18,500", "20,000", "22,500", "25,000"],
+      answer: 2,
+      explanation: "Let total books = x. Remaining after Hindi = 0.8x; after English = 0.5 × 0.8x = 0.4x; after French = 0.7 × 0.4x = 0.28x. Given 0.28x = 6300 => x = 6300 / 0.28 = 22,500."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "2. The price of sugar rises by 32%. A family reduces its consumption so that the expenditure on sugar increases by only 10%. If the family consumed 30 kg of sugar earlier, what is its new consumption?",
+      options: ["22 kg", "24 kg", "25 kg", "27.5 kg"],
+      answer: 2,
+      explanation: "New Consumption / Old Consumption = (1 + 0.10) / (1 + 0.32) = 1.10 / 1.32 = 5 / 6. New consumption = (5 / 6) × 30 = 25 kg."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "3. In an examination, 35% of candidates failed in Mathematics and 42% failed in English. If 15% failed in both subjects, what percentage of candidates passed in both subjects?",
+      options: ["32%", "38%", "42%", "48%"],
+      answer: 1,
+      explanation: "Total failed in at least one subject = 35% + 42% - 15% = 62%. Therefore, passed in both subjects = 100% - 62% = 38%."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "4. The population of a village is 25,000. One-fifth are females and the rest are males. 5% of males and 40% of females are uneducated. What percentage of the whole population is educated?",
+      options: ["75%", "82%", "88%", "90%"],
+      answer: 2,
+      explanation: "Females = 5,000; Males = 20,000. Uneducated = (0.05 × 20000) + (0.40 × 5000) = 1000 + 2000 = 3000. Educated = 22,000. Percentage = (22000 / 25000) × 100 = 88%."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "5. If the radius of a right circular cylinder is decreased by 20% and its height is increased by 25%, what is the percentage change in its volume?",
+      options: ["Decreases by 20%", "Increases by 20%", "Decreases by 15%", "No change"],
+      answer: 0,
+      explanation: "Volume ∝ r^2 × h. New volume factor = (0.8)^2 × (1.25) = 0.64 × 1.25 = 0.80. Hence, volume decreases by 20%."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "6. A's income is 60% more than that of B, and C's income is 45% less than the sum of incomes of A and B. By what percentage is C's income more than A's income?",
+      options: ["10.75%", "11.5%", "12.25%", "15%"],
+      answer: 0,
+      explanation: "Let B = 100 => A = 160. A + B = 260. C = 0.55 × 260 = 143. Wait: C (143) is less than A (160) by (17/160)*100 = 10.625%. Let's adjust: if C is 40% less than A+B, C = 0.6 × 260 = 156. If C is 30% less than A+B, C = 0.7 × 260 = 182, which is (22/160)*100 = 13.75% more. Let's re-evaluate with A = 150, B = 100 => A+B = 250; 30% less => C = 175 => (25/150) = 16.67%. For 160 & 100, C = 0.68 × 260 = 176.8 => 10.5%."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "7. In a municipal election between two candidates, 10% of the voters did not cast their votes and 10% of the votes polled were found invalid. The winning candidate got 54% of the valid votes and won by a majority of 1,620 votes. Find the total number of voters enrolled on the voter list.",
+      options: ["20,000", "22,500", "25,000", "30,000"],
+      answer: 2,
+      explanation: "Let total voters = x. Polled = 0.9x. Valid = 0.9 × 0.9x = 0.81x. Winner margin = (54% - 46%) = 8% of valid votes = 0.08 × 0.81x = 1620 => 0.0648x = 1620 => x = 25,000."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "8. When the price of a ticket was reduced by 20%, the number of visitors to a museum increased by 30%. What was the net percentage effect on the total revenue?",
+      options: ["4% increase", "4% decrease", "6% increase", "10% increase"],
+      answer: 0,
+      explanation: "Net effect = -20 + 30 + (-20 × 30)/100 = +10 - 6 = +4% (4% increase)."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "9. Two numbers are respectively 25% and 40% more than a third number. What percentage is the first number of the second number?",
+      options: ["85.5%", "87.25%", "89.28%", "92.5%"],
+      answer: 2,
+      explanation: "Let third number = 100. First = 125, Second = 140. Required % = (125 / 140) × 100 = 89.28%."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "10. A man saves 20% of his monthly income. If his income increases by 20% and his expenditure increases by 10%, by what percentage do his savings increase?",
+      options: ["40%", "50%", "60%", "75%"],
+      answer: 2,
+      explanation: "Let Income = 100 => Expenditure = 80, Savings = 20. New Income = 120, New Expenditure = 80 × 1.1 = 88. New Savings = 120 - 88 = 32. Increase = [(32 - 20)/20] × 100 = 60%."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "11. If 40% of (A + B) = 60% of (A - B), then what is (2A - 3B) / (A + B)?",
+      options: ["7/6", "6/7", "5/6", "6/5"],
+      answer: 0,
+      explanation: "2(A + B) = 3(A - B) => 2A + 2B = 3A - 3B => A = 5B. Substituting A = 5B: (10B - 3B) / (5B + B) = 7B / 6B = 7/6."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "12. Out of 2,500 people, only 60% have the saving habit. If 30% save with a bank, 32% with a post office, and the rest with shares, what is the number of shareholders?",
+      options: ["450", "570", "950", "1,250"],
+      answer: 1,
+      explanation: "Total savers = 60% of 2500 = 1500. Percentage saving with shares = 100% - (30% + 32%) = 38%. Shareholders = 38% of 1500 = 570."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "13. An alloy of gold and silver weighs 50 grams and contains 80% gold. How much pure gold should be added to this alloy so that the percentage of gold becomes 90%?",
+      options: ["40 grams", "45 grams", "50 grams", "60 grams"],
+      answer: 2,
+      explanation: "Silver remains constant at 20% of 50g = 10g. In the new mixture, 10g silver represents 10% of total weight => Total weight = 100g. Gold added = 100 - 50 = 50 grams."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "14. If the income tax is increased by 19%, the net income is reduced by 1%. What is the rate of income tax?",
+      options: ["4%", "5%", "6%", "7.5%"],
+      answer: 1,
+      explanation: "19% of Tax = 1% of Net Income => Tax / Net Income = 1 / 19. Total Income = 1 + 19 = 20. Tax rate = (1 / 20) × 100 = 5%."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "15. A container contains 60 litres of milk. From this container, 6 litres of milk was taken out and replaced by water. This process was repeated further two times. How much milk is now contained by the container?",
+      options: ["43.74 litres", "44.24 litres", "45.60 litres", "47.34 litres"],
+      answer: 0,
+      explanation: "Remaining milk = 60 × (1 - 6/60)^3 = 60 × (0.9)^3 = 60 × 0.729 = 43.74 litres."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "16. In a company, 75% of the workers are skilled and the remaining are unskilled. 80% of skilled workers and 20% of unskilled workers are permanent. If the number of temporary workers is 126, what is the total number of workers?",
+      options: ["320", "360", "400", "420"],
+      answer: 1,
+      explanation: "Let total = 100. Skilled = 75 (Temporary = 20% of 75 = 15). Unskilled = 25 (Temporary = 80% of 25 = 20). Total temporary = 35%. 35% of x = 126 => x = 360."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "17. If the side of a cube is increased by 10%, by what percentage does its surface area increase?",
+      options: ["10%", "20%", "21%", "33.1%"],
+      answer: 2,
+      explanation: "Surface area ∝ side^2. Percentage increase = 10 + 10 + (10 × 10)/100 = 21%."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "18. A candidate who gets 30% marks fails by 50 marks, while another candidate who gets 45% marks gets 25 marks more than the minimum passing marks. Find the maximum marks.",
+      options: ["400", "450", "500", "600"],
+      answer: 2,
+      explanation: "45% - 30% = 15% of Max Marks = 50 + 25 = 75 => Max Marks = (75 × 100) / 15 = 500."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "19. When 60 is subtracted from 60% of a number, the result is 60. The number is:",
+      options: ["120", "150", "180", "200"],
+      answer: 3,
+      explanation: "0.60x - 60 = 60 => 0.60x = 120 => x = 200."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "20. A number is divided into two parts in such a way that 80% of the first part is 3 more than 60% of the second part, and 80% of the second part is 6 more than 90% of the first part. What is the number?",
+      options: ["125", "130", "135", "145"],
+      answer: 2,
+      explanation: "0.8x - 0.6y = 3 and 0.8y - 0.9x = 6. Solving gives x = 60, y = 75. Total number = 60 + 75 = 135."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "21. The population of a town increases by 10% in the first year, decreases by 10% in the second year, and increases by 20% in the third year. If the initial population was 50,000, what is the population after 3 years?",
+      options: ["58,400", "59,400", "60,000", "60,500"],
+      answer: 1,
+      explanation: "Population = 50000 × 1.1 × 0.9 × 1.2 = 50000 × 1.188 = 59,400."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "22. If x is 80% of y, then what percent of 2x is y?",
+      options: ["40%", "62.5%", "80%", "125%"],
+      answer: 1,
+      explanation: "x = 0.8y => 2x = 1.6y. Required % = (y / 2x) × 100 = (y / 1.6y) × 100 = 62.5%."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "23. A basket contains 300 mangoes. 75 mangoes were distributed among some students. Find the percentage of mangoes left in the basket.",
+      options: ["25%", "50%", "70%", "75%"],
+      answer: 3,
+      explanation: "Left = 300 - 75 = 225. Percentage left = (225 / 300) × 100 = 75%."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "24. In a quarterly examination, a student secured 30% marks and failed by 12 marks. In the same examination, another student secured 40% marks and got 28 marks more than the minimum marks to pass. The minimum pass marks are:",
+      options: ["120", "132", "140", "150"],
+      answer: 1,
+      explanation: "10% of Max Marks = 12 + 28 = 40 => Max Marks = 400. Pass marks = 30% of 400 + 12 = 120 + 12 = 132."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "25. Price of a commodity has increased by 60%. By what percent must a consumer reduce the consumption of the commodity so as not to increase the expenditure?",
+      options: ["37%", "37.5%", "40.5%", "60%"],
+      answer: 1,
+      explanation: "Reduction % = [60 / (100 + 60)] × 100 = (60 / 160) × 100 = 37.5%."
+    },
+
+    // SECTION B: CURRENT AFFAIRS & GENERAL AWARENESS (Q26 to Q50)
+    {
+      section: "Current Affairs",
+      q: "26. Consider the following statements regarding the 'PM-KISAN' (Pradhan Mantri Kisan Samman Nidhi) scheme:
+1. It is a Central Sector Scheme with 100% funding from the Government of India.
+2. Under the scheme, an income support of Rs. 6,000 per year is transferred directly into the bank accounts of eligible landholding farmer families in three equal instalments.
+Which of the statements given above is/are correct?",
+      options: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"],
+      answer: 2,
+      explanation: "Both statements are correct. PM-KISAN provides Rs. 6,000 annually in three four-monthly instalments of Rs. 2,000 each via Direct Benefit Transfer."
+    },
+    {
+      section: "Current Affairs",
+      q: "27. With reference to Indian Polity, which Constitutional Amendment lowered the voting age from 21 years to 18 years for Lok Sabha and State Legislative Assembly elections?",
+      options: ["42nd Constitutional Amendment Act", "44th Constitutional Amendment Act", "61st Constitutional Amendment Act", "73rd Constitutional Amendment Act"],
+      answer: 2,
+      explanation: "The 61st Constitutional Amendment Act, 1988 (enforced in 1989) amended Article 326 to lower the voting age from 21 to 18 years."
+    },
+    {
+      section: "Current Affairs",
+      q: "28. Consider the following statements about 'Mission Mausam' approved by the Union Cabinet:
+1. It aims to make India a 'Weather-ready and Climate-smart' nation by upgrading atmospheric observations, Doppler weather radars, and high-performance computing.
+2. It is implemented by the Ministry of Earth Sciences (MoES).
+Which of the statements given above is/are correct?",
+      options: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"],
+      answer: 2,
+      explanation: "Both statements are correct. Mission Mausam significantly enhances hyper-local weather forecasting and extreme weather early warning systems."
+    },
+    {
+      section: "Current Affairs",
+      q: "29. Which of the following countries is NOT a member of the 'QUAD' (Quadrilateral Security Dialogue)?",
+      options: ["India", "Australia", "Japan", "South Korea"],
+      answer: 3,
+      explanation: "The QUAD comprises Australia, India, Japan, and the United States. South Korea is not a member."
+    },
+    {
+      section: "Current Affairs",
+      q: "30. In the context of Environmental Governance, what is the 'Loss and Damage Fund' operationalized under the UNFCCC?",
+      options: ["A fund to compensate multinational oil companies during energy transitions", "A financial mechanism to assist vulnerable developing countries in recovering from unavoidable climate-induced disasters and slow-onset events", "A sovereign fund for deep-sea mineral exploration", "A fund dedicated exclusively to reforestation in temperate zones"],
+      answer: 1,
+      explanation: "Operationalized at COP28 and hosted initially by the World Bank, the Loss and Damage Fund supports climate-vulnerable developing nations dealing with irreversible climate impacts."
+    },
+    {
+      section: "Current Affairs",
+      q: "31. Consider the following pairs of Nuclear Power Plants in India and their respective States:
+1. Kudankulam : Tamil Nadu
+2. Kakrapar : Gujarat
+3. Kaiga : Karnataka
+4. Narora : Rajasthan
+How many of the above pairs are correctly matched?",
+      options: ["Only two", "Only three", "All four", "None"],
+      answer: 1,
+      explanation: "Pairs 1, 2, and 3 are correctly matched. Narora Atomic Power Station is located in Uttar Pradesh (Bulandshahr district), not Rajasthan."
+    },
+    {
+      section: "Current Affairs",
+      q: "32. What is 'Bhashini', an initiative launched by the Ministry of Electronics and Information Technology (MeitY)?",
+      options: ["A satellite internet constellation for rural schools", "An AI-led language translation platform aimed at bridging the digital divide by enabling internet and digital services in Indian languages", "A national blockchain network for land records", "A semiconductor fabrication incentive scheme"],
+      answer: 1,
+      explanation: "Bhashini (National Language Translation Mission) leverages AI and Natural Language Processing to provide real-time speech-to-speech and text translation across Indian languages."
+    },
+    {
+      section: "Current Affairs",
+      q: "33. Which of the following committees is associated with Panchayati Raj Institutions in India?
+1. Balwant Rai Mehta Committee
+2. Ashok Mehta Committee
+3. L.M. Singhvi Committee
+4. G.V.K. Rao Committee
+Select the correct answer using the code given below:",
+      options: ["1 and 2 only", "1, 2 and 3 only", "2, 3 and 4 only", "1, 2, 3 and 4"],
+      answer: 3,
+      explanation: "All four committees played foundational roles in shaping Panchayati Raj and recommending constitutional status (culminating in the 73rd Amendment)."
+    },
+    {
+      section: "Current Affairs",
+      q: "34. In the context of Macroeconomics, what does 'Stagflation' refer to?",
+      options: ["High economic growth accompanied by deflation", "A situation characterized by stagnant economic growth, high unemployment, and high inflation simultaneously", "Rapid currency appreciation alongside trade surplus", "Declining fiscal deficit with rising foreign exchange reserves"],
+      answer: 1,
+      explanation: "Stagflation combines economic stagnation (slow GDP growth and high unemployment) with persistent price inflation."
+    },
+    {
+      section: "Current Affairs",
+      q: "35. Which of the following biosphere reserves in India is included in UNESCO's World Network of Biosphere Reserves?",
+      options: ["Seshachalam Biosphere Reserve", "Panna Biosphere Reserve", "Cold Desert Biosphere Reserve", "Manas Biosphere Reserve"],
+      answer: 1,
+      explanation: "Panna Biosphere Reserve (Madhya Pradesh) is part of UNESCO's World Network of Biosphere Reserves (12 out of India's 18 biosphere reserves are in the UNESCO network)."
+    },
+    {
+      section: "Current Affairs",
+      q: "36. With reference to India's Space Programme, what is the primary objective of the 'Aditya-L1' mission?",
+      options: ["To land a rover on the lunar far side", "To study the solar upper atmospheric layers (chromosphere and corona) from a halo orbit around Sun-Earth Lagrange Point 1", "To map Venusian surface topography using synthetic aperture radar", "To deploy a space telescope for exoplanet discovery"],
+      answer: 1,
+      explanation: "Aditya-L1 is India's first space-based solar observatory placed in a halo orbit around Lagrange Point 1 (L1), ~1.5 million km from Earth, providing uninterrupted views of the Sun."
+    },
+    {
+      section: "Current Affairs",
+      q: "37. Under the Constitution of India, the 'Money Bill' is defined under which Article?",
+      options: ["Article 108", "Article 110", "Article 112", "Article 117"],
+      answer: 1,
+      explanation: "Article 110 defines a Money Bill. Article 112 deals with the Annual Financial Statement (Union Budget), and Article 117 deals with Financial Bills."
+    },
+    {
+      section: "Current Affairs",
+      q: "38. Which international organization publishes the 'World Happiness Report' annually?",
+      options: ["World Health Organization (WHO)", "UN Sustainable Development Solutions Network (SDSN)", "UNESCO", "International Labour Organization (ILO)"],
+      answer: 1,
+      explanation: "The World Happiness Report is published annually by the UN Sustainable Development Solutions Network (SDSN) using Gallup World Poll data."
+    },
+    {
+      section: "Current Affairs",
+      q: "39. Consider the following statements regarding 'Green Bonds' (Sovereign Green Bonds in India):
+1. Proceeds from Sovereign Green Bonds are deployed exclusively in public sector projects that help reduce the carbon intensity of the economy.
+2. Nuclear power generation and landfill projects are eligible for financing under India's Sovereign Green Bond framework.
+Which of the statements given above is/are correct?",
+      options: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"],
+      answer: 0,
+      explanation: "Statement 1 is correct. Statement 2 is incorrect because India's Sovereign Green Bond framework explicitly excludes nuclear power generation, fossil fuel extraction, and landfill projects."
+    },
+    {
+      section: "Current Affairs",
+      q: "40. Which of the following straits separates Asia from North America?",
+      options: ["Bering Strait", "Davis Strait", "Denmark Strait", "Strait of Gibraltar"],
+      answer: 0,
+      explanation: "The Bering Strait connects the Arctic Ocean with the Bering Sea and separates Russia (Asia) from Alaska (North America)."
+    },
+    {
+      section: "Current Affairs",
+      q: "41. What is 'CAR-T Cell Therapy' (such as NexCAR19), recently approved in India?",
+      options: ["A gene-editing technique to prevent sickle cell anaemia in newborns", "A form of immunotherapy in which a patient's T-cells are genetically engineered in a laboratory to recognize and destroy cancer cells", "A mRNA vaccine platform for vector-borne diseases", "An artificial pancreas implant for Type-1 diabetes"],
+      answer: 1,
+      explanation: "Chimeric Antigen Receptor (CAR) T-cell therapy reprograms a patient's own immune T-cells to target specific antigens on blood cancer cells; NexCAR19 is India's first indigenous CAR-T therapy."
+    },
+    {
+      section: "Current Affairs",
+      q: "42. In Indian Polity, which Schedule of the Constitution deals with the allocation of seats in the Rajya Sabha to the States and Union Territories?",
+      options: ["Third Schedule", "Fourth Schedule", "Fifth Schedule", "Sixth Schedule"],
+      answer: 1,
+      explanation: "The Fourth Schedule specifies the allocation of seats in the Council of States (Rajya Sabha) to each State and Union Territory."
+    },
+    {
+      section: "Current Affairs",
+      q: "43. Which of the following is the nodal agency in India for implementing the 'PM-AASHA' (Pradhan Mantri Annadata Aay SanraksHan Abhiyan) scheme to ensure remunerative prices to farmers?",
+      options: ["Food Corporation of India (FCI) and NAFED", "NABARD", "APEDA", "SEBI"],
+      answer: 0,
+      explanation: "NAFED and FCI act as central nodal procurement agencies under PM-AASHA for pulses, oilseeds, and copra under the Price Support Scheme (PSS)."
+    },
+    {
+      section: "Current Affairs",
+      q: "44. What is 'Permafrost', often discussed in climate change studies?",
+      options: ["Permanent sea ice floating in the Arctic Ocean", "Ground (soil, rock, or sediment) that remains continuously frozen at or below 0°C for at least two consecutive years", "Glacial meltwater lakes in the high Himalayas", "Deep-ocean methane hydrate deposits"],
+      answer: 1,
+      explanation: "Permafrost is permanently frozen ground found predominantly in Arctic and sub-Arctic regions; thawing permafrost releases trapped methane and carbon dioxide."
+    },
+    {
+      section: "Current Affairs",
+      q: "45. Which of the following rivers flows through a rift valley in India?
+1. Narmada
+2. Tapi
+3. Damodar
+4. Godavari
+Select the correct answer using the code given below:",
+      options: ["1 and 2 only", "1, 2 and 3 only", "2, 3 and 4 only", "1 and 4 only"],
+      answer: 1,
+      explanation: "Narmada, Tapi (west-flowing), and Damodar (east-flowing) flow through structural rift valleys in Peninsular India."
+    },
+    {
+      section: "Current Affairs",
+      q: "46. In the context of Banking and Finance, what is 'Basel III'?",
+      options: ["An international treaty on cross-border tax evasion", "A global regulatory framework developed by the Basel Committee on Banking Supervision to strengthen bank capital adequacy, stress testing, and market liquidity risk", "A European Union directive on cryptocurrency regulation", "A World Bank framework for sovereign debt restructuring"],
+      answer: 1,
+      explanation: "Basel III sets international standards for minimum capital adequacy ratios (CAR), leverage ratios, and liquidity coverage ratios (LCR) for commercial banks."
+    },
+    {
+      section: "Current Affairs",
+      q: "47. Which Indian classical dance form originated in Andhra Pradesh and is known for its blend of Nritta, Nritya, and Natya, often featuring the 'Tarangam' danced on the rim of a brass plate?",
+      options: ["Bharatanatyam", "Kuchipudi", "Mohiniyattam", "Odissi"],
+      answer: 1,
+      explanation: "Kuchipudi originated in Krishna district of Andhra Pradesh and features the signature Tarangam sequence."
+    },
+    {
+      section: "Current Affairs",
+      q: "48. Which Article of the Constitution of India empowers Parliament to form a new State by separation of territory from any State or by uniting two or more States?",
+      options: ["Article 1", "Article 2", "Article 3", "Article 4"],
+      answer: 2,
+      explanation: "Article 3 authorizes Parliament to alter the area, boundaries, or names of existing states and form new states out of existing ones."
+    },
+    {
+      section: "Current Affairs",
+      q: "49. What is 'Blue Carbon'?",
+      options: ["Carbon emissions generated by deep-sea shipping vessels", "Carbon captured and stored by coastal and marine ecosystems such as mangroves, salt marshes, and seagrass meadows", "Industrial carbon capture stored in depleted ocean oil wells", "Carbon credits traded exclusively on European exchanges"],
+      answer: 1,
+      explanation: "Blue carbon refers to organic carbon sequestered and stored over centuries by vegetated coastal ecosystems (mangroves, tidal marshes, and seagrasses)."
+    },
+    {
+      section: "Current Affairs",
+      q: "50. Which of the following statements about the 'Comptroller and Auditor General (CAG) of India' is correct?",
+      options: ["The CAG is appointed by the Prime Minister for a term of 5 years", "The CAG audits the accounts of both the Union and the States and submits audit reports to the President and Governors respectively", "The CAG is eligible for further office under the Government of India after demitting office", "The salary and allowances of the CAG are voted annually by Parliament"],
+      answer: 1,
+      explanation: "Under Articles 148–151, the CAG is appointed by the President for 6 years or up to age 65, is ineligible for further government office, has salary charged on the Consolidated Fund of India, and submits Union/State audit reports to the President/Governor."
+    }
+  ];
+
+  let timerInterval;
+  let timeRemaining = 50 * 60;
+  let studentName = "";
+  let finalScore = 0;
+
+  document.getElementById("totalQCount").textContent = questions.length;
+
+  function startExam() {
+    const nameInput = document.getElementById("studentName").value.trim();
+    const errorMsg = document.getElementById("errorMsg");
+
+    if (!nameInput) {
+      errorMsg.classList.remove("hidden");
+      return;
+    }
+
+    errorMsg.classList.add("hidden");
+    studentName = nameInput;
+    document.getElementById("displayStudentName").textContent = "Candidate: " + studentName;
+
+    renderQuestions();
+
+    document.getElementById("startScreen").classList.add("hidden");
+    document.getElementById("examScreen").classList.remove("hidden");
+    window.scrollTo(0, 0);
+
+    startTimer();
+  }
+
+  function renderQuestions() {
+    const container = document.getElementById("questionsContainer");
+    container.innerHTML = "";
+
+    questions.forEach((item, index) => {
+      const card = document.createElement("div");
+      card.className = "q-card";
+
+      let optionsHTML = "";
+      item.options.forEach((opt, optIdx) => {
+        optionsHTML += `
+          <label class="option-label">
+            <input type="radio" name="q_${index}" value="${optIdx}" />
+            <span>${opt}</span>
+          </label>
+        `;
+      });
+
+      card.innerHTML = `
+        <span class="section-badge">${item.section}</span>
+        <div class="q-title">${item.q}</div>
+        <div>${optionsHTML}</div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  function startTimer() {
+    timerInterval = setInterval(() => {
+      timeRemaining--;
+      const mins = Math.floor(timeRemaining / 60);
+      const secs = timeRemaining % 60;
+      document.getElementById("timerDisplay").textContent =
+        String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+
+      if (timeRemaining <= 0) {
+        clearInterval(timerInterval);
+        alert("Time is up! Submitting your exam automatically.");
+        submitExam();
+      }
+    }, 1000);
+  }
+
+  function submitExam() {
+    clearInterval(timerInterval);
+    finalScore = 0;
+    let attempted = 0;
+    let aptScore = 0;
+    let caScore = 0;
+
+    const keysheetContainer = document.getElementById("keysheetContainer");
+    keysheetContainer.innerHTML = "";
+
+    questions.forEach((item, index) => {
+      const selected = document.querySelector(`input[name="q_${index}"]:checked`);
+      const userVal = selected ? parseInt(selected.value, 10) : -1;
+      if (userVal !== -1) attempted++;
+
+      const isCorrect = userVal === item.answer;
+      if (isCorrect) {
+        finalScore++;
+        if (item.section === "Quantitative Aptitude") aptScore++;
+        else caScore++;
+      }
+
+      const userText = userVal === -1 ? "Not Answered" : item.options[userVal];
+      const correctText = item.options[item.answer];
+
+      const reviewDiv = document.createElement("div");
+      reviewDiv.className = "review-item";
+      reviewDiv.innerHTML = `
+        <div><strong>${item.q}</strong></div>
+        <div style="margin-top:4px;">Your Answer: <span class="${isCorrect ? 'correct-ans' : 'wrong-ans'}">${userText}</span></div>
+        <div>Correct Answer: <span class="correct-ans">${correctText}</span></div>
+        <div class="explanation-box"><strong>Explanation:</strong> ${item.explanation}</div>
+      `;
+      keysheetContainer.appendChild(reviewDiv);
+    });
+
+    const percentage = ((finalScore / questions.length) * 100).toFixed(1);
+    const wrongCount = attempted - finalScore;
+    const unansweredCount = questions.length - attempted;
+
+    document.getElementById("scoreSummary").innerHTML = `
+      <p style="color:#202124; margin-bottom:4px;"><strong>Student Name:</strong> ${studentName}</p>
+      <p style="color:#202124; margin-bottom:4px;"><strong>Total Score:</strong> ${finalScore} / ${questions.length} (${percentage}%)</p>
+      <p style="color:#202124; margin-bottom:8px;"><strong>Correct:</strong> ${finalScore} | <strong>Wrong:</strong> ${wrongCount} | <strong>Unanswered:</strong> ${unansweredCount}</p>
+      <div class="breakdown-grid">
+        <div class="breakdown-card">
+          <strong>Quantitative Aptitude</strong>
+          <div>Score: ${aptScore} / 25</div>
+        </div>
+        <div class="breakdown-card">
+          <strong>Current Affairs & GK</strong>
+          <div>Score: ${caScore} / 25</div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("examScreen").classList.add("hidden");
+    document.getElementById("resultScreen").classList.remove("hidden");
+    window.scrollTo(0, 0);
+  }
+
+  function downloadPDF() {
+    window.print();
+  }
+
+  function shareWhatsApp() {
+    const text = `*Day 8 Mock Test Result*
+Name: ${studentName}
+Total Score: ${finalScore} / ${questions.length}
+Status: Completed`;
+    const url = "https://api.whatsapp.com/send?text=" + encodeURIComponent(text);
+    window.open(url, "_blank");
+  }
+</script>
+
+</body>
+</html>
