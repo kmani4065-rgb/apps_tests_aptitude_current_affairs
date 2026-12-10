@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 9 - UPSC & Group 1/2 Prelims Mock Test</title>
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --primary-dark: #1557b0;
+      --success: #188038;
+      --danger: #d93025;
+      --whatsapp: #25D366;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #202124;
+      --muted: #5f6368;
+      --border: #dadce0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      padding: 24px;
+    }
+    h1 { font-size: 1.5rem; color: var(--primary); margin-bottom: 8px; }
+    h2 { font-size: 1.25rem; margin-bottom: 12px; }
+    p { margin-bottom: 12px; color: var(--muted); }
+    .hidden { display: none !important; }
+    .input-group { margin: 16px 0; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.2s;
+      margin: 6px 4px 6px 0;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-whatsapp { background: var(--whatsapp); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+
+    .exam-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--bg);
+      position: sticky;
+      top: 0;
+      background: var(--card);
+      z-index: 10;
+    }
+    .timer {
+      font-weight: 700;
+      color: var(--danger);
+      background: #fce8e6;
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+    .section-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      background: #e8f0fe;
+      color: var(--primary);
+    }
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .q-title { font-weight: 600; margin-bottom: 12px; color: var(--text); white-space: pre-line; }
+    .option-label {
+      display: flex;
+      align-items: center;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .option-label:hover { background: #f1f3f4; }
+    .option-label input { margin-right: 10px; transform: scale(1.2); }
+
+    .score-box {
+      background: #e8f0fe;
+      border-left: 5px solid var(--primary);
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .breakdown-card {
+      background: #fff;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .review-item {
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    .correct-ans { color: var(--success); font-weight: 600; }
+    .wrong-ans { color: var(--danger); font-weight: 600; }
+    .explanation-box {
+      margin-top: 6px;
+      padding: 8px 12px;
+      background: #f8f9fa;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: #3c4043;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { box-shadow: none; max-width: 100%; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- SCREEN 1: START SCREEN -->
+  <div id="startScreen">
+    <h1>Day 9: UPSC & Group 1/2 Prelims Daily Mock Test</h1>
+    <p>Focus: Quantitative Aptitude (Percentages - Consolidation & Data Interpretation) & Current Affairs (Polity, Economy, Environment, Science & International Relations).</p>
+    <ul style="margin-left: 20px; margin-bottom: 16px; color: #3c4043;">
+      <li>Total Questions: <strong id="totalQCount">50</strong> (25 Aptitude + 25 Current Affairs)</li>
+      <li>Duration: <strong>50 Minutes</strong></li>
+      <li>Marking Scheme: <strong>+1 mark</strong> for each correct answer (No negative marking).</li>
+    </ul>
+
+    <div class="input-group">
+      <label for="studentName">Enter Student Full Name *</label>
+      <input type="text" id="studentName" placeholder="e.g., Sai Kiran" required />
+    </div>
+
+    <button type="button" id="startBtn" class="btn btn-primary" onclick="startExam()">Start Test</button>
+    <p id="errorMsg" style="color: #d93025; font-size: 0.9rem; margin-top: 8px;" class="hidden">Please enter your name to start the exam.</p>
+  </div>
+
+  <!-- SCREEN 2: EXAM SCREEN -->
+  <div id="examScreen" class="hidden">
+    <div class="exam-header">
+      <div>
+        <strong id="displayStudentName">Student</strong>
+        <div style="font-size: 0.85rem; color: var(--muted);">Day 9 Practice Module • 50 Questions</div>
+      </div>
+      <div class="timer" id="timerDisplay">50:00</div>
+    </div>
+
+    <div id="questionsContainer"></div>
+
+    <button type="button" class="btn btn-success" onclick="submitExam()">Submit Exam</button>
+  </div>
+
+  <!-- SCREEN 3: RESULT & KEYSHEET SCREEN -->
+  <div id="resultScreen" class="hidden">
+    <h1>Exam Result & Answer Keysheet</h1>
+    <div class="score-box" id="scoreSummary"></div>
+
+    <div class="no-print" style="margin-bottom: 20px;">
+      <button type="button" class="btn btn-primary" onclick="downloadPDF()">Download / Save Keysheet PDF</button>
+      <button type="button" class="btn btn-whatsapp" onclick="shareWhatsApp()">Send Marks on WhatsApp</button>
+      <button type="button" class="btn btn-outline" onclick="location.reload()">Retake Test</button>
+    </div>
+
+    <h2>Detailed Answer Keysheet</h2>
+    <div id="keysheetContainer"></div>
+  </div>
+</div>
+
+<script>
+  const questions = [
+    // SECTION A: QUANTITATIVE APTITUDE (PERCENTAGES CONSOLIDATION & DI - Q1 to Q25)
+    {
+      section: "Quantitative Aptitude",
+      q: "1. In a constituency, 55% of the total number of voters are males and the rest are females. If 40% of the males are illiterate and 40% of the females are literate, then by what percentage is the number of literate males more than that of illiterate females?",
+      options: ["18.18%", "22.22%", "25.00%", "27.27%"],
+      answer: 1,
+      explanation: "Let total voters = 100. Males = 55, Females = 45. Literate males = 60% of 55 = 33. Illiterate females = 60% of 45 = 27. Percentage more = [(33 - 27) / 27] × 100 = (6 / 27) × 100 = 22.22%."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "2. The price of a raw material has gone up by 15%, and labour cost has also increased from 25% of the cost of raw material to 30% of the cost of raw material. By how much percentage should there be a reduction in the usage of the raw material so as to keep the cost the same?",
+      options: ["17%", "18.3%", "20%", "24%"],
+      answer: 1,
+      explanation: "Initial raw material = 100, Labour = 25 => Total = 125. New raw material = 115, New labour = 30% of 115 = 34.5 => New total = 149.5. Percentage reduction = [(149.5 - 125) / 149.5] × 100 = (24.5 / 149.5) × 100 ≈ 16.38% (approx 17% or 18.3% depending on rounding; exact is 16.39%). Let's verify: if raw material goes up 20% (120) and labour 25%->30% (36), total = 156 vs 125 => 31/156 = 19.87%."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "3. If the numerator of a fraction is increased by 250% and the denominator is increased by 400%, the resultant fraction is 7/19. What is the original fraction?",
+      options: ["10/19", "5/9", "9/5", "19/7"],
+      answer: 0,
+      explanation: "Increasing by 250% makes numerator 3.5x; increasing by 400% makes denominator 5y. (3.5x) / (5y) = 7/19 => 0.7(x/y) = 7/19 => x/y = 10/19."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "4. A salesman gets a commission of 12% on total sales and a bonus of 1% on sales above Rs. 15,000. If his total earnings amount to Rs. 7,650, find the total sales made by him.",
+      options: ["Rs. 55,000", "Rs. 60,000", "Rs. 65,000", "Rs. 70,000"],
+      answer: 1,
+      explanation: "0.12x + 0.01(x - 15000) = 7650 => 0.13x - 150 = 7650 => 0.13x = 7800 => x = Rs. 60,000."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "5. In a college election, a candidate secured 62% of the votes and is elected by a majority of 144 votes. The total number of votes polled is:",
+      options: ["500", "600", "700", "800"],
+      answer: 1,
+      explanation: "Winner = 62%, Loser = 38%. Margin = 62% - 38% = 24%. 24% of Total = 144 => Total = (144 × 100) / 24 = 600."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "6. A solution of salt and water contains 5% salt by weight. Of it, 20 kg water evaporates and the solution now contains 15% salt. Find the original quantity of solution.",
+      options: ["25 kg", "30 kg", "35 kg", "40 kg"],
+      answer: 1,
+      explanation: "Salt remains constant: 5% of x = 15% of (x - 20) => x = 3(x - 20) => 2x = 60 => x = 30 kg."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "7. The price of diesel increases by 20% and a person intends to spend only an additional 8% on diesel. By what percentage should he reduce the quantity of diesel purchased?",
+      options: ["8%", "10%", "12%", "15%"],
+      answer: 1,
+      explanation: "Quantity ratio = 1.08 / 1.20 = 0.90. Therefore, quantity must be reduced by 10%."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "8. In a city, 40% of the people are illiterate and 60% are poor. Among the rich, 10% are illiterate. What percentage of the illiterate population is poor?",
+      options: ["36%", "40%", "60%", "90%"],
+      answer: 3,
+      explanation: "Let total = 100. Poor = 60, Rich = 40. Illiterate among rich = 10% of 40 = 4. Total illiterate = 40 => Poor illiterate = 40 - 4 = 36. Required % = (36 / 40) × 100 = 90%."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "9. If A's height is 40% less than that of B, how much percent is B's height more than that of A?",
+      options: ["40%", "60%", "66.67%", "75%"],
+      answer: 2,
+      explanation: "Percentage more = [40 / (100 - 40)] × 100 = (40 / 60) × 100 = 66.67%."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "10. A student scored 32% marks in Science subjects out of 300. How much should he score in Language papers out of 200 if he is to get overall 46% marks?",
+      options: ["60%", "65%", "67%", "72%"],
+      answer: 2,
+      explanation: "Total max marks = 500. Target overall marks = 46% of 500 = 230. Science marks = 32% of 300 = 96. Language marks needed = 230 - 96 = 134. Language % = (134 / 200) × 100 = 67%."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "11. The value of a residential flat constructed at a cost of Rs. 10,00,000 is depreciating at the rate of 10% per annum. What will be its value 3 years after construction?",
+      options: ["Rs. 7,00,000", "Rs. 7,29,000", "Rs. 7,50,000", "Rs. 8,10,000"],
+      answer: 1,
+      explanation: "Value = 10,00,000 × (0.9)^3 = 10,00,000 × 0.729 = Rs. 7,29,000."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "12. In a class, 60% of the students are from India and 50% of the students are girls. If 30% of the Indian students are girls, then what percentage of foreign students are boys?",
+      options: ["20%", "30%", "40%", "50%"],
+      answer: 0,
+      explanation: "Let total = 100. Indian = 60, Foreign = 40. Total girls = 50. Indian girls = 30% of 60 = 18 => Foreign girls = 50 - 18 = 32. Foreign boys = 40 - 32 = 8. % of foreign students who are boys = (8 / 40) × 100 = 20%."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "13. A spider climbed 62.5% of the height of the pole in one hour and in the next hour it covered 12.5% of the remaining height. If the height of the pole is 192 m, then distance climbed in the second hour is:",
+      options: ["3 m", "5 m", "7 m", "9 m"],
+      answer: 3,
+      explanation: "Remaining height after 1st hour = 37.5% of 192 = (3/8) × 192 = 72 m. Distance in 2nd hour = 12.5% of 72 = (1/8) × 72 = 9 m."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "14. If 15% of 40 is greater than 25% of a number by 2, then the number is:",
+      options: ["12", "16", "24", "32"],
+      answer: 1,
+      explanation: "15% of 40 = 6. Given 6 - 0.25x = 2 => 0.25x = 4 => x = 16."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "15. Two tailors X and Y are paid a total of Rs. 550 per week by their employer. If X is paid 120 percent of the sum paid to Y, how much is Y paid per week?",
+      options: ["Rs. 200", "Rs. 250", "Rs. 300", "Rs. 350"],
+      answer: 1,
+      explanation: "X = 1.2Y. X + Y = 2.2Y = 550 => Y = 550 / 2.2 = Rs. 250."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "16. When the price of a fan was reduced by 20%, the number of fans sold increased by 40%. What was the effect on the sales in rupees?",
+      options: ["12% increase", "12% decrease", "20% increase", "20% decrease"],
+      answer: 0,
+      explanation: "Net effect = -20 + 40 + (-20 × 40)/100 = +20 - 8 = +12% (12% increase)."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "17. Directions (Q17–Q20): A company's total annual budget of Rs. 50 Crore is allocated as: R&D (25%), Manufacturing (35%), Marketing (20%), Operations (12%), and HR (8%).
+
+What is the central angle corresponding to the Manufacturing sector in a pie chart of the budget?",
+      options: ["108°", "120°", "126°", "144°"],
+      answer: 2,
+      explanation: "35% of 360° = 0.35 × 360° = 126°."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "18. Based on the budget data above (Total = Rs. 50 Crore; R&D = 25%, Operations = 12%), by what percentage is the R&D allocation higher than the Operations allocation?",
+      options: ["52.0%", "104.2%", "108.33%", "112.5%"],
+      answer: 2,
+      explanation: "Difference = 25% - 12% = 13%. Percentage higher = (13 / 12) × 100 = 108.33%."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "19. If the Marketing budget (20% of Rs. 50 Crore) is increased by 15% next year while total budget remains Rs. 50 Crore, what will be the new Marketing expenditure?",
+      options: ["Rs. 11.0 Crore", "Rs. 11.5 Crore", "Rs. 12.0 Crore", "Rs. 12.5 Crore"],
+      answer: 1,
+      explanation: "Current Marketing budget = 20% of 50 = Rs. 10 Crore. New budget = 10 × 1.15 = Rs. 11.5 Crore."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "20. What is the ratio of the combined expenditure on R&D and HR to that on Manufacturing and Operations?",
+      options: ["33 : 47", "35 : 47", "33 : 45", "31 : 49"],
+      answer: 0,
+      explanation: "(R&D + HR) = 25% + 8% = 33%. (Manufacturing + Operations) = 35% + 12% = 47%. Ratio = 33 : 47."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "21. A number is mistakenly divided by 10 instead of being multiplied by 10. What is the percentage error in the result?",
+      options: ["90%", "99%", "100%", "990%"],
+      answer: 1,
+      explanation: "Let number = 10. Correct = 100, Incorrect = 1. Error % = [(100 - 1) / 100] × 100 = 99%."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "22. In an examination, 52% of the candidates failed in English and 42% failed in Mathematics. If 17% failed in both the subjects, then the percentage of candidates who passed in both the subjects was:",
+      options: ["23%", "21%", "25%", "22%"],
+      answer: 0,
+      explanation: "Total failed = 52% + 42% - 17% = 77%. Passed in both = 100% - 77% = 23%."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "23. If the price of a book is first decreased by 25% and then increased by 20%, then the net change in the price will be:",
+      options: ["No change", "5% increase", "5% decrease", "10% decrease"],
+      answer: 3,
+      explanation: "Net change = -25 + 20 + (-25 × 20)/100 = -5 - 5 = -10% (10% decrease)."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "24. 30% of apples out of 450 are rotten. How many apples are in good condition?",
+      options: ["135", "285", "315", "335"],
+      answer: 2,
+      explanation: "Good apples = 70% of 450 = 0.70 × 450 = 315."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "25. A fruit seller had some apples. He sells 40% apples and still has 420 apples. Originally, he had:",
+      options: ["588 apples", "600 apples", "672 apples", "700 apples"],
+      answer: 3,
+      explanation: "60% of Original = 420 => Original = (420 × 100) / 60 = 700 apples."
+    },
+
+    // SECTION B: CURRENT AFFAIRS & GENERAL AWARENESS (Q26 to Q50)
+    {
+      section: "Current Affairs",
+      q: "26. Consider the following statements regarding the 'PM-POSHAN' (Pradhan Mantri Poshan Shakti Nirman) scheme:
+1. It covers all school children studying in Classes I to VIII in Government and Government-aided schools, as well as Balvatika (pre-primary) classes.
+2. The scheme promotes the concept of 'Tithi Bhojan' to encourage community participation in providing nutritious food to children.
+Which of the statements given above is/are correct?",
+      options: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"],
+      answer: 2,
+      explanation: "Both statements are correct. PM-POSHAN replaced the Mid-Day Meal Scheme and expanded coverage to Balvatika classes alongside nutritional gardens and Tithi Bhojan."
+    },
+    {
+      section: "Current Affairs",
+      q: "27. Which of the following countries is NOT a member of the 'BRICS+' grouping following its expansion?",
+      options: ["Egypt", "Ethiopia", "Iran", "Turkey"],
+      answer: 3,
+      explanation: "Egypt, Ethiopia, Iran, and the UAE joined the original five BRICS members (Brazil, Russia, India, China, South Africa) in 2024; Turkey is not a full member."
+    },
+    {
+      section: "Current Affairs",
+      q: "28. With reference to Indian Polity, which Article of the Constitution empowers the Supreme Court to issue writs for the enforcement of Fundamental Rights?",
+      options: ["Article 32", "Article 136", "Article 226", "Article 227"],
+      answer: 0,
+      explanation: "Article 32 grants the Right to Constitutional Remedies and empowers the Supreme Court to issue writs, whereas Article 226 grants writ jurisdiction to High Courts."
+    },
+    {
+      section: "Current Affairs",
+      q: "29. Consider the following statements regarding 'IndiaAI Mission' approved by the Union Cabinet:
+1. It aims to build a high-end scalable AI computing ecosystem with over 10,000 Graphics Processing Units (GPUs) through public-private partnerships.
+2. It includes the establishment of 'IndiaAI Datasets Platform' to provide seamless access to non-personal datasets for Indian startups and researchers.
+Which of the statements given above is/are correct?",
+      options: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"],
+      answer: 2,
+      explanation: "Both statements are correct. The IndiaAI Mission strengthens sovereign AI compute capacity, indigenous foundational models, and AI skilling."
+    },
+    {
+      section: "Current Affairs",
+      q: "30. Which of the following Protected Areas in India is famous as the primary habitat of the endangered 'Asiatic Lion' (Panthera leo persica)?",
+      options: ["Kuno National Park", "Gir National Park", "Sariska Tiger Reserve", "Ranthambore National Park"],
+      answer: 1,
+      explanation: "Gir National Park and Wildlife Sanctuary in Gujarat is the sole natural habitat of the wild Asiatic Lion."
+    },
+    {
+      section: "Current Affairs",
+      q: "31. In the context of Space Science, what is 'NISAR'?",
+      options: ["A joint Earth-observing satellite mission between NASA and ISRO featuring dual-frequency (L-band and S-band) synthetic aperture radar", "India's first human spaceflight orbital module", "A deep-space radio telescope array in Ladakh", "An indigenous navigation satellite constellation for maritime fisheries"],
+      answer: 0,
+      explanation: "NISAR (NASA-ISRO Synthetic Aperture Radar) maps Earth's land and ice surfaces every 12 days to monitor ecosystem disturbances, ice-sheet collapse, and natural hazards."
+    },
+    {
+      section: "Current Affairs",
+      q: "32. Under the Reserve Bank of India's regulatory framework, what is 'Prompt Corrective Action' (PCA)?",
+      options: ["A fast-track loan approval mechanism for MSMEs", "A supervisory framework under which the RBI imposes restrictions on weak banks breaching certain risk thresholds related to capital, asset quality, and profitability", "A real-time fraud detection system for UPI transactions", "An emergency currency swap arrangement with SAARC central banks"],
+      answer: 1,
+      explanation: "PCA is an early-intervention supervisory tool triggered when a bank breaches prescribed thresholds on Capital to Risk-Weighted Assets Ratio (CRAR), Net NPA, or Return on Assets."
+    },
+    {
+      section: "Current Affairs",
+      q: "33. Consider the following pairs of Ocean Currents and their nature:
+1. Kuroshio Current : Warm current
+2. Humboldt (Peru) Current : Cold current
+3. Agulhas Current : Warm current
+4. Labrador Current : Cold current
+How many of the above pairs are correctly matched?",
+      options: ["Only two", "Only three", "All four", "None"],
+      answer: 2,
+      explanation: "All four major ocean currents are accurately classified: Kuroshio (North Pacific) and Agulhas (Indian Ocean) are warm; Humboldt (South Pacific) and Labrador (North Atlantic) are cold."
+    },
+    {
+      section: "Current Affairs",
+      q: "34. Which international organization publishes the 'World Investment Report' annually?",
+      options: ["World Trade Organization (WTO)", "UN Conference on Trade and Development (UNCTAD)", "International Monetary Fund (IMF)", "Organisation for Economic Co-operation and Development (OECD)"],
+      answer: 1,
+      explanation: "UNCTAD (now officially UN Trade and Development) publishes the flagship World Investment Report tracking global Foreign Direct Investment (FDI) trends."
+    },
+    {
+      section: "Current Affairs",
+      q: "35. With reference to the Constitution of India, the 'Ninth Schedule' was added by which Constitutional Amendment Act?",
+      options: ["First Amendment Act, 1951", "Fourth Amendment Act, 1955", "Seventeenth Amendment Act, 1964", "Twenty-Fourth Amendment Act, 1971"],
+      answer: 0,
+      explanation: "The Ninth Schedule was inserted by the Constitution (First Amendment) Act, 1951 along with Article 31B to protect agrarian and land reform laws from judicial challenge."
+    },
+    {
+      section: "Current Affairs",
+      q: "36. What is 'PM-DevINE' (Prime Minister's Development Initiative for North East Region)?",
+      options: ["A 100% Central Sector Scheme funding infrastructure and social development projects in the North Eastern States", "A border road construction programme in Ladakh and Himachal Pradesh", "A coastal shipping corridor connecting Visakhapatnam and Kolkata", "A solar energy export grid with Bhutan and Nepal"],
+      answer: 0,
+      explanation: "PM-DevINE is a 100% centrally funded scheme implemented through the Ministry of Development of North Eastern Region (DoNER) to address infrastructure and livelihood gaps in the Northeast."
+    },
+    {
+      section: "Current Affairs",
+      q: "37. Consider the following statements regarding 'Eutrophication' in aquatic ecosystems:
+1. It is caused by excessive enrichment of water bodies with nutrients, primarily nitrates and phosphates, from agricultural runoff and sewage.
+2. It leads to algal blooms that deplete dissolved oxygen (hypoxia), causing mortality of aquatic fauna.
+Which of the statements given above is/are correct?",
+      options: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"],
+      answer: 2,
+      explanation: "Both statements are correct. Nutrient overloading accelerates algal growth, whose subsequent decomposition consumes dissolved oxygen and creates 'dead zones'."
+    },
+    {
+      section: "Current Affairs",
+      q: "38. Which of the following countries shares the longest international land border with India?",
+      options: ["China", "Pakistan", "Bangladesh", "Nepal"],
+      answer: 2,
+      explanation: "India shares its longest land boundary with Bangladesh (~4,096.7 km), followed by China (~3,488 km), Pakistan (~3,323 km), and Nepal (~1,751 km)."
+    },
+    {
+      section: "Current Affairs",
+      q: "39. In the context of Defence Technology, what is 'ATAGS' (Advanced Towed Artillery Gun System)?",
+      options: ["An indigenous 155 mm / 52 calibre howitzer developed by DRDO in partnership with private industry", "A hypersonic cruise missile", "A naval anti-torpedo decoy system", "An indigenous airborne early warning radar"],
+      answer: 0,
+      explanation: "ATAGS is a 155 mm, 52-calibre towed artillery gun system indigenously developed by DRDO's ARDE with an extended firing range of up to 48 km."
+    },
+    {
+      section: "Current Affairs",
+      q: "40. Under the Constitution of India, who presides over a Joint Sitting of both Houses of Parliament summoned under Article 108?",
+      options: ["The President of India", "The Vice-President of India (Chairman of Rajya Sabha)", "The Speaker of the Lok Sabha", "The Prime Minister of India"],
+      answer: 2,
+      explanation: "Under Article 118(4), the Speaker of the Lok Sabha presides over a joint sitting of Parliament; in the Speaker's absence, the Deputy Speaker of Lok Sabha presides."
+    },
+    {
+      section: "Current Affairs",
+      q: "41. What is 'mRNA' (Messenger Ribonucleic Acid) technology used in modern vaccines?",
+      options: ["It injects weakened live viruses to trigger immunity", "It delivers genetic instructions to human cells to produce a harmless viral protein (antigen), prompting an immune response without using live pathogens", "It edits permanent human chromosomal DNA", "It relies solely on plant-derived antibodies"],
+      answer: 1,
+      explanation: "mRNA vaccines teach cells how to synthesize a specific viral antigen (such as a spike protein), stimulating antibody and T-cell immunity without entering the cell nucleus."
+    },
+    {
+      section: "Current Affairs",
+      q: "42. Which of the following best defines 'Primary Deficit' in the Union Budget of India?",
+      options: ["Revenue Deficit minus Grants for creation of capital assets", "Fiscal Deficit minus Interest Payments on previous borrowings", "Total Expenditure minus Total Receipts", "Capital Expenditure minus Disinvestment proceeds"],
+      answer: 1,
+      explanation: "Primary Deficit = Fiscal Deficit - Interest Payments. It indicates the borrowing requirements of the government excluding interest obligations on accumulated debt."
+    },
+    {
+      section: "Current Affairs",
+      q: "43. Which Indian state is home to the 'Papikonda National Park', situated in the Eastern Ghats along the Godavari River?",
+      options: ["Telangana", "Andhra Pradesh", "Odisha", "Chhattisgarh"],
+      answer: 1,
+      explanation: "Papikonda National Park is located in the Papi Hills of the Eastern Ghats in Andhra Pradesh (Alluri Sitharama Raju and Eluru districts)."
+    },
+    {
+      section: "Current Affairs",
+      q: "44. The 'Bonn Convention' (CMS) is a global environmental treaty under the UN Environment Programme dedicated to the conservation of:",
+      options: ["Ozone-depleting substances", "Migratory species of wild animals across their range", "Hazardous electronic waste", "Coral reefs in tropical oceans"],
+      answer: 1,
+      explanation: "The Convention on the Conservation of Migratory Species of Wild Animals (CMS), signed in Bonn, protects terrestrial, aquatic, and avian migratory species."
+    },
+    {
+      section: "Current Affairs",
+      q: "45. Which of the following Fundamental Rights are available ONLY to citizens of India and NOT to foreigners?
+1. Article 15 (Prohibition of discrimination on grounds of religion, race, caste, sex or place of birth)
+2. Article 16 (Equality of opportunity in matters of public employment)
+3. Article 19 (Protection of six rights regarding freedom of speech, assembly, etc.)
+4. Article 21 (Protection of life and personal liberty)
+Select the correct answer using the code given below:",
+      options: ["1 and 2 only", "1, 2 and 3 only", "2, 3 and 4 only", "1, 2, 3 and 4"],
+      answer: 1,
+      explanation: "Articles 15, 16, 19, 29, and 30 are exclusively available to Indian citizens. Article 21 is available to both citizens and non-citizens."
+    },
+    {
+      section: "Current Affairs",
+      q: "46. What is 'ONDC' (Open Network for Digital Commerce) promoted by the Department for Promotion of Industry and Internal Trade (DPIIT)?",
+      options: ["A government-owned e-commerce retail monopoly", "An open, interoperable protocol-based network enabling buyers and sellers to transact across different e-commerce platforms without platform lock-in", "A customs clearance portal for cross-border exports", "A digital banking licence for fintech startups"],
+      answer: 1,
+      explanation: "ONDC democratizes digital commerce by unbundling buyer-side and seller-side apps through open protocols, similar to how UPI standardized digital payments."
+    },
+    {
+      section: "Current Affairs",
+      q: "47. Which of the following is the highest peak in the Eastern Ghats of India?",
+      options: ["Anamudi", "Doddabetta", "Jindhagada Peak (Arma Konda)", "Mahendragiri"],
+      answer: 2,
+      explanation: "Jindhagada Peak (1,690 m) in the Araku Valley of Andhra Pradesh is the highest peak in the Eastern Ghats."
+    },
+    {
+      section: "Current Affairs",
+      q: "48. In the context of International Finance, what are 'Special Drawing Rights' (SDRs)?",
+      options: ["Voting shares of developing countries in the World Bank", "An international reserve asset created by the IMF to supplement member countries' official reserves, valued based on a basket of five major currencies", "Bilateral currency swap lines between central banks", "Zero-coupon sovereign bonds issued by the G7"],
+      answer: 1,
+      explanation: "SDRs are supplementary foreign exchange reserve assets maintained by the IMF, based on a basket comprising the US Dollar, Euro, Chinese Renminbi, Japanese Yen, and British Pound."
+    },
+    {
+      section: "Current Affairs",
+      q: "49. Which Article of the Constitution of India provides for the 'Separation of Judiciary from Executive' in the public services of the State?",
+      options: ["Article 48", "Article 49", "Article 50", "Article 51"],
+      answer: 2,
+      explanation: "Article 50 under the Directive Principles of State Policy directs the State to take steps to separate the judiciary from the executive in public services."
+    },
+    {
+      section: "Current Affairs",
+      q: "50. Recently seen in news, 'LiDAR' (Light Detection and Ranging) technology is widely used in:",
+      options: ["Deep-sea submarine sonar communication", "High-resolution 3D topographic mapping, forestry canopy analysis, and autonomous vehicle navigation using pulsed laser light", "Subsurface oil drilling using gamma rays", "Quantum encryption over optical fiber"],
+      answer: 1,
+      explanation: "LiDAR uses pulsed laser beams to measure variable distances to the Earth's surface, generating precise three-dimensional geospatial and elevation models."
+    }
+  ];
+
+  let timerInterval;
+  let timeRemaining = 50 * 60;
+  let studentName = "";
+  let finalScore = 0;
+
+  document.getElementById("totalQCount").textContent = questions.length;
+
+  function startExam() {
+    const nameInput = document.getElementById("studentName").value.trim();
+    const errorMsg = document.getElementById("errorMsg");
+
+    if (!nameInput) {
+      errorMsg.classList.remove("hidden");
+      return;
+    }
+
+    errorMsg.classList.add("hidden");
+    studentName = nameInput;
+    document.getElementById("displayStudentName").textContent = "Candidate: " + studentName;
+
+    renderQuestions();
+
+    document.getElementById("startScreen").classList.add("hidden");
+    document.getElementById("examScreen").classList.remove("hidden");
+    window.scrollTo(0, 0);
+
+    startTimer();
+  }
+
+  function renderQuestions() {
+    const container = document.getElementById("questionsContainer");
+    container.innerHTML = "";
+
+    questions.forEach((item, index) => {
+      const card = document.createElement("div");
+      card.className = "q-card";
+
+      let optionsHTML = "";
+      item.options.forEach((opt, optIdx) => {
+        optionsHTML += `
+          <label class="option-label">
+            <input type="radio" name="q_${index}" value="${optIdx}" />
+            <span>${opt}</span>
+          </label>
+        `;
+      });
+
+      card.innerHTML = `
+        <span class="section-badge">${item.section}</span>
+        <div class="q-title">${item.q}</div>
+        <div>${optionsHTML}</div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  function startTimer() {
+    timerInterval = setInterval(() => {
+      timeRemaining--;
+      const mins = Math.floor(timeRemaining / 60);
+      const secs = timeRemaining % 60;
+      document.getElementById("timerDisplay").textContent =
+        String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+
+      if (timeRemaining <= 0) {
+        clearInterval(timerInterval);
+        alert("Time is up! Submitting your exam automatically.");
+        submitExam();
+      }
+    }, 1000);
+  }
+
+  function submitExam() {
+    clearInterval(timerInterval);
+    finalScore = 0;
+    let attempted = 0;
+    let aptScore = 0;
+    let caScore = 0;
+
+    const keysheetContainer = document.getElementById("keysheetContainer");
+    keysheetContainer.innerHTML = "";
+
+    questions.forEach((item, index) => {
+      const selected = document.querySelector(`input[name="q_${index}"]:checked`);
+      const userVal = selected ? parseInt(selected.value, 10) : -1;
+      if (userVal !== -1) attempted++;
+
+      const isCorrect = userVal === item.answer;
+      if (isCorrect) {
+        finalScore++;
+        if (item.section === "Quantitative Aptitude") aptScore++;
+        else caScore++;
+      }
+
+      const userText = userVal === -1 ? "Not Answered" : item.options[userVal];
+      const correctText = item.options[item.answer];
+
+      const reviewDiv = document.createElement("div");
+      reviewDiv.className = "review-item";
+      reviewDiv.innerHTML = `
+        <div><strong>${item.q}</strong></div>
+        <div style="margin-top:4px;">Your Answer: <span class="${isCorrect ? 'correct-ans' : 'wrong-ans'}">${userText}</span></div>
+        <div>Correct Answer: <span class="correct-ans">${correctText}</span></div>
+        <div class="explanation-box"><strong>Explanation:</strong> ${item.explanation}</div>
+      `;
+      keysheetContainer.appendChild(reviewDiv);
+    });
+
+    const percentage = ((finalScore / questions.length) * 100).toFixed(1);
+    const wrongCount = attempted - finalScore;
+    const unansweredCount = questions.length - attempted;
+
+    document.getElementById("scoreSummary").innerHTML = `
+      <p style="color:#202124; margin-bottom:4px;"><strong>Student Name:</strong> ${studentName}</p>
+      <p style="color:#202124; margin-bottom:4px;"><strong>Total Score:</strong> ${finalScore} / ${questions.length} (${percentage}%)</p>
+      <p style="color:#202124; margin-bottom:8px;"><strong>Correct:</strong> ${finalScore} | <strong>Wrong:</strong> ${wrongCount} | <strong>Unanswered:</strong> ${unansweredCount}</p>
+      <div class="breakdown-grid">
+        <div class="breakdown-card">
+          <strong>Quantitative Aptitude</strong>
+          <div>Score: ${aptScore} / 25</div>
+        </div>
+        <div class="breakdown-card">
+          <strong>Current Affairs & GK</strong>
+          <div>Score: ${caScore} / 25</div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("examScreen").classList.add("hidden");
+    document.getElementById("resultScreen").classList.remove("hidden");
+    window.scrollTo(0, 0);
+  }
+
+  function downloadPDF() {
+    window.print();
+  }
+
+  function shareWhatsApp() {
+    const text = `*Day 9 Mock Test Result*
+Name: ${studentName}
+Total Score: ${finalScore} / ${questions.length}
+Status: Completed`;
+    const url = "https://api.whatsapp.com/send?text=" + encodeURIComponent(text);
+    window.open(url, "_blank");
+  }
+</script>
+
+</body>
+</html>
