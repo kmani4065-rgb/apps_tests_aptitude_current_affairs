@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 7 - UPSC & Group 1/2 Prelims Mock Test</title>
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --primary-dark: #1557b0;
+      --success: #188038;
+      --danger: #d93025;
+      --whatsapp: #25D366;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #202124;
+      --muted: #5f6368;
+      --border: #dadce0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      padding: 24px;
+    }
+    h1 { font-size: 1.5rem; color: var(--primary); margin-bottom: 8px; }
+    h2 { font-size: 1.25rem; margin-bottom: 12px; }
+    p { margin-bottom: 12px; color: var(--muted); }
+    .hidden { display: none !important; }
+    .input-group { margin: 16px 0; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.2s;
+      margin: 6px 4px 6px 0;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-whatsapp { background: var(--whatsapp); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+
+    .exam-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--bg);
+      position: sticky;
+      top: 0;
+      background: var(--card);
+      z-index: 10;
+    }
+    .timer {
+      font-weight: 700;
+      color: var(--danger);
+      background: #fce8e6;
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+    .section-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      background: #e8f0fe;
+      color: var(--primary);
+    }
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .q-title { font-weight: 600; margin-bottom: 12px; color: var(--text); white-space: pre-line; }
+    .option-label {
+      display: flex;
+      align-items: center;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .option-label:hover { background: #f1f3f4; }
+    .option-label input { margin-right: 10px; transform: scale(1.2); }
+
+    .score-box {
+      background: #e8f0fe;
+      border-left: 5px solid var(--primary);
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .breakdown-card {
+      background: #fff;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .review-item {
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    .correct-ans { color: var(--success); font-weight: 600; }
+    .wrong-ans { color: var(--danger); font-weight: 600; }
+    .explanation-box {
+      margin-top: 6px;
+      padding: 8px 12px;
+      background: #f8f9fa;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: #3c4043;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { box-shadow: none; max-width: 100%; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- SCREEN 1: START SCREEN -->
+  <div id="startScreen">
+    <h1>Day 7: UPSC & Group 1/2 Prelims Daily Mock Test</h1>
+    <p>Focus: Quantitative Aptitude (Percentages - Fundamentals & Applications) & Current Affairs (Economy, Environment, Polity, Science & International Relations).</p>
+    <ul style="margin-left: 20px; margin-bottom: 16px; color: #3c4043;">
+      <li>Total Questions: <strong id="totalQCount">50</strong> (25 Aptitude + 25 Current Affairs)</li>
+      <li>Duration: <strong>50 Minutes</strong></li>
+      <li>Marking Scheme: <strong>+1 mark</strong> for each correct answer (No negative marking).</li>
+    </ul>
+
+    <div class="input-group">
+      <label for="studentName">Enter Student Full Name *</label>
+      <input type="text" id="studentName" placeholder="e.g., Sai Kiran" required />
+    </div>
+
+    <button type="button" id="startBtn" class="btn btn-primary" onclick="startExam()">Start Test</button>
+    <p id="errorMsg" style="color: #d93025; font-size: 0.9rem; margin-top: 8px;" class="hidden">Please enter your name to start the exam.</p>
+  </div>
+
+  <!-- SCREEN 2: EXAM SCREEN -->
+  <div id="examScreen" class="hidden">
+    <div class="exam-header">
+      <div>
+        <strong id="displayStudentName">Student</strong>
+        <div style="font-size: 0.85rem; color: var(--muted);">Day 7 Practice Module • 50 Questions</div>
+      </div>
+      <div class="timer" id="timerDisplay">50:00</div>
+    </div>
+
+    <div id="questionsContainer"></div>
+
+    <button type="button" class="btn btn-success" onclick="submitExam()">Submit Exam</button>
+  </div>
+
+  <!-- SCREEN 3: RESULT & KEYSHEET SCREEN -->
+  <div id="resultScreen" class="hidden">
+    <h1>Exam Result & Answer Keysheet</h1>
+    <div class="score-box" id="scoreSummary"></div>
+
+    <div class="no-print" style="margin-bottom: 20px;">
+      <button type="button" class="btn btn-primary" onclick="downloadPDF()">Download / Save Keysheet PDF</button>
+      <button type="button" class="btn btn-whatsapp" onclick="shareWhatsApp()">Send Marks on WhatsApp</button>
+      <button type="button" class="btn btn-outline" onclick="location.reload()">Retake Test</button>
+    </div>
+
+    <h2>Detailed Answer Keysheet</h2>
+    <div id="keysheetContainer"></div>
+  </div>
+</div>
+
+<script>
+  const questions = [
+    // SECTION A: QUANTITATIVE APTITUDE (PERCENTAGES - Q1 to Q25)
+    {
+      section: "Quantitative Aptitude",
+      q: "1. If 35% of a number is 12 less than 50% of that number, then the number is:",
+      options: ["40", "50", "60", "80"],
+      answer: 3,
+      explanation: "50% of x - 35% of x = 15% of x = 12 => 0.15x = 12 => x = 12 / 0.15 = 80."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "2. Two numbers are less than a third number by 30% and 37% respectively. How much percent is the second number less than the first?",
+      options: ["7%", "10%", "15%", "20%"],
+      answer: 1,
+      explanation: "Let the third number be 100. First number = 70, second number = 63. Second is less than first by [(70 - 63) / 70] × 100 = (7 / 70) × 100 = 10%."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "3. If the price of petrol increases by 25%, by how much percent must a motorist reduce his consumption of petrol so that his expenditure on it does not increase?",
+      options: ["16.66%", "20%", "25%", "30%"],
+      answer: 1,
+      explanation: "Percentage reduction = [R / (100 + R)] × 100 = (25 / 125) × 100 = 20%."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "4. In an election between two candidates, one got 55% of the total valid votes and 20% of the votes were invalid. If the total number of votes was 7,500, what was the number of valid votes that the other candidate got?",
+      options: ["2,500", "2,700", "2,900", "3,100"],
+      answer: 1,
+      explanation: "Valid votes = 80% of 7500 = 6000. The other candidate got 45% of valid votes = 0.45 × 6000 = 2,700."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "5. A student multiplied a number by 3/5 instead of 5/3. What is the percentage error in the calculation?",
+      options: ["34%", "44%", "54%", "64%"],
+      answer: 3,
+      explanation: "Let the number be 15. Correct value = 15 × (5/3) = 25. Incorrect value = 15 × (3/5) = 9. Error % = [(25 - 9) / 25] × 100 = 64%."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "6. The population of a town is 1,76,400. If it increases at the rate of 5% per annum, what will be its population 2 years hence?",
+      options: ["1,94,000", "1,94,481", "1,95,481", "1,96,000"],
+      answer: 1,
+      explanation: "Population after 2 years = 176400 × (1 + 5/100)^2 = 176400 × (21/20) × (21/20) = 441 × 441 = 1,94,481."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "7. In an examination, a student who gets 20% of the maximum marks fails by 5 marks. Another student who scores 30% of the maximum marks gets 20 marks more than the pass marks. The necessary percentage required for passing is:",
+      options: ["22%", "23%", "25%", "32%"],
+      answer: 0,
+      explanation: "30% - 20% = 10% of Max Marks = 20 + 5 = 25 => Max Marks = 250. Pass marks = 20% of 250 + 5 = 55. Pass % = (55 / 250) × 100 = 22%."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "8. A man spends 35% of his income on food, 25% on children's education, and 80% of the remaining on house rent. What percent of his income is he left with?",
+      options: ["6%", "8%", "10%", "12%"],
+      answer: 1,
+      explanation: "Let income = 100. After food and education, remaining = 100 - (35 + 25) = 40. House rent = 80% of 40 = 32. Left with = 40 - 32 = 8%."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "9. Fresh fruit contains 68% water and dry fruit contains 20% water. How much dry fruit can be obtained from 100 kg of fresh fruits?",
+      options: ["32 kg", "40 kg", "52 kg", "80 kg"],
+      answer: 1,
+      explanation: "Pulp remains constant. Pulp in 100 kg fresh fruit = 32% of 100 = 32 kg. In dry fruit, pulp is 80%. So 80% of x = 32 => x = 40 kg."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "10. If A's salary is 20% less than B's salary, by how much percent is B's salary more than A's?",
+      options: ["20%", "25%", "30%", "33.33%"],
+      answer: 1,
+      explanation: "Percentage more = [20 / (100 - 20)] × 100 = (20 / 80) × 100 = 25%."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "11. The value of a machine depreciates at the rate of 10% every year. It was purchased 3 years ago. If its present value is Rs. 8,748, its purchase price was:",
+      options: ["Rs. 10,000", "Rs. 11,000", "Rs. 12,000", "Rs. 12,500"],
+      answer: 2,
+      explanation: "Purchase price = 8748 / (0.9)^3 = 8748 / 0.729 = Rs. 12,000."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "12. In a class of 65 students and 4 teachers, each student got sweets that are 20% of the total number of students and each teacher got sweets that are 40% of the total number of students. How many sweets were there?",
+      options: ["845", "897", "949", "1,040"],
+      answer: 2,
+      explanation: "Sweets per student = 20% of 65 = 13. Sweets per teacher = 40% of 65 = 26. Total sweets = (65 × 13) + (4 × 26) = 845 + 104 = 949."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "13. If the numerator of a fraction is increased by 20% and the denominator is diminished by 10%, the value of the fraction becomes 16/21. The original fraction is:",
+      options: ["3/5", "4/7", "2/3", "5/7"],
+      answer: 1,
+      explanation: "(1.20x) / (0.90y) = 16/21 => (4/3)(x/y) = 16/21 => x/y = (16/21) × (3/4) = 4/7."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "14. In an examination, 65% of the total examinees passed. If the number of failures is 420, the total number of examinees is:",
+      options: ["1,000", "1,200", "1,500", "1,625"],
+      answer: 1,
+      explanation: "Failures = 100% - 65% = 35%. 35% of Total = 420 => Total = (420 × 100) / 35 = 1,200."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "15. A reduction of 20% in the price of sugar enables a purchaser to obtain 2.5 kg more for Rs. 160. Find the original price per kg of sugar.",
+      options: ["Rs. 12", "Rs. 15", "Rs. 16", "Rs. 18"],
+      answer: 2,
+      explanation: "20% of 160 = Rs. 32 buys 2.5 kg. Reduced price = 32 / 2.5 = Rs. 12.80/kg. Original price = 12.80 / 0.80 = Rs. 16/kg."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "16. The length and breadth of a rectangle are increased by 20% and 10% respectively. What is the percentage increase in its area?",
+      options: ["30%", "32%", "34%", "35%"],
+      answer: 1,
+      explanation: "Net % change = 20 + 10 + (20 × 10)/100 = 30 + 2 = 32%."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "17. What percentage of numbers from 1 to 70 have 1 or 9 in the unit's digit?",
+      options: ["14%", "20%", "21%", "25%"],
+      answer: 1,
+      explanation: "Numbers ending in 1 or 9 from 1 to 70: (1, 9, 11, 19, 21, 29, 31, 39, 41, 49, 51, 59, 61, 69) = 14 numbers. Percentage = (14 / 70) × 100 = 20%."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "18. If 20% of a = b, then b% of 20 is the same as:",
+      options: ["4% of a", "5% of a", "20% of a", "None of these"],
+      answer: 0,
+      explanation: "b = 0.2a. Therefore, b% of 20 = (0.2a / 100) × 20 = (4 / 100)a = 4% of a."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "19. Two candidates contested an election. If one got 520 votes which was 65% of the total votes, what was the total number of votes polled?",
+      options: ["700", "750", "800", "850"],
+      answer: 2,
+      explanation: "65% of Total = 520 => Total = (520 × 100) / 65 = 800."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "20. In a certain school, 20% of students are below 8 years of age. The number of students above 8 years of age is 2/3 of the number of students of 8 years of age, which is 48. What is the total number of students in the school?",
+      options: ["72", "80", "100", "120"],
+      answer: 2,
+      explanation: "Students of age 8 = 48. Students above 8 = (2/3) × 48 = 32. Total students >= 8 years = 48 + 32 = 80, which is 80% of total. Thus, total = 100."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "21. A number is increased by 10% and then reduced by 10%. After these operations, the number:",
+      options: ["Does not change", "Decreases by 1%", "Increases by 1%", "Increases by 0.1%"],
+      answer: 1,
+      explanation: "Net change = +10 - 10 - (10 × 10)/100 = -1%, i.e., decreases by 1%."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "22. In a town, 60% of the population are adults, of which the men and women are in the ratio 3 : 2. If the number of adult women is 1.2 lakh, what is the total population of the town?",
+      options: ["4 lakh", "5 lakh", "6 lakh", "7.5 lakh"],
+      answer: 1,
+      explanation: "Adult women = (2/5) of adults = 1.2 lakh => Total adults = 3 lakh. Since adults are 60% of total population, total population = 3 / 0.60 = 5 lakh."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "23. 1100 boys and 700 girls are examined in a test; 42% of the boys and 30% of the girls pass. The percentage of the total who failed is:",
+      options: ["58%", "62.67%", "64%", "78%"],
+      answer: 1,
+      explanation: "Total students = 1800. Passed = (0.42 × 1100) + (0.30 × 700) = 462 + 210 = 672. Failed = 1800 - 672 = 1128. Failed % = (1128 / 1800) × 100 = 62.67%."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "24. How much pure alcohol must be added to 400 ml of a 15% strength solution to make its strength 32%?",
+      options: ["60 ml", "80 ml", "100 ml", "120 ml"],
+      answer: 2,
+      explanation: "Alcohol in 400 ml = 60 ml. Let x ml pure alcohol be added: (60 + x) / (400 + x) = 32 / 100 => 6000 + 100x = 12800 + 32x => 68x = 6800 => x = 100 ml."
+    },
+    {
+      section: "Quantitative Aptitude",
+      q: "25. A salesman is allowed 5.5% commission on the total sales made by him plus a bonus of 0.5% on sales over Rs. 10,000. If his total earnings were Rs. 1,990, then his total sales were:",
+      options: ["Rs. 30,000", "Rs. 32,000", "Rs. 34,000", "Rs. 35,000"],
+      answer: 2,
+      explanation: "Let total sales = x. 0.055x + 0.005(x - 10000) = 1990 => 0.06x - 50 = 1990 => 0.06x = 2040 => x = Rs. 34,000."
+    },
+
+    // SECTION B: CURRENT AFFAIRS & GENERAL AWARENESS (Q26 to Q50)
+    {
+      section: "Current Affairs",
+      q: "26. Consider the following statements regarding the 'PM-JANMAN' (Pradhan Mantri Janjati Adivasi Nyaya Maha Abhiyan) mission:
+1. It focuses on the holistic socio-economic development of 75 Particularly Vulnerable Tribal Groups (PVTGs) across India.
+2. It covers 11 critical interventions implemented through 9 Union Ministries, including safe housing, clean drinking water, and mobile medical units.
+Which of the statements given above is/are correct?",
+      options: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"],
+      answer: 2,
+      explanation: "Both statements are correct. PM-JANMAN was launched to saturate basic infrastructure and welfare services in PVTG habitations."
+    },
+    {
+      section: "Current Affairs",
+      q: "27. Which of the following countries recently became the 10th member of the ASEAN grouping in principle and moved toward full accession, located on the island of Timor?",
+      options: ["Papua New Guinea", "Timor-Leste", "Fiji", "Brunei"],
+      answer: 1,
+      explanation: "Timor-Leste (East Timor) was granted observer status and admitted in principle as the 11th member of ASEAN (joining the existing 10 member states)."
+    },
+    {
+      section: "Current Affairs",
+      q: "28. With reference to the Constitution of India, the 'Nari Shakti Vandan Adhiniyam' (106th Constitutional Amendment Act) reserves one-third of seats for women in:",
+      options: ["Lok Sabha and State Legislative Assemblies", "Rajya Sabha and State Legislative Councils", "Lok Sabha, Rajya Sabha, and all State Legislatures", "Panchayati Raj Institutions and Municipalities"],
+      answer: 0,
+      explanation: "The 106th Constitutional Amendment Act, 2023 reserves 33% of seats for women in the Lok Sabha, State Legislative Assemblies, and the Legislative Assembly of NCT of Delhi."
+    },
+    {
+      section: "Current Affairs",
+      q: "29. Consider the following statements regarding 'BioE3' (Biotechnology for Economy, Environment and Employment) Policy approved by the Union Cabinet:
+1. It aims to foster high-performance biomanufacturing in India and promote a circular bioeconomy.
+2. It focuses on thematic sectors such as bio-based chemicals, smart proteins, precision biotherapeutics, and climate-resilient agriculture.
+Which of the statements given above is/are correct?",
+      options: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"],
+      answer: 2,
+      explanation: "Both statements are correct. The BioE3 policy aligns with India's Net Zero carbon economy goals by transitioning from chemical-based to bio-based manufacturing."
+    },
+    {
+      section: "Current Affairs",
+      q: "30. Which of the following National Parks in India is famous as the only floating national park in the world, situated on Loktak Lake?",
+      options: ["Namdapha National Park", "Keibul Lamjao National Park", "Kaziranga National Park", "Manas National Park"],
+      answer: 1,
+      explanation: "Keibul Lamjao National Park in Manipur is characterized by floating decomposed plant material called 'Phumdis' and is the natural habitat of the endangered Sangai (brow-antlered deer)."
+    },
+    {
+      section: "Current Affairs",
+      q: "31. What is 'PROBA-3', a mission launched by ISRO's PSLV-C59 for the European Space Agency (ESA)?",
+      options: ["A lunar rover mission to explore craters at the south pole", "The world's first precision formation-flying mission consisting of two satellites to study the Sun's corona", "An Earth observation radar satellite for tracking ocean currents", "A deep-space asteroid mining probe"],
+      answer: 1,
+      explanation: "PROBA-3 consists of two spacecraft (Coronagraph and Occulter) flying in precise millimeter-scale formation to create an artificial solar eclipse in orbit to study the Sun's faint corona."
+    },
+    {
+      section: "Current Affairs",
+      q: "32. In the context of Monetary Policy in India, what is the 'Standing Deposit Facility' (SDF)?",
+      options: ["A collateralized liquidity injection window for commercial banks", "A liquidity absorption tool introduced by the RBI that allows banks to park excess funds with the RBI without requiring government securities as collateral", "An emergency lending facility for Non-Banking Financial Companies", "A dedicated fund for financing rural infrastructure projects"],
+      answer: 1,
+      explanation: "Introduced in 2022, SDF serves as the floor of the Liquidity Adjustment Facility (LAF) corridor and enables the RBI to absorb excess liquidity without providing G-Secs as collateral."
+    },
+    {
+      section: "Current Affairs",
+      q: "33. Consider the following pairs of Passes and the States/UTs they are located in:
+1. Zoji La : Ladakh
+2. Shipki La : Himachal Pradesh
+3. Nathu La : Sikkim
+4. Bomdi La : Arunachal Pradesh
+How many of the above pairs are correctly matched?",
+      options: ["Only two", "Only three", "All four", "None"],
+      answer: 2,
+      explanation: "All four Himalayan passes are accurately matched with their respective States/Union Territories."
+    },
+    {
+      section: "Current Affairs",
+      q: "34. Which international organization releases the 'Global Financial Stability Report' (GFSR) twice a year?",
+      options: ["Bank for International Settlements (BIS)", "International Monetary Fund (IMF)", "World Bank", "Financial Action Task Force (FATF)"],
+      answer: 1,
+      explanation: "The IMF publishes both the World Economic Outlook (WEO) and the Global Financial Stability Report (GFSR) biannually."
+    },
+    {
+      section: "Current Affairs",
+      q: "35. With reference to the 'Bharatiya Nyaya Sanhita (BNS), 2023', which replaced the Indian Penal Code (IPC), 1860, which of the following offences was introduced as a specific new category?",
+      options: ["Community Service as a form of punishment for petty offences", "Sedition under its colonial definition", "Criminalization of Section 377", "Abolition of life imprisonment"],
+      answer: 0,
+      explanation: "BNS, 2023 introduced 'Community Service' for the first time as a formal punishment for minor offences, removed the colonial offence of sedition (replacing it with acts endangering sovereignty), and added organized crime and mob lynching."
+    },
+    {
+      section: "Current Affairs",
+      q: "36. What is the primary purpose of the 'e-Sakshya' mobile application launched by the Government of India?",
+      options: ["Tracking real-time crop procurement prices", "Enabling police and investigating officers to record crime scenes, searches, and seizures digitally with geo-tagging and timestamps", "Online filing of income tax appeals", "Verifying academic degrees for higher education admissions"],
+      answer: 1,
+      explanation: "Under the Bharatiya Nagarik Suraksha Sanhita (BNSS), e-Sakshya facilitates mandatory videography and cloud storage of crime scene evidence and search operations."
+    },
+    {
+      section: "Current Affairs",
+      q: "37. Consider the following statements regarding 'Coral Bleaching':
+1. It occurs when corals expel the symbiotic algae (zooxanthellae) living in their tissues due to stressors like elevated sea surface temperatures.
+2. Bleached corals are immediately dead and can never recover even if ocean temperatures return to normal.
+Which of the statements given above is/are correct?",
+      options: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"],
+      answer: 0,
+      explanation: "Statement 1 is correct. Statement 2 is incorrect because bleached corals are stressed and vulnerable, but they can recover if water temperatures normalize before starvation sets in."
+    },
+    {
+      section: "Current Affairs",
+      q: "38. Which of the following countries borders the 'Black Sea'?
+1. Romania
+2. Bulgaria
+3. Georgia
+4. Belarus
+Select the correct answer using the code given below:",
+      options: ["1 and 2 only", "1, 2 and 3 only", "2, 3 and 4 only", "1, 3 and 4 only"],
+      answer: 1,
+      explanation: "The six countries bordering the Black Sea are Ukraine, Russia, Georgia, Turkey, Bulgaria, and Romania. Belarus is landlocked."
+    },
+    {
+      section: "Current Affairs",
+      q: "39. In the context of Indian Space Research, 'LUPEX' (Lunar Polar Exploration Mission) is a joint mission between ISRO and which space agency?",
+      options: ["NASA (USA)", "JAXA (Japan)", "CNES (France)", "Roscosmos (Russia)"],
+      answer: 1,
+      explanation: "LUPEX is a collaborative mission between ISRO and the Japan Aerospace Exploration Agency (JAXA) to explore water ice in the Moon's south polar region."
+    },
+    {
+      section: "Current Affairs",
+      q: "40. Under the Constitution of India, which of the following bodies is NOT a Constitutional Body?",
+      options: ["Election Commission of India", "Union Public Service Commission", "National Human Rights Commission", "National Commission for Scheduled Tribes"],
+      answer: 2,
+      explanation: "The National Human Rights Commission (NHRC) is a statutory body established under the Protection of Human Rights Act, 1993, whereas ECI (Art 324), UPSC (Art 315), and NCST (Art 338A) are constitutional bodies."
+    },
+    {
+      section: "Current Affairs",
+      q: "41. What is 'Small Modular Reactor' (SMR), recently highlighted in India's clean energy transition strategy?",
+      options: ["A portable solar desalination plant", "An advanced nuclear fission reactor with power capacity up to 300 MWe per unit that can be factory-assembled and transported to sites", "A compact green hydrogen fuel cell for heavy trucks", "A micro-hydro turbine for irrigation canals"],
+      answer: 1,
+      explanation: "SMRs are next-generation nuclear reactors (up to 300 MW) offering enhanced passive safety, modular factory fabrication, and suitability for decarbonizing hard-to-abate industries."
+    },
+    {
+      section: "Current Affairs",
+      q: "42. Which of the following best describes 'Giffen Goods' in economics?",
+      options: ["Luxury goods whose demand rises sharply with income", "Inferior goods for which demand increases as their price rises, violating the standard law of demand", "Public goods that are non-excludable and non-rivalrous", "Export goods subsidized by the government"],
+      answer: 1,
+      explanation: "For Giffen goods (a rare subset of inferior staple goods), a price increase creates a strong negative income effect that outweighs the substitution effect, causing consumers to buy more of the staple."
+    },
+    {
+      section: "Current Affairs",
+      q: "43. Which Indian state is associated with the traditional 'Kalamkari' hand-painted and block-printed cotton textile art?",
+      options: ["Rajasthan", "Andhra Pradesh", "Gujarat", "Madhya Pradesh"],
+      answer: 1,
+      explanation: "Kalamkari (specifically Srikalahasti and Machilipatnam styles) is a renowned GI-tagged textile craft from Andhra Pradesh."
+    },
+    {
+      section: "Current Affairs",
+      q: "44. The 'Kunming-Montreal Global Biodiversity Framework' (GBF) includes the '30x30' target, which aims to:",
+      options: ["Reduce global carbon emissions by 30% by 2030", "Conserve and manage at least 30% of the world's terrestrial, inland water, and coastal/marine areas by 2030", "Increase global forest cover by 30% by 2030", "Phase out 30% of single-use plastics by 2030"],
+      answer: 1,
+      explanation: "Adopted at COP15 in 2022, Target 3 (30x30) commits nations to effectively conserve at least 30% of land and sea areas globally by 2030."
+    },
+    {
+      section: "Current Affairs",
+      q: "45. Which of the following writs can be issued against both public authorities as well as private individuals?",
+      options: ["Mandamus", "Certiorari", "Habeas Corpus", "Quo-Warranto"],
+      answer: 2,
+      explanation: "Habeas Corpus ('to have the body of') protects individual liberty against unlawful detention and can be issued against both state authorities and private individuals."
+    },
+    {
+      section: "Current Affairs",
+      q: "46. What is 'U-WIN' portal launched nationwide by the Ministry of Health and Family Welfare?",
+      options: ["A telemedicine platform for rural elderly citizens", "A digital platform to maintain electronic registries of routine immunizations for pregnant women and children under the Universal Immunization Programme", "An online portal for organ transplant registration", "A database of AYUSH practitioners"],
+      answer: 1,
+      explanation: "Replicated from the Co-WIN architecture, U-WIN digitizes vaccination records and provides QR-based e-vaccination certificates under India's Universal Immunization Programme."
+    },
+    {
+      section: "Current Affairs",
+      q: "47. Which of the following is the largest freshwater lake in Northeast India?",
+      options: ["Umiam Lake", "Loktak Lake", "Tsomgo Lake", "Rudrasagar Lake"],
+      answer: 1,
+      explanation: "Loktak Lake in Manipur is the largest freshwater lake in Northeast India and is a Ramsar Wetland of International Importance."
+    },
+    {
+      section: "Current Affairs",
+      q: "48. In the context of International Trade, what is a 'Countervailing Duty' (CVD)?",
+      options: ["A tax imposed on exports of raw materials", "An import tariff imposed to neutralize the negative effects of subsidies provided by a foreign government to its exporters", "A duty levied on luxury imports to curb current account deficit", "A fee charged for customs clearance at seaports"],
+      answer: 1,
+      explanation: "Countervailing Duties (anti-subsidy duties) are WTO-compliant trade remedies imposed on imported goods that benefited from actionable government subsidies in the exporting country."
+    },
+    {
+      section: "Current Affairs",
+      q: "49. Which Article of the Constitution of India deals with the 'Uniform Civil Code' (UCC) for the citizens?",
+      options: ["Article 40", "Article 44", "Article 48A", "Article 50"],
+      answer: 1,
+      explanation: "Article 44 under the Directive Principles of State Policy states that the State shall endeavour to secure for the citizens a Uniform Civil Code throughout the territory of India."
+    },
+    {
+      section: "Current Affairs",
+      q: "50. Recently seen in news, 'INSV Tarini' is associated with which expedition of the Indian Navy?",
+      options: ["Deep-sea hydrothermal vent mapping in the Indian Ocean", "Navika Sagar Parikrama II — a global circumnavigation expedition by two women officers of the Indian Navy", "Anti-piracy operations in the Gulf of Aden", "Submarine rescue trials in the Bay of Bengal"],
+      answer: 1,
+      explanation: "INSV Tarini embarked on Navika Sagar Parikrama II, a dual-handed circumnavigation of the globe by two Indian Navy women officers (Lt Cdr Dilna K and Lt Cdr Roopa A)."
+    }
+  ];
+
+  let timerInterval;
+  let timeRemaining = 50 * 60;
+  let studentName = "";
+  let finalScore = 0;
+
+  document.getElementById("totalQCount").textContent = questions.length;
+
+  function startExam() {
+    const nameInput = document.getElementById("studentName").value.trim();
+    const errorMsg = document.getElementById("errorMsg");
+
+    if (!nameInput) {
+      errorMsg.classList.remove("hidden");
+      return;
+    }
+
+    errorMsg.classList.add("hidden");
+    studentName = nameInput;
+    document.getElementById("displayStudentName").textContent = "Candidate: " + studentName;
+
+    renderQuestions();
+
+    document.getElementById("startScreen").classList.add("hidden");
+    document.getElementById("examScreen").classList.remove("hidden");
+    window.scrollTo(0, 0);
+
+    startTimer();
+  }
+
+  function renderQuestions() {
+    const container = document.getElementById("questionsContainer");
+    container.innerHTML = "";
+
+    questions.forEach((item, index) => {
+      const card = document.createElement("div");
+      card.className = "q-card";
+
+      let optionsHTML = "";
+      item.options.forEach((opt, optIdx) => {
+        optionsHTML += `
+          <label class="option-label">
+            <input type="radio" name="q_${index}" value="${optIdx}" />
+            <span>${opt}</span>
+          </label>
+        `;
+      });
+
+      card.innerHTML = `
+        <span class="section-badge">${item.section}</span>
+        <div class="q-title">${item.q}</div>
+        <div>${optionsHTML}</div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  function startTimer() {
+    timerInterval = setInterval(() => {
+      timeRemaining--;
+      const mins = Math.floor(timeRemaining / 60);
+      const secs = timeRemaining % 60;
+      document.getElementById("timerDisplay").textContent =
+        String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+
+      if (timeRemaining <= 0) {
+        clearInterval(timerInterval);
+        alert("Time is up! Submitting your exam automatically.");
+        submitExam();
+      }
+    }, 1000);
+  }
+
+  function submitExam() {
+    clearInterval(timerInterval);
+    finalScore = 0;
+    let attempted = 0;
+    let aptScore = 0;
+    let caScore = 0;
+
+    const keysheetContainer = document.getElementById("keysheetContainer");
+    keysheetContainer.innerHTML = "";
+
+    questions.forEach((item, index) => {
+      const selected = document.querySelector(`input[name="q_${index}"]:checked`);
+      const userVal = selected ? parseInt(selected.value, 10) : -1;
+      if (userVal !== -1) attempted++;
+
+      const isCorrect = userVal === item.answer;
+      if (isCorrect) {
+        finalScore++;
+        if (item.section === "Quantitative Aptitude") aptScore++;
+        else caScore++;
+      }
+
+      const userText = userVal === -1 ? "Not Answered" : item.options[userVal];
+      const correctText = item.options[item.answer];
+
+      const reviewDiv = document.createElement("div");
+      reviewDiv.className = "review-item";
+      reviewDiv.innerHTML = `
+        <div><strong>${item.q}</strong></div>
+        <div style="margin-top:4px;">Your Answer: <span class="${isCorrect ? 'correct-ans' : 'wrong-ans'}">${userText}</span></div>
+        <div>Correct Answer: <span class="correct-ans">${correctText}</span></div>
+        <div class="explanation-box"><strong>Explanation:</strong> ${item.explanation}</div>
+      `;
+      keysheetContainer.appendChild(reviewDiv);
+    });
+
+    const percentage = ((finalScore / questions.length) * 100).toFixed(1);
+    const wrongCount = attempted - finalScore;
+    const unansweredCount = questions.length - attempted;
+
+    document.getElementById("scoreSummary").innerHTML = `
+      <p style="color:#202124; margin-bottom:4px;"><strong>Student Name:</strong> ${studentName}</p>
+      <p style="color:#202124; margin-bottom:4px;"><strong>Total Score:</strong> ${finalScore} / ${questions.length} (${percentage}%)</p>
+      <p style="color:#202124; margin-bottom:8px;"><strong>Correct:</strong> ${finalScore} | <strong>Wrong:</strong> ${wrongCount} | <strong>Unanswered:</strong> ${unansweredCount}</p>
+      <div class="breakdown-grid">
+        <div class="breakdown-card">
+          <strong>Quantitative Aptitude</strong>
+          <div>Score: ${aptScore} / 25</div>
+        </div>
+        <div class="breakdown-card">
+          <strong>Current Affairs & GK</strong>
+          <div>Score: ${caScore} / 25</div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("examScreen").classList.add("hidden");
+    document.getElementById("resultScreen").classList.remove("hidden");
+    window.scrollTo(0, 0);
+  }
+
+  function downloadPDF() {
+    window.print();
+  }
+
+  function shareWhatsApp() {
+    const text = `*Day 7 Mock Test Result*
+Name: ${studentName}
+Total Score: ${finalScore} / ${questions.length}
+Status: Completed`;
+    const url = "https://api.whatsapp.com/send?text=" + encodeURIComponent(text);
+    window.open(url, "_blank");
+  }
+</script>
+
+</body>
+</html>
