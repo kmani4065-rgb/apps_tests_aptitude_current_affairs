@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 10 - Quantitative Aptitude &amp; Current Affairs Mock Test</title>
+  <style>
+    :root {
+      --primary: #1a56db;
+      --primary-dark: #1e429f;
+      --success: #0e9f6e;
+      --danger: #e02424;
+      --whatsapp: #25D366;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --badge-apt: #e0e7ff;
+      --badge-apt-text: #1e40af;
+      --badge-ca: #dcfce7;
+      --badge-ca-text: #166534;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 16px;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      padding: 24px;
+    }
+    h1 { font-size: 1.55rem; color: var(--primary-dark); margin-bottom: 8px; }
+    h2 { font-size: 1.25rem; margin-bottom: 12px; color: var(--text); }
+    p { margin-bottom: 12px; color: var(--muted); }
+    .hidden { display: none !important; }
+    .input-group { margin: 16px 0; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      margin: 6px 6px 6px 0;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-whatsapp { background: var(--whatsapp); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    .exam-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--bg);
+      position: sticky;
+      top: 0;
+      background: var(--card);
+      z-index: 10;
+    }
+    .timer {
+      font-weight: 700;
+      color: var(--danger);
+      background: #fee2e2;
+      padding: 6px 14px;
+      border-radius: 6px;
+    }
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 18px;
+      background: #fff;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .badge-apt { background: var(--badge-apt); color: var(--badge-apt-text); }
+    .badge-ca { background: var(--badge-ca); color: var(--badge-ca-text); }
+    .q-title { font-weight: 600; margin-bottom: 14px; color: var(--text); white-space: pre-line; }
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .option-label input { margin-right: 10px; margin-top: 4px; transform: scale(1.15); }
+    .score-box {
+      background: #eff6ff;
+      border-left: 5px solid var(--primary);
+      padding: 18px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .stat-card {
+      background: #fff;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #dbeafe;
+    }
+    .review-item {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+      page-break-inside: avoid;
+    }
+    .correct-ans { color: var(--success); font-weight: 600; }
+    .wrong-ans { color: var(--danger); font-weight: 600; }
+    .explanation {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border-left: 3px solid #64748b;
+      font-size: 0.92rem;
+      color: #334155;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { box-shadow: none; max-width: 100%; padding: 10px; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div id="startScreen">
+    <h1>Day 10: UPSC &amp; Group 1/2 Standard Mock Test</h1>
+    <p><strong>Syllabus:</strong> Profit, Loss &amp; Discount (Part 1) + General Studies &amp; Current Affairs</p>
+    <ul style="margin-left: 20px; margin-bottom: 16px; color: #374151;">
+      <li>Total Questions: <strong id="totalQCount">50</strong> (25 Quantitative Aptitude + 25 Current Affairs &amp; GS)</li>
+      <li>Duration: <strong>50 Minutes</strong></li>
+      <li>Marking Scheme: <strong>+1 mark</strong> for each correct answer (No negative marking).</li>
+    </ul>
+
+    <div class="input-group">
+      <label for="studentName">Enter Candidate Full Name *</label>
+      <input type="text" id="studentName" placeholder="e.g., Manikanta" />
+    </div>
+
+    <button type="button" id="startBtn" class="btn btn-primary" onclick="window.startExamNow()">Start Test</button>
+    <p id="errorMsg" style="color: #e02424; font-weight: 600; font-size: 0.95rem; margin-top: 10px;" class="hidden">Please enter your full name in the box above to start the exam.</p>
+  </div>
+
+  <div id="examScreen" class="hidden">
+    <div class="exam-header">
+      <div>
+        <strong id="displayStudentName">Candidate</strong>
+        <div style="font-size: 0.85rem; color: var(--muted);">Day 10 Mock Module (50 Questions)</div>
+      </div>
+      <div class="timer" id="timerDisplay">50:00</div>
+    </div>
+
+    <div id="questionsContainer"></div>
+
+    <button type="button" id="submitBtn" class="btn btn-success" onclick="window.submitExamNow()">Submit Exam</button>
+  </div>
+
+  <div id="resultScreen" class="hidden">
+    <h1>Day 10 Exam Result &amp; Detailed Keysheet</h1>
+    <div class="score-box" id="scoreSummary"></div>
+
+    <div class="no-print" style="margin-bottom: 20px;">
+      <button type="button" class="btn btn-primary" onclick="window.print()">Download / Save Keysheet PDF</button>
+      <button type="button" class="btn btn-whatsapp" onclick="window.shareWhatsAppNow()">Send Marks on WhatsApp</button>
+      <button type="button" class="btn btn-outline" onclick="window.location.reload()">Retake Test</button>
+    </div>
+
+    <h2>Detailed Answer Keysheet &amp; Explanations</h2>
+    <div id="keysheetContainer"></div>
+  </div>
+</div>
+
+<script>
+var questions = [{"section": "Aptitude", "q": "Q1. A trader sells an article at a gain of 15%. Had he bought it at 10% less and sold it for Rs. 21 less, he would have gained 25%. What is the original cost price of the article?", "options": ["Rs. 750", "Rs. 840", "Rs. 900", "Rs. 960"], "answer": 1, "exp": "Let original CP = 100x. Original SP = 115x. New CP = 90x. New SP = 90x * 1.25 = 112.5x. Difference: 115x - 112.5x = 2.5x = 21 => x = 8.4. Original CP = 100 * 8.4 = Rs. 840."}, {"section": "Aptitude", "q": "Q2. The cost price of 24 articles is equal to the selling price of 18 articles. If a discount of 20% was offered on the marked price to achieve this selling price, by what percentage was the article marked above its cost price?", "options": ["50%", "60%", "66.67%", "75%"], "answer": 2, "exp": "24 * CP = 18 * SP => SP/CP = 4/3. Since 20% discount is given, SP = 0.8 * MP => 0.8 * MP = (4/3) CP => MP/CP = 4 / (3 * 0.8) = 5/3. Markup = (2/3) * 100 = 66.67%."}, {"section": "Aptitude", "q": "Q3. A dishonest shopkeeper uses a false weight of 850 grams instead of 1 kilogram while selling goods and claims to sell at cost price. What is his actual profit percentage?", "options": ["15%", "17.65%", "18.50%", "20%"], "answer": 1, "exp": "Error = 1000 - 850 = 150g. Profit % = (150 / 850) * 100 = 300 / 17 = 17.65%."}, {"section": "Aptitude", "q": "Q4. Two items are sold at Rs. 4,950 each. On one, the seller gains 10%, and on the other, he loses 10%. What is the overall net profit or loss in rupees?", "options": ["No profit, no loss", "Loss of Rs. 99", "Loss of Rs. 100", "Profit of Rs. 100"], "answer": 2, "exp": "Net loss % = (10^2)/100 = 1%. Total SP = 4950 * 2 = Rs. 9,900, which represents 99% of total CP. Total CP = 9900 / 0.99 = Rs. 10,000. Net Loss = 10000 - 9900 = Rs. 100."}, {"section": "Aptitude", "q": "Q5. A retailer buys 40 pens at the marked price of 36 pens from a wholesaler. If he sells these pens giving a discount of 1%, what is his profit percentage?", "options": ["9%", "10%", "11.11%", "12%"], "answer": 1, "exp": "Let MP of 1 pen = Rs. 10. CP of 40 pens = 36 * 10 = Rs. 360. Total MP of 40 pens = Rs. 400. SP after 1% discount = 400 * 0.99 = Rs. 396. Profit = (36/360) * 100 = 10%."}, {"section": "Aptitude", "q": "Q6. Successive discounts of 20%, 15%, and 10% are equivalent to a single effective discount of:", "options": ["38.8%", "40.2%", "42.5%", "45.0%"], "answer": 0, "exp": "Remaining price factor = 0.80 * 0.85 * 0.90 = 0.612 (61.2%). Single effective discount = 100% - 61.2% = 38.8%."}, {"section": "Aptitude", "q": "Q7. By selling 33 meters of cloth, a merchant gains an amount equal to the selling price of 11 meters. Find his gain percentage.", "options": ["25%", "33.33%", "40%", "50%"], "answer": 3, "exp": "Profit = 11 SP. Since Profit = 33 SP - 33 CP => 11 SP = 33 SP - 33 CP => 33 CP = 22 SP => SP/CP = 3/2. Gain % = (1/2) * 100 = 50%."}, {"section": "Aptitude", "q": "Q8. A man purchases some lemons at 5 for Rs. 4 and an equal number at 4 for Rs. 5. He mixes them together and sells all of them at 9 for Rs. 9. What is his gain or loss percentage?", "options": ["Loss of 2.44%", "Gain of 2.44%", "Loss of 4.88%", "No profit, no loss"], "answer": 0, "exp": "Take LCM(5, 4) = 20 lemons of each type (40 total). CP1 = (20/5)*4 = Rs. 16. CP2 = (20/4)*5 = Rs. 25. Total CP = Rs. 41. Total SP = 40 * (9/9) = Rs. 40. Loss % = (1/41)*100 = 2.44%."}, {"section": "Aptitude", "q": "Q9. An article is marked at Rs. 1,600. A shopkeeper allows two successive discounts of 10% and x% and sells it for Rs. 1,224. Find the value of x.", "options": ["12%", "15%", "18%", "20%"], "answer": 1, "exp": "Price after 10% discount = 1600 * 0.90 = Rs. 1,440. Second discount = 1440 - 1224 = Rs. 216. x = (216 / 1440) * 100 = 15%."}, {"section": "Aptitude", "q": "Q10. A manufacturer sells a machine to a wholesaler at a profit of 20%, the wholesaler sells it to a retailer at a profit of 10%, and the retailer sells it to a customer at a loss of 5%. If the customer pays Rs. 12,540, what was the manufacturing cost?", "options": ["Rs. 9,500", "Rs. 10,000", "Rs. 10,500", "Rs. 11,000"], "answer": 1, "exp": "Cost * 1.20 * 1.10 * 0.95 = 12540 => Cost * 1.254 = 12540 => Cost = Rs. 10,000."}, {"section": "Aptitude", "q": "Q11. When an article is sold for Rs. 720, the profit earned is double the loss incurred when the same article is sold for Rs. 480. What should be the selling price to earn a 25% profit?", "options": ["Rs. 675", "Rs. 700", "Rs. 750", "Rs. 800"], "answer": 1, "exp": "720 - CP = 2 * (CP - 480) => 720 - CP = 2CP - 960 => 3CP = 1680 => CP = Rs. 560. SP for 25% profit = 560 * 1.25 = Rs. 700."}, {"section": "Aptitude", "q": "Q12. A shopkeeper marks his goods 40% above the cost price and offers a discount of 25%. If he also uses a faulty balance that weighs 900g for 1kg, what is his net profit percentage?", "options": ["15%", "16.67%", "18.33%", "20%"], "answer": 1, "exp": "Effective SP factor = 1.40 * 0.75 = 1.05. Due to 900g weight, actual CP factor = 0.90. Net profit % = ((1.05 - 0.90) / 0.90) * 100 = (0.15 / 0.90) * 100 = 16.67%."}, {"section": "Aptitude", "q": "Q13. A fruit seller buys 120 kg of apples at Rs. 50/kg. 10% of the apples get spoiled during transit. At what price per kg should he sell the remaining apples to make an overall profit of 26%?", "options": ["Rs. 65", "Rs. 68", "Rs. 70", "Rs. 72"], "answer": 2, "exp": "Total CP = 120 * 50 = Rs. 6,000. Target SP = 6000 * 1.26 = Rs. 7,560. Remaining apples = 120 * 0.90 = 108 kg. Required SP/kg = 7560 / 108 = Rs. 70."}, {"section": "Aptitude", "q": "Q14. A merchant offers a 'Buy 5 Get 3 Free' scheme along with an additional cash discount of 12.5% on the billed items. What is the total effective discount percentage offered to the customer?", "options": ["42.5%", "45.31%", "48.75%", "50.0%"], "answer": 1, "exp": "Customer gets 8 items, pays for 5 (initial factor = 5/8 = 0.625). Additional 12.5% discount means paying 7/8 of that => 0.625 * 0.875 = 0.546875. Discount = (1 - 0.546875)*100 = 45.31%."}, {"section": "Aptitude", "q": "Q15. The ratio of cost price to marked price of an article is 3 : 5. If the percentage of profit earned is equal to the percentage of discount offered, find the profit percentage.", "options": ["20%", "25%", "30%", "33.33%"], "answer": 1, "exp": "Let CP = 300, MP = 500. Let profit % = discount % = x. Then 300(1 + x/100) = 500(1 - x/100) => 300 + 3x = 500 - 5x => 8x = 200 => x = 25%."}, {"section": "Aptitude", "q": "Q16. A man bought two bicycles for Rs. 6,000 in total. He sold the first at a profit of 15% and the second at a loss of 9%. If there was neither profit nor loss in the entire transaction, find the cost price of the first bicycle.", "options": ["Rs. 2,250", "Rs. 2,500", "Rs. 3,000", "Rs. 3,750"], "answer": 0, "exp": "By alligation: +15% and -9% around 0% gives ratio 9 : 15 = 3 : 5. CP of first bicycle = (3/8) * 6000 = Rs. 2,250."}, {"section": "Aptitude", "q": "Q17. A trader sells 60% of his stock at a profit of 20% and the remaining 40% at a loss of 5%. What is his overall profit percentage?", "options": ["8%", "10%", "12%", "15%"], "answer": 1, "exp": "Overall profit % = (0.60 * 20%) + (0.40 * (-5%)) = 12% - 2% = 10%."}, {"section": "Aptitude", "q": "Q18. Even after reducing the marked price of a watch by Rs. 320, a shopkeeper makes a profit of 15%. If the cost price of the watch is Rs. 3,200, what percentage of profit would he have made if he had sold it at the marked price?", "options": ["20%", "22.5%", "25%", "30%"], "answer": 2, "exp": "Actual SP = 3200 * 1.15 = Rs. 3,680. MP = 3680 + 320 = Rs. 4,000. Profit at MP = ((4000 - 3200) / 3200) * 100 = (800 / 3200) * 100 = 25%."}, {"section": "Aptitude", "q": "Q19. A milkman buys pure milk at Rs. 40 per liter and adds water (which is free) to it. If he sells the mixture at Rs. 42 per liter and earns a 40% profit, what is the ratio of milk to water in the mixture?", "options": ["2 : 1", "3 : 1", "4 : 1", "5 : 2"], "answer": 1, "exp": "CP of 1 liter mixture = 42 / 1.40 = Rs. 30. Ratio of milk to water = 30 : (40 - 30) = 30 : 10 = 3 : 1."}, {"section": "Aptitude", "q": "Q20. If the selling price of an article is doubled, the profit triples. Find the original profit percentage.", "options": ["50%", "75%", "100%", "150%"], "answer": 2, "exp": "2*SP - CP = 3*(SP - CP) => 2SP - CP = 3SP - 3CP => SP = 2CP. Original profit % = ((2CP - CP)/CP) * 100 = 100%."}, {"section": "Aptitude", "q": "Q21. A book was sold at a profit of 12%. If it had been sold for Rs. 18 more, the profit would have been 18%. What is the cost price of the book?", "options": ["Rs. 250", "Rs. 300", "Rs. 350", "Rs. 400"], "answer": 1, "exp": "Difference in profit % = 18% - 12% = 6% of CP. 0.06 * CP = 18 => CP = 18 / 0.06 = Rs. 300."}, {"section": "Aptitude", "q": "Q22. A wholesaler allows a discount of 20% on the list price to a retailer. The retailer sells at 5% below the list price. What is the profit percentage of the retailer?", "options": ["15%", "16.25%", "18.75%", "20%"], "answer": 2, "exp": "Let List Price = 100. Retailer CP = 80. Retailer SP = 95. Profit % = (15 / 80) * 100 = 18.75%."}, {"section": "Aptitude", "q": "Q23. A dealer buys a table listed at Rs. 1,500 and gets successive discounts of 20% and 10%. He spends Rs. 20 on transportation and sells it at a profit of 20%. Find the selling price of the table.", "options": ["Rs. 1,280", "Rs. 1,320", "Rs. 1,350", "Rs. 1,400"], "answer": 1, "exp": "Purchase price = 1500 * 0.80 * 0.90 = Rs. 1,080. Total CP = 1080 + 20 = Rs. 1,100. SP = 1100 * 1.20 = Rs. 1,320."}, {"section": "Aptitude", "q": "Q24. An electronic store marks up a laptop by 50% above cost price. It gives a 20% discount to a customer and still pays a 10% commission on the selling price to the salesperson. If the store's net profit is Rs. 1,600, find the cost price of the laptop.", "options": ["Rs. 16,000", "Rs. 18,000", "Rs. 20,000", "Rs. 22,500"], "answer": 2, "exp": "Let CP = 100x. MP = 150x. SP = 150x * 0.80 = 120x. Commission = 10% of 120x = 12x. Net receipt = 108x. Net profit = 8x = 1600 => x = 200. CP = 100 * 200 = Rs. 20,000."}, {"section": "Aptitude", "q": "Q25. Three-fourths of a consignment was sold at a profit of 8% and the remainder at a loss of 4%. If there was an overall profit of Rs. 600, find the total value of the consignment.", "options": ["Rs. 10,000", "Rs. 12,000", "Rs. 15,000", "Rs. 18,000"], "answer": 1, "exp": "Overall profit % = (3/4)*8% + (1/4)*(-4%) = 6% - 1% = 5%. Since 5% of total value = Rs. 600, total value = 600 / 0.05 = Rs. 12,000."}, {"section": "Current Affairs & GS", "q": "Q26. Consider the following statements regarding the 'PM Surya Ghar: Muft Bijli Yojana':\n1. It aims to provide free electricity up to 300 units every month to 1 crore households through rooftop solar installations.\n2. The scheme is implemented exclusively for Below Poverty Line (BPL) families in rural areas.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 0, "exp": "Statement 1 is correct. Statement 2 is incorrect because the scheme is open to all residential households with a valid electricity connection, not exclusively rural BPL families."}, {"section": "Current Affairs & GS", "q": "Q27. With reference to the 'Anusandhan National Research Foundation (ANRF)', which of the following statements is/are correct?\n1. It was established under the ANRF Act, 2023 to seed, grow, and promote R&D across universities, colleges, and research institutions.\n2. The Union Minister of Science and Technology serves as the ex-officio President of the ANRF Governing Board.\n\nSelect the correct answer using the code below:", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 0, "exp": "Statement 1 is correct. Statement 2 is incorrect because the Prime Minister of India is the ex-officio President of the ANRF Governing Board."}, {"section": "Current Affairs & GS", "q": "Q28. The 'Bletchley Declaration' and the subsequent 'Seoul Declaration' in international diplomacy are primarily associated with:", "options": ["Deep-sea mining regulations in international waters", "Safety and governance of frontier Artificial Intelligence (AI)", "Phase-out of single-use plastics in marine ecosystems", "Cross-border taxation of digital multinational corporations"], "answer": 1, "exp": "Both the Bletchley Declaration (UK, 2023) and the Seoul Declaration (South Korea, 2024) establish international consensus on frontier AI safety, risk governance, and innovation."}, {"section": "Current Affairs & GS", "q": "Q29. Consider the following pairs of Space Missions and their primary objectives:\n1. SpaDeX (ISRO) : In-orbit docking and undocking of two spacecraft\n2. PROBA-3 (ESA) : Precision formation flying to study the solar corona\n3. Europa Clipper (NASA) : Sample return from Jupiter's volcanic moon Io\n\nHow many of the above pairs are correctly matched?", "options": ["Only one", "Only two", "All three", "None"], "answer": 1, "exp": "Pairs 1 and 2 are correctly matched. Pair 3 is incorrect because NASA's Europa Clipper investigates Jupiter's icy moon Europa (not Io)."}, {"section": "Current Affairs & GS", "q": "Q30. In the context of the Indian economy, what does the term 'Standing Deposit Facility (SDF)' refer to?", "options": ["A collateral-free liquidity absorption tool used by the Reserve Bank of India", "A long-term infrastructure bond issued by the Ministry of Finance", "An emergency credit line for Micro, Small and Medium Enterprises", "A statutory reserve requirement maintained by commercial banks in gold"], "answer": 0, "exp": "Introduced in 2022, the Standing Deposit Facility (SDF) allows the RBI to absorb excess liquidity from commercial banks without providing government securities as collateral."}, {"section": "Current Affairs & GS", "q": "Q31. Which of the following is/are among the criteria mandated by the Government of India for declaring a language as a 'Classical Language'?\n1. High antiquity of its early texts/recorded history over a period of 1,500-2,000 years.\n2. A body of ancient literature/texts considered a valuable heritage by generations of speakers.\n3. The classical language and literature must be completely identical to its modern spoken form.\n\nSelect the correct answer using the code below:", "options": ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"], "answer": 0, "exp": "Criteria 1 and 2 are correct. Criterion 3 is incorrect because the Classical Language and literature are required to be distinct from modern forms."}, {"section": "Current Affairs & GS", "q": "Q32. Consider the following statements regarding the '16th Finance Commission' of India:\n1. It is constituted under Article 280 of the Constitution of India.\n2. Its recommendations will cover a five-year award period commencing from April 1, 2026.\n3. Dr. Arvind Panagariya was appointed as its Chairman.\n\nWhich of the statements given above are correct?", "options": ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"], "answer": 3, "exp": "All three statements are correct. Constituted under Article 280 and chaired by Dr. Arvind Panagariya, its recommendations cover April 1, 2026 to March 31, 2031."}, {"section": "Current Affairs & GS", "q": "Q33. The 'Cali Fund', recently launched at the UN Biodiversity Conference (COP16), is designed to:", "options": ["Compensate small island nations for sea-level rise damage", "Share monetary benefits from Digital Sequence Information (DSI) on genetic resources", "Finance the decommissioning of coal-fired thermal power plants in Asia", "Support desert locust control operations in East Africa"], "answer": 1, "exp": "The Cali Fund was established at COP16 in Cali, Colombia, to mobilize private-sector contributions from industries using Digital Sequence Information (DSI) on genetic resources."}, {"section": "Current Affairs & GS", "q": "Q34. With reference to the 'Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023', which replaced the CrPC, 1973, consider the following statements:\n1. It mandates forensic investigation for all offences punishable with imprisonment of 7 years or more.\n2. It allows trials and judgments to be conducted in absentia against proclaimed offenders.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are key features of the BNSS, 2023\u2014mandating forensic team visits for offences carrying 7+ years imprisonment and permitting trials in absentia for proclaimed offenders."}, {"section": "Current Affairs & GS", "q": "Q35. Which of the following water bodies are connected by the 'Strait of Hormuz'?", "options": ["Red Sea and Gulf of Aden", "Persian Gulf and Gulf of Oman", "Black Sea and Sea of Marmara", "Java Sea and Indian Ocean"], "answer": 1, "exp": "The Strait of Hormuz connects the Persian Gulf with the Gulf of Oman and the Arabian Sea."}, {"section": "Current Affairs & GS", "q": "Q36. What are 'Small Modular Reactors (SMRs)' which recently featured in India's Union Budget announcements?", "options": ["Compact nuclear fission reactors with power capacity up to 300 MW(e) per unit", "Portable desalination plants powered by solar thermal energy", "Automated bioreactor units used for mRNA vaccine synthesis", "Micro-grid battery storage systems using solid-state lithium"], "answer": 0, "exp": "Small Modular Reactors (SMRs) are advanced nuclear fission reactors with a power capacity of up to 300 MW(e) per unit that can be factory-assembled and transported to sites."}, {"section": "Current Affairs & GS", "q": "Q37. Consider the following statements regarding 'Sovereign Green Bonds (SGrBs)' issued by the Government of India:\n1. The proceeds are utilized exclusively for public sector projects that help reduce the carbon intensity of the economy.\n2. Nuclear power generation and large hydro projects (>25 MW) are excluded from the eligible categories under India's Sovereign Green Bond Framework.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. Under India's SGrB Framework, proceeds fund green public projects while excluding fossil fuels, nuclear power, and hydropower plants larger than 25 MW."}, {"section": "Current Affairs & GS", "q": "Q38. The 'Loss and Damage Fund', operationalized under the UNFCCC framework, is currently hosted as a Financial Intermediary Fund by which institution?", "options": ["International Monetary Fund (IMF)", "World Bank", "Asian Development Bank (ADB)", "United Nations Development Programme (UNDP)"], "answer": 1, "exp": "The World Bank was designated as the interim host of the Loss and Damage Fund as a Financial Intermediary Fund (FIF)."}, {"section": "Current Affairs & GS", "q": "Q39. Consider the following statements regarding the 'Election Commission of India (ECI)':\n1. Under the Chief Election Commissioner and Other Election Commissioners Act, 2023, the Selection Committee comprises the Prime Minister, the Leader of Opposition in Lok Sabha, and a Union Cabinet Minister.\n2. The Chief Election Commissioner can only be removed from office in like manner and on the like grounds as a Judge of the Supreme Court.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. The 2023 Act places a Union Cabinet Minister on the Selection Committee, while Article 324(5) retains Supreme Court judge-level removal protection for the CEC."}, {"section": "Current Affairs & GS", "q": "Q40. What is 'Blue Carbon' in environmental science?", "options": ["Carbon captured and stored by coastal and marine ecosystems such as mangroves, salt marshes, and seagrasses", "Carbon dioxide injected into deep basalt rock formations for permanent mineralization", "Black carbon aerosols deposited over Himalayan glaciers accelerating snowmelt", "Carbon credits traded exclusively among maritime shipping companies"], "answer": 0, "exp": "Blue carbon refers to organic carbon captured and stored by coastal and marine ecosystems\u2014principally mangroves, tidal salt marshes, and seagrass meadows."}, {"section": "Current Affairs & GS", "q": "Q41. With reference to the 'Unified Pension Scheme (UPS)' approved by the Union Cabinet, consider the following features:\n1. It assures a pension of 50% of the average basic pay drawn over the last 12 months prior to superannuation for a minimum qualifying service of 25 years.\n2. It guarantees a minimum pension of Rs. 10,000 per month on superannuation after at least 10 years of service.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements accurately describe the core guarantees of the Unified Pension Scheme (UPS) for central government employees."}, {"section": "Current Affairs & GS", "q": "Q42. 'Project Nexus', in which the Reserve Bank of India (RBI) joined as a founding member, is a multilateral international initiative aimed at:", "options": ["Linking domestic instant payment systems (such as UPI) across multiple countries", "Establishing a shared satellite constellation for disaster early warning in the Indo-Pacific", "Creating a common strategic petroleum reserve among Asian importers", "Harmonizing customs duties on green hydrogen exports"], "answer": 0, "exp": "Project Nexus connects domestic instant payment systems (like India's UPI and systems in Malaysia, Philippines, Singapore, and Thailand) for seamless cross-border retail payments."}, {"section": "Current Affairs & GS", "q": "Q43. Which of the following Fundamental Rights under the Constitution of India are available ONLY to citizens of India and NOT to foreigners?\n1. Protection against discrimination on grounds of religion, race, caste, sex, or place of birth (Article 15)\n2. Equality of opportunity in matters of public employment (Article 16)\n3. Protection of life and personal liberty (Article 21)\n4. Cultural and educational rights of minorities (Articles 29 and 30)\n\nSelect the correct answer using the code below:", "options": ["1, 2 and 4 only", "1 and 3 only", "2, 3 and 4 only", "1, 2, 3 and 4"], "answer": 0, "exp": "Articles 15, 16, 19, 29, and 30 are exclusive to Indian citizens. Article 21 applies to both citizens and foreigners."}, {"section": "Current Affairs & GS", "q": "Q44. The 'BioE3 Policy' (Biotechnology for Economy, Environment and Employment) approved by the Union Cabinet focuses primarily on:", "options": ["High-performance biomanufacturing of specialty chemicals, smart proteins, and precision biotherapeutics", "Replacing all chemical fertilizers with bio-fertilizers by 2027", "Exporting genetically modified food crops to European markets", "Converting municipal solid waste into compressed biogas in tier-3 towns"], "answer": 0, "exp": "The BioE3 Policy aims to foster high-performance biomanufacturing across bio-based chemicals, smart proteins, precision biotherapeutics, and climate-resilient agriculture."}, {"section": "Current Affairs & GS", "q": "Q45. Consider the following statements regarding 'Money Bills' under Article 110 of the Constitution of India:\n1. A Money Bill can be introduced in either House of Parliament only on the recommendation of the President.\n2. The Rajya Sabha cannot amend or reject a Money Bill; it must return the bill within 14 days.\n3. There is no provision for a joint sitting of both Houses under Article 108 to resolve a deadlock over a Money Bill.\n\nWhich of the statements given above are correct?", "options": ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"], "answer": 1, "exp": "Statement 1 is incorrect because a Money Bill can ONLY be introduced in the Lok Sabha. Statements 2 and 3 are correct."}, {"section": "Current Affairs & GS", "q": "Q46. 'One Nation One Subscription (ONOS)', a central sector scheme approved by the Union Cabinet, provides:", "options": ["Country-wide digital access to international scholarly research journals for government higher education and R&D institutions", "A single smart card for metro, bus, and suburban rail travel across all Indian states", "Unified direct-to-home satellite TV broadcasting for rural schools", "Consolidated health insurance coverage for unorganized sector workers"], "answer": 0, "exp": "One Nation One Subscription (ONOS) provides nationwide access to scholarly research articles and journal publications for government-managed HEIs and central R&D laboratories."}, {"section": "Current Affairs & GS", "q": "Q47. With reference to the 'Tenth Schedule' (Anti-Defection Law) of the Indian Constitution, consider the following statements:\n1. A nominated member of a House becomes disqualified if they join any political party after the expiry of six months from the date on which they take their seat.\n2. The decision of the Presiding Officer on a disqualification petition is final and cannot be subjected to judicial review.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 0, "exp": "Statement 1 is correct. Statement 2 is incorrect because in Kihoto Hollohan v. Zachillhu (1992), the Supreme Court held that the Presiding Officer's decision is subject to judicial review."}, {"section": "Current Affairs & GS", "q": "Q48. What is 'Incremental Capital Output Ratio (ICOR)' in macroeconomics?", "options": ["The additional unit of capital investment required to produce one additional unit of output", "The ratio of total foreign direct investment to a country's Gross Domestic Product", "The proportion of commercial bank deposits parked with the central bank", "The rate at which capital goods depreciate over a single fiscal year"], "answer": 0, "exp": "ICOR measures the marginal amount of investment capital necessary for an entity or country to generate the next unit of production."}, {"section": "Current Affairs & GS", "q": "Q49. 'Zorawar', which recently completed successful firing and high-altitude trials in India, is an indigenously developed:", "options": ["Light battle tank designed for high-altitude mountain warfare", "Submarine-launched ballistic missile with MIRV capability", "Swarm drone defense laser system", "Supersonic anti-ship cruise missile"], "answer": 0, "exp": "Zorawar is an indigenous light tank jointly developed by DRDO and L&T for high-altitude terrain like Ladakh."}, {"section": "Current Affairs & GS", "q": "Q50. Consider the following statements regarding 'Eutrophication' in aquatic ecosystems:\n1. It is caused primarily by excessive enrichment of water bodies with nutrients like nitrates and phosphates.\n2. It leads to an increase in Dissolved Oxygen (DO) levels in deeper waters, boosting fish biodiversity.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 0, "exp": "Statement 1 is correct. Statement 2 is incorrect because algal blooms deplete Dissolved Oxygen (hypoxia), causing fish kills."}];
+var timerInterval = null;
+var timeRemaining = 3000;
+var studentName = "";
+var finalScore = 0;
+var aptScore = 0;
+var caScore = 0;
+
+window.startExamNow = function() {
+  var nameEl = document.getElementById("studentName");
+  var errorMsg = document.getElementById("errorMsg");
+  var nameInput = nameEl ? nameEl.value.trim() : "";
+
+  if (!nameInput) {
+    if (errorMsg) errorMsg.classList.remove("hidden");
+    if (nameEl) {
+      nameEl.style.borderColor = "#e02424";
+      nameEl.focus();
+    }
+    alert("Please enter your full name first, then tap Start Test.");
+    return;
+  }
+
+  if (errorMsg) errorMsg.classList.add("hidden");
+  studentName = nameInput;
+  document.getElementById("displayStudentName").textContent = "Candidate: " + studentName;
+
+  var container = document.getElementById("questionsContainer");
+  container.innerHTML = "";
+  for (var i = 0; i < questions.length; i++) {
+    var item = questions[i];
+    var card = document.createElement("div");
+    card.className = "q-card";
+    var badgeClass = item.section === "Aptitude" ? "badge-apt" : "badge-ca";
+    var optionsHTML = "";
+    for (var j = 0; j < item.options.length; j++) {
+      optionsHTML += '<label class="option-label"><input type="radio" name="q_' + i + '" value="' + j + '" /><span>' + item.options[j] + '</span></label>';
+    }
+    card.innerHTML = '<span class="badge ' + badgeClass + '">' + item.section + '</span><div class="q-title">' + item.q + '</div><div>' + optionsHTML + '</div>';
+    container.appendChild(card);
+  }
+
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("examScreen").classList.remove("hidden");
+  window.scrollTo(0, 0);
+
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(function() {
+    timeRemaining--;
+    var mins = Math.floor(timeRemaining / 60);
+    var secs = timeRemaining % 60;
+    document.getElementById("timerDisplay").textContent = (mins < 10 ? "0" : "") + mins + ":" + (secs < 10 ? "0" : "") + secs;
+    if (timeRemaining <= 0) {
+      clearInterval(timerInterval);
+      alert("Time is up! Submitting your exam automatically.");
+      window.submitExamNow();
+    }
+  }, 1000);
+};
+
+window.submitExamNow = function() {
+  if (timerInterval) clearInterval(timerInterval);
+  finalScore = 0;
+  aptScore = 0;
+  caScore = 0;
+  var attempted = 0;
+  var wrong = 0;
+
+  var keysheetContainer = document.getElementById("keysheetContainer");
+  keysheetContainer.innerHTML = "";
+
+  for (var i = 0; i < questions.length; i++) {
+    var item = questions[i];
+    var selected = document.querySelector('input[name="q_' + i + '"]:checked');
+    var userVal = selected ? parseInt(selected.value, 10) : -1;
+    if (userVal !== -1) attempted++;
+
+    var isCorrect = userVal === item.answer;
+    if (isCorrect) {
+      finalScore++;
+      if (item.section === "Aptitude") aptScore++;
+      else caScore++;
+    } else if (userVal !== -1) {
+      wrong++;
+    }
+
+    var userText = userVal === -1 ? "Not Answered" : item.options[userVal];
+    var correctText = item.options[item.answer];
+
+    var reviewDiv = document.createElement("div");
+    reviewDiv.className = "review-item";
+    reviewDiv.innerHTML =
+      '<div style="font-weight: 600; margin-bottom: 6px; white-space: pre-line;">' + item.q + '</div>' +
+      '<div>Your Answer: <span class="' + (isCorrect ? 'correct-ans' : 'wrong-ans') + '">' + userText + '</span></div>' +
+      '<div>Correct Answer: <span class="correct-ans">' + correctText + '</span></div>' +
+      '<div class="explanation"><strong>Explanation:</strong> ' + item.exp + '</div>';
+    keysheetContainer.appendChild(reviewDiv);
+  }
+
+  var percentage = ((finalScore / questions.length) * 100).toFixed(1);
+  var unanswered = questions.length - attempted;
+
+  document.getElementById("scoreSummary").innerHTML =
+    '<p style="color:#111827; margin-bottom:6px; font-size:1.1rem;"><strong>Candidate:</strong> ' + studentName + '</p>' +
+    '<p style="color:#111827; margin-bottom:10px; font-size:1.15rem;"><strong>Total Score:</strong> ' + finalScore + ' / ' + questions.length + ' (' + percentage + '%)</p>' +
+    '<div class="score-grid">' +
+      '<div class="stat-card"><strong>Aptitude Score:</strong><br>' + aptScore + ' / 25</div>' +
+      '<div class="stat-card"><strong>Current Affairs &amp; GS:</strong><br>' + caScore + ' / 25</div>' +
+      '<div class="stat-card"><strong>Attempt Breakdown:</strong><br>Correct: ' + finalScore + ' | Wrong: ' + wrong + ' | Unanswered: ' + unanswered + '</div>' +
+    '</div>';
+
+  document.getElementById("examScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+  window.scrollTo(0, 0);
+};
+
+window.shareWhatsAppNow = function() {
+  var text = "*Day 10 Mock Test Result*\nCandidate: " + studentName + "\nTotal Score: " + finalScore + " / " + questions.length + "\nAptitude: " + aptScore + "/25 | Current Affairs & GS: " + caScore + "/25";
+  window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(text), "_blank");
+};
+</script>
+
+</body>
+</html>
