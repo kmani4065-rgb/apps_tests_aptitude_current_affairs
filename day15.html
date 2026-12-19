@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 15 - Profit, Loss &amp; Discount + Q3 2026 Current Affairs Mock Test</title>
+  <style>
+    :root {
+      --primary: #1a56db;
+      --primary-dark: #1e429f;
+      --success: #0e9f6e;
+      --danger: #e02424;
+      --whatsapp: #25D366;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --badge-apt: #e0e7ff;
+      --badge-apt-text: #1e40af;
+      --badge-ca: #dcfce7;
+      --badge-ca-text: #166534;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 16px;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      padding: 24px;
+    }
+    h1 { font-size: 1.55rem; color: var(--primary-dark); margin-bottom: 8px; }
+    h2 { font-size: 1.25rem; margin-bottom: 12px; color: var(--text); }
+    p { margin-bottom: 12px; color: var(--muted); }
+    .hidden { display: none !important; }
+    .input-group { margin: 16px 0; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      margin: 6px 6px 6px 0;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-whatsapp { background: var(--whatsapp); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    .exam-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--bg);
+      position: sticky;
+      top: 0;
+      background: var(--card);
+      z-index: 10;
+    }
+    .timer {
+      font-weight: 700;
+      color: var(--danger);
+      background: #fee2e2;
+      padding: 6px 14px;
+      border-radius: 6px;
+    }
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 18px;
+      background: #fff;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .badge-apt { background: var(--badge-apt); color: var(--badge-apt-text); }
+    .badge-ca { background: var(--badge-ca); color: var(--badge-ca-text); }
+    .q-title { font-weight: 600; margin-bottom: 14px; color: var(--text); white-space: pre-line; }
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .option-label input { margin-right: 10px; margin-top: 4px; transform: scale(1.15); }
+    .score-box {
+      background: #eff6ff;
+      border-left: 5px solid var(--primary);
+      padding: 18px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .stat-card {
+      background: #fff;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #dbeafe;
+    }
+    .review-item {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+      page-break-inside: avoid;
+    }
+    .correct-ans { color: var(--success); font-weight: 600; }
+    .wrong-ans { color: var(--danger); font-weight: 600; }
+    .explanation {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border-left: 3px solid #64748b;
+      font-size: 0.92rem;
+      color: #334155;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { box-shadow: none; max-width: 100%; padding: 10px; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div id="startScreen">
+    <h1>Day 15: UPSC &amp; Group 1/2 Standard Mock Test</h1>
+    <p><strong>Syllabus:</strong> Profit, Loss &amp; Discount (Day 3 of 3 - Exam Level) + Q3 2026 Deep Revision (Economy, Banking, Indices &amp; State Welfare)</p>
+    <ul style="margin-left: 20px; margin-bottom: 16px; color: #374151;">
+      <li>Total Questions: <strong id="totalQCount">50</strong> (25 Quantitative Aptitude + 25 Current Affairs &amp; GS)</li>
+      <li>Duration: <strong>50 Minutes</strong></li>
+      <li>Marking Scheme: <strong>+1 mark</strong> for each correct answer (No negative marking).</li>
+    </ul>
+
+    <div class="input-group">
+      <label for="studentName">Enter Candidate Full Name *</label>
+      <input type="text" id="studentName" placeholder="e.g., Manikanta" />
+    </div>
+
+    <button type="button" id="startBtn" class="btn btn-primary" onclick="window.startExamNow()">Start Test</button>
+    <p id="errorMsg" style="color: #e02424; font-weight: 600; font-size: 0.95rem; margin-top: 10px;" class="hidden">Please enter your full name in the box above to start the exam.</p>
+  </div>
+
+  <div id="examScreen" class="hidden">
+    <div class="exam-header">
+      <div>
+        <strong id="displayStudentName">Candidate</strong>
+        <div style="font-size: 0.85rem; color: var(--muted);">Day 15 Mock Module (50 Questions)</div>
+      </div>
+      <div class="timer" id="timerDisplay">50:00</div>
+    </div>
+
+    <div id="questionsContainer"></div>
+
+    <button type="button" id="submitBtn" class="btn btn-success" onclick="window.submitExamNow()">Submit Exam</button>
+  </div>
+
+  <div id="resultScreen" class="hidden">
+    <h1>Day 15 Exam Result &amp; Detailed Keysheet</h1>
+    <div class="score-box" id="scoreSummary"></div>
+
+    <div class="no-print" style="margin-bottom: 20px;">
+      <button type="button" class="btn btn-primary" onclick="window.print()">Download / Save Keysheet PDF</button>
+      <button type="button" class="btn btn-whatsapp" onclick="window.shareWhatsAppNow()">Send Marks on WhatsApp</button>
+      <button type="button" class="btn btn-outline" onclick="window.location.reload()">Retake Test</button>
+    </div>
+
+    <h2>Detailed Answer Keysheet &amp; Explanations</h2>
+    <div id="keysheetContainer"></div>
+  </div>
+</div>
+
+<script>
+var questions = [{"section": "Aptitude", "q": "Q1. A dishonest grain merchant professes to sell rice at cost price, but he uses a false weight of 800 grams instead of 1 kilogram. What is his actual gain percentage?", "options": ["20%", "22.5%", "25%", "30%"], "answer": 2, "exp": "Error = 1000 g - 800 g = 200 g. Gain % = (Error / True Value Used) * 100 = (200 / 800) * 100 = 25%."}, {"section": "Aptitude", "q": "Q2. A shopkeeper sells two luxury watches at Rs. 9,900 each. On the first watch he gains 10%, and on the second watch he loses 10%. What is his overall profit or loss in the entire transaction?", "options": ["No profit, no loss", "Loss of Rs. 100", "Loss of Rs. 200", "Gain of Rs. 200"], "answer": 2, "exp": "When two items are sold at the same SP with equal gain% and loss% (x = 10%), there is always a net loss of (x^2 / 100)% = (100 / 100)% = 1%. Total SP = 9,900 * 2 = Rs. 19,800 (which is 99% of Total CP). Total CP = 19,800 / 0.99 = Rs. 20,000. Net Loss = 20,000 - 19,800 = Rs. 200."}, {"section": "Aptitude", "q": "Q3. The cost price of 20 articles is the same as the selling price of x articles. If the profit is 25%, then what is the value of x?", "options": ["15", "16", "18", "25"], "answer": 1, "exp": "20 * CP = x * SP => SP / CP = 20 / x. Since profit is 25%, SP / CP = 125 / 100 = 5 / 4. Equating: 20 / x = 5 / 4 => 5x = 80 => x = 16."}, {"section": "Aptitude", "q": "Q4. A dishonest trader marks up his goods by 20% above cost price, allows a discount of 10% on the marked price, and also uses a faulty balance that weighs 900 grams for every 1 kilogram sold. What is his net profit percentage?", "options": ["16%", "18%", "20%", "22%"], "answer": 2, "exp": "Let CP of 1000 g = Rs. 1,000 (Rs. 1/g). Marked Price = 1,200. Selling Price after 10% discount = 1200 * 0.90 = Rs. 1,080. However, he gives only 900 g whose actual CP = Rs. 900. Net Profit % = ((1080 - 900) / 900) * 100 = (180 / 900) * 100 = 20%."}, {"section": "Aptitude", "q": "Q5. By selling 33 meters of cloth, a draper loses an amount equal to the selling price of 3 meters of cloth. Find his loss percentage.", "options": ["8 (1/3)%", "9 (1/11)%", "10%", "11 (1/9)%"], "answer": 0, "exp": "Loss = 33 * CP - 33 * SP = 3 * SP => 33 * CP = 36 * SP => SP / CP = 33 / 36 = 11 / 12. Loss % = ((12 - 11) / 12) * 100 = 100 / 12 = 8 (1/3)%."}, {"section": "Aptitude", "q": "Q6. A dealer cheats both his supplier and his customer by using false weights: while buying he takes 10% more than the indicated weight, and while selling he gives 10% less than the indicated weight. If he sells at cost price per unit indicated weight, what is his overall profit percentage?", "options": ["20%", "21%", "22 (2/9)%", "25%"], "answer": 2, "exp": "Let 100 g cost Rs. 100. While buying for Rs. 100, he gets 110 g. While selling, he gives 90 g for Rs. 100 (so SP per gram = 100/90). For 110 g, total SP = 110 * (100/90) = Rs. 1100/9. Profit % = ((1100/9 - 100) / 100) * 100 = 200 / 9 = 22 (2/9)%."}, {"section": "Aptitude", "q": "Q7. Two electronic tablets are sold for Rs. 12,000 each. One is sold at a profit of 20% and the other at a loss of 20%. Find the net loss in rupees.", "options": ["Rs. 800", "Rs. 960", "Rs. 1,000", "Rs. 1,200"], "answer": 2, "exp": "Net loss % = (20^2 / 100)% = 4%. Total SP = Rs. 24,000 = 96% of Total CP. Total CP = 24,000 / 0.96 = Rs. 25,000. Net loss = 25,000 - 24,000 = Rs. 1,000."}, {"section": "Aptitude", "q": "Q8. By selling 45 lemons for Rs. 40, a vendor loses 20%. How many lemons should he sell for Rs. 24 to gain 20% in the transaction?", "options": ["16", "18", "20", "22"], "answer": 1, "exp": "SP of 1 lemon at 20% loss = 40/45 = Rs. 8/9 (80% of CP) => CP of 1 lemon = (8/9) / 0.8 = Rs. 10/9. For 20% gain, new SP of 1 lemon = (10/9) * 1.2 = Rs. 4/3. Number of lemons for Rs. 24 = 24 / (4/3) = 18."}, {"section": "Aptitude", "q": "Q9. A grocer sells pulses at a profit of 10% and uses weights which are 20% less than the market weight. The total gain percentage earned by him is:", "options": ["30%", "35%", "37.5%", "40%"], "answer": 2, "exp": "Let true cost of 1000 g = Rs. 100. He charges 10% profit => SP = Rs. 110, but gives only 800 g (whose cost = Rs. 80). Profit % = ((110 - 80) / 80) * 100 = (30 / 80) * 100 = 37.5%."}, {"section": "Aptitude", "q": "Q10. On selling 17 balls at Rs. 720, there is a loss equal to the cost price of 5 balls. The cost price of a ball is:", "options": ["Rs. 45", "Rs. 50", "Rs. 55", "Rs. 60"], "answer": 3, "exp": "17 * CP - 17 * SP = 5 * CP => 12 * CP = 17 * SP = 720 => CP = 720 / 12 = Rs. 60."}, {"section": "Aptitude", "q": "Q11. A man bought two horses for Rs. 40,000 in total. He sold one at a profit of 15% and the other at a loss of 10%. If the selling price of both horses was identical, what was the cost price of the horse sold at a loss?", "options": ["Rs. 17,561", "Rs. 22,439", "Rs. 24,000", "Rs. 25,000"], "answer": 1, "exp": "1.15 * CP1 = 0.90 * CP2 => CP1 / CP2 = 90 / 115 = 18 / 23 (sum = 41). CP2 (sold at loss) = (23 / 41) * 40,000 = 920,000 / 41 = Rs. 22,439.02 (approx Rs. 22,439)."}, {"section": "Aptitude", "q": "Q12. A milkman mixes water with pure milk and sells the mixture at the cost price of pure milk, thereby gaining 25%. Find the ratio of water to milk in the mixture.", "options": ["1 : 4", "1 : 5", "4 : 1", "2 : 5"], "answer": 0, "exp": "When selling at CP of pure milk, profit comes entirely from free water added. Gain % = (Water / Milk) * 100 = 25% => Water / Milk = 25 / 100 = 1 : 4."}, {"section": "Aptitude", "q": "Q13. If the selling price of 10 pens is equal to the cost price of 14 pens, what is the gain percentage?", "options": ["28.56%", "35%", "40%", "45%"], "answer": 2, "exp": "10 * SP = 14 * CP => SP / CP = 14 / 10 = 7 / 5. Gain % = ((7 - 5) / 5) * 100 = 40%."}, {"section": "Aptitude", "q": "Q14. A shopkeeper uses a 950-gram weight instead of a 1-kg weight and marks up his goods by 14% above cost price. What is his actual profit percentage?", "options": ["18%", "19%", "20%", "22%"], "answer": 2, "exp": "Let CP of 1000 g = Rs. 1,000. SP = Rs. 1,140 for 950 g (cost = Rs. 950). Profit % = ((1140 - 950) / 950) * 100 = (190 / 950) * 100 = 20%."}, {"section": "Aptitude", "q": "Q15. A person sells two plots of land at Rs. 1,98,000 each. On one he gains 10% and on the other he loses 10%. What is his overall percentage gain or loss?", "options": ["1% gain", "1% loss", "2% loss", "No profit, no loss"], "answer": 1, "exp": "Overall loss % = (10 * 10) / 100 = 1% loss."}, {"section": "Aptitude", "q": "Q16. A trader buys 120 kg of wheat at Rs. 20 per kg. He sells 80 kg at a profit of 10% and the remaining 40 kg at a loss of 5%. What is his overall profit percentage?", "options": ["4%", "5%", "6%", "7.5%"], "answer": 1, "exp": "Weights ratio = 80 : 40 = 2 : 1. Weighted profit % = (2 * (+10%) + 1 * (-5%)) / (2 + 1) = (20 - 5) / 3 = 15 / 3 = 5%."}, {"section": "Aptitude", "q": "Q17. A vendor bought bananas at 6 for Rs. 10 and sold them at 4 for Rs. 6. Find his gain or loss percentage.", "options": ["10% gain", "10% loss", "15% loss", "20% gain"], "answer": 1, "exp": "Equate number of bananas to LCM(6, 4) = 12. CP of 12 bananas = Rs. 20; SP of 12 bananas = Rs. 18. Loss % = ((20 - 18) / 20) * 100 = 10% loss."}, {"section": "Aptitude", "q": "Q18. A defective weighing scale shows 1,100 grams when 1,000 grams is placed on it. If a shopkeeper uses this scale while selling goods at a 10% discount on the cost price, what is his net profit or loss percentage?", "options": ["1% loss", "1% gain", "No profit, no loss", "2% loss"], "answer": 0, "exp": "Let CP of 1000 g = Rs. 1,000. The scale reads 1,100 g for 1,000 g actual weight, so indicated price = Rs. 1,100. After 10% discount, SP = 1100 * 0.90 = Rs. 990. Since actual CP = Rs. 1,000, net loss = ((1000 - 990) / 1000) * 100 = 1% loss."}, {"section": "Aptitude", "q": "Q19. If the cost price of 15 tables is equal to the selling price of 20 tables, the loss percentage is:", "options": ["20%", "25%", "30%", "33.33%"], "answer": 1, "exp": "15 * CP = 20 * SP => SP / CP = 15 / 20 = 3 / 4. Loss % = ((4 - 3) / 4) * 100 = 25%."}, {"section": "Aptitude", "q": "Q20. A retailer buys a smartphone at a 20% discount on its printed price and sells it at the printed price. What is his profit percentage?", "options": ["20%", "25%", "30%", "33.33%"], "answer": 1, "exp": "Let Printed Price = Rs. 100. Retailer's CP = Rs. 80, SP = Rs. 100. Profit % = ((100 - 80) / 80) * 100 = 25%."}, {"section": "Aptitude", "q": "Q21. A fruit seller sells 3/4th of his stock of apples at a profit of 20% and the remaining at a loss of 4%. If his overall profit is Rs. 420, what was the total cost price of the apples?", "options": ["Rs. 2,500", "Rs. 3,000", "Rs. 3,500", "Rs. 4,000"], "answer": 1, "exp": "Overall profit % = (3/4)*(+20%) + (1/4)*(-4%) = 15% - 1% = 14%. Since 14% of Total CP = Rs. 420, Total CP = 420 / 0.14 = Rs. 3,000."}, {"section": "Aptitude", "q": "Q22. A dishonest dealer sells goods at 6 (1/4)% loss on cost price but uses 14 grams instead of 16 grams. What is his actual percentage profit or loss?", "options": ["6 (1/4)% gain", "7 (1/7)% gain", "7 (1/7)% loss", "8% gain"], "answer": 1, "exp": "6 (1/4)% = 1/16 loss => SP factor = 15/16. Weight factor = 16/14. Net SP/CP ratio = (15/16) * (16/14) = 15/14. Gain % = ((15 - 14) / 14) * 100 = 100 / 14 = 7 (1/7)% gain."}, {"section": "Aptitude", "q": "Q23. When an article is sold for Rs. 690, there is a profit of 15%. What would be the profit or loss percentage if it were sold for Rs. 570?", "options": ["5% profit", "5% loss", "8% loss", "10% loss"], "answer": 1, "exp": "1.15 * CP = 690 => CP = 690 / 1.15 = Rs. 600. If sold at Rs. 570, Loss = 600 - 570 = Rs. 30. Loss % = (30 / 600) * 100 = 5% loss."}, {"section": "Aptitude", "q": "Q24. By selling 12 oranges for a rupee, a man loses 20%. How many for a rupee should he sell to get a gain of 20%?", "options": ["6", "8", "9", "10"], "answer": 1, "exp": "SP1 = 1/12 (80% of CP) => CP = (1/12) / 0.8 = 1/9.6. New SP for 20% gain = (1/9.6) * 1.2 = 1/8 rupee per orange => 8 oranges for a rupee."}, {"section": "Aptitude", "q": "Q25. Two items are sold for Rs. 4,500 each. One is sold at 25% profit and the other at 25% loss. What is the net percentage loss in the whole transaction?", "options": ["4%", "5.25%", "6.25%", "8%"], "answer": 2, "exp": "Net loss % = (25 * 25) / 100 = 625 / 100 = 6.25%."}, {"section": "Current Affairs & GS", "q": "Q26. Consider the following statements regarding the 'Deposit Insurance and Credit Guarantee Corporation (DICGC)' in India:\n1. DICGC is a wholly-owned subsidiary of the Reserve Bank of India (RBI) established under the DICGC Act, 1961.\n2. Each depositor in a bank is insured up to a maximum of Rs. 5 lakh for both principal and interest amount held by them in the same right and same capacity.\n3. All commercial banks, including branches of foreign banks functioning in India, local area banks, and regional rural banks, are insured by DICGC.\n\nWhich of the statements given above are correct?", "options": ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"], "answer": 3, "exp": "All three statements are correct. DICGC insures deposits up to Rs. 5 lakh per depositor per bank (raised from Rs. 1 lakh in 2020) and covers commercial banks, RRBs, LABs, and eligible cooperative banks."}, {"section": "Current Affairs & GS", "q": "Q27. With reference to the 'Unified Lending Interface (ULI)' platform piloted and scaled by the Reserve Bank of India, consider the following statements:\n1. ULI is designed to enable frictionless, consent-based digital access to financial and non-financial customer data (such as land records and milk pouring data) from multiple sources.\n2. Its primary objective is to reduce credit appraisal turnaround time, particularly for small and rural borrowers, MSMEs, and agricultural loans.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. Completing the 'JAM-UPI-ULI' trinity, ULI standardizes APIs to connect lenders with fragmented state land records, Aadhaar, e-KYC, and dairy cooperatives."}, {"section": "Current Affairs & GS", "q": "Q28. Consider the following statements regarding the 'Polavaram Irrigation Project' in Andhra Pradesh:\n1. It is a multi-purpose National Project located on the Godavari River in Andhra Pradesh.\n2. Its main objectives include irrigation to upland areas, generation of 960 MW of hydroelectric power, drinking water supply, and inter-basin transfer of water from the Godavari to the Krishna river basin.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. Polavaram is a designated National Project under Section 90 of the Andhra Pradesh Reorganisation Act, 2014, integrating Godavari-Krishna river linkage via the Polavaram Right Main Canal."}, {"section": "Current Affairs & GS", "q": "Q29. In banking and monetary economics, what is the 'Liquidity Coverage Ratio (LCR)' under Basel III norms?", "options": ["The proportion of highly liquid assets (HQLA) held by financial institutions to ensure their ongoing ability to meet short-term obligations over a 30-day stress scenario", "The minimum percentage of net demand and time liabilities (NDTL) that banks must park with the RBI in cash", "The ratio of a bank's Tier-1 capital to its total risk-weighted assets", "The maximum limit on unsecured personal loans as a share of a bank's total loan book"], "answer": 0, "exp": "Under Basel III, LCR requires banks to maintain an adequate stock of unencumbered High-Quality Liquid Assets (HQLA) that can be converted into cash easily to survive a 30-calendar-day acute liquidity stress scenario."}, {"section": "Current Affairs & GS", "q": "Q30. Consider the following pairs of Global Indices and the International Organizations that publish them:\n1. Global Innovation Index (GII) : World Intellectual Property Organization (WIPO)\n2. Human Development Index (HDI) : United Nations Development Programme (UNDP)\n3. World Economic Outlook (WEO) : International Monetary Fund (IMF)\n\nHow many of the above pairs are correctly matched?", "options": ["Only one", "Only two", "All three", "None"], "answer": 2, "exp": "All three pairs are accurately matched: GII is published by WIPO, HDI by UNDP, and World Economic Outlook by the IMF."}, {"section": "Current Affairs & GS", "q": "Q31. With reference to the 'NTR Bharosa Pension Scheme' implemented in Andhra Pradesh, consider the following statements:\n1. It provides enhanced monthly social security pensions to elderly citizens, widows, weavers, toddy tappers, fishermen, and single women.\n2. Divyang (persons with disabilities) and severe chronic illness beneficiaries receive higher tiered monthly pension support under the scheme.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. Under NTR Bharosa, social security pensions were enhanced to Rs. 4,000/month for elderly/widows/weavers, Rs. 6,000/month for Divyang beneficiaries, and up to Rs. 15,000/month for bedridden/chronic dialysis patients."}, {"section": "Current Affairs & GS", "q": "Q32. What is 'Account Aggregator (AA)' framework regulated by the Reserve Bank of India?", "options": ["An RBI-regulated Non-Banking Financial Company (NBFC-AA) that facilitates encrypted, consent-based sharing of financial information between Financial Information Providers and Financial Information Users", "A centralized credit bureau that assigns CIBIL scores to retail borrowers", "A sovereign wealth fund that consolidates dormant bank account balances", "A payment gateway exclusively for cross-border remittance settlements"], "answer": 0, "exp": "Account Aggregators are NBFC-AAs licensed by the RBI that act as consent managers, transferring encrypted financial data (bank statements, tax/GST data, mutual funds) only with explicit customer consent without storing or reading the data."}, {"section": "Current Affairs & GS", "q": "Q33. Consider the following statements regarding the 'Employment Linked Incentive (ELI)' schemes introduced by the Government of India:\n1. They are tied to registration with the Employees' Provident Fund Organisation (EPFO) to incentivize formal job creation.\n2. They include direct benefit transfers for first-time formal employees as well as reimbursement to employers for additional hiring in manufacturing and other sectors.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. The ELI package uses EPFO enrollment as its verification backbone to subsidize both first-time workforce entrants and employers creating net new formal jobs."}, {"section": "Current Affairs & GS", "q": "Q34. In the context of Indian Economy and Agriculture, what does 'MSP' (Minimum Support Price) calculation based on 'A2 + FL' include?", "options": ["All actual paid-out costs incurred by the farmer in cash and kind plus the imputed value of unpaid family labour", "Actual paid-out costs plus imputed rent on owned land and imputed interest on owned capital", "Only the cost of certified seeds, chemical fertilizers, and irrigation charges", "International export parity price minus domestic transportation cost"], "answer": 0, "exp": "CACP calculates three cost concepts: A2 (actual paid-out expenses), A2 + FL (A2 plus imputed value of unpaid family labour), and C2 (comprehensive cost adding imputed rent and interest on owned land/capital). Currently, MSP is set at least 1.5 times of A2 + FL."}, {"section": "Current Affairs & GS", "q": "Q35. Consider the following statements regarding 'GIFT City' (Gujarat International Finance Tec-City):\n1. It houses India's first operational International Financial Services Centre (IFSC) regulated by the unified regulator IFSCA.\n2. Transactions conducted within the IFSC are treated as offshore transactions under the Foreign Exchange Management Act (FEMA), allowing foreign currency banking and fund management.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. IFSCA (International Financial Services Centres Authority) exercises unified powers of RBI, SEBI, IRDAI, and PFRDA within GIFT IFSC."}, {"section": "Current Affairs & GS", "q": "Q36. With reference to the 'Annadata Sukhibhava' scheme in Andhra Pradesh, which of the following statements is correct?", "options": ["It provides annual direct financial investment support to eligible landholding and tenant farmers in conjunction with PM-KISAN", "It offers 100% interest-free crop loans exclusively for commercial horticulture exports", "It distributes free solar cold-storage units to every village panchayat", "It provides crop insurance coverage solely against cyclonic floods in coastal districts"], "answer": 0, "exp": "Annadata Sukhibhava provides Rs. 20,000 per annum per farmer (combining Rs. 14,000 from the AP State Government and Rs. 6,000 under PM-KISAN) to support agricultural input costs."}, {"section": "Current Affairs & GS", "q": "Q37. What is 'Core Sector' (Index of Eight Core Industries) in India, which carries a combined weight of 40.27% in the Index of Industrial Production (IIP)?", "options": ["Coal, Crude Oil, Natural Gas, Refinery Products, Fertilizers, Steel, Cement, and Electricity", "Automobiles, Pharmaceuticals, Textiles, IT Services, Steel, Cement, Coal, and Telecom", "Coal, Iron Ore, Bauxite, Copper, Gold, Refinery Products, Fertilizers, and Electricity", "Railways, Ports, Airports, Highways, Power, Telecom, Steel, and Cement"], "answer": 0, "exp": "The Eight Core Industries compiled by the Office of the Economic Adviser (DPIIT) are: Refinery Products (highest weight ~28.04%), Electricity, Steel, Coal, Crude Oil, Natural Gas, Cement, and Fertilizers."}, {"section": "Current Affairs & GS", "q": "Q38. Consider the following statements regarding the 'Multidimensional Poverty Index (MPI)' in India:\n1. The National Multidimensional Poverty Index is published by NITI Aayog using methodology aligned with the Oxford Poverty and Human Development Initiative (OPHI) and UNDP.\n2. It measures deprivations across three equally weighted dimensions: Health, Education, and Standard of Living, comprising 12 indicators.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. India's National MPI tracks 12 indicators (including maternal health and bank accounts, in addition to the 10 global MPI indicators) across Health, Education, and Standard of Living."}, {"section": "Current Affairs & GS", "q": "Q39. In external sector economics, what does the 'Real Effective Exchange Rate (REER)' measure?", "options": ["The weighted average of a country's currency relative to a basket of other major currencies, adjusted for inflation differentials between the home country and its trading partners", "The bilateral spot exchange rate between the Indian Rupee and the US Dollar without inflation adjustment", "The ratio of total foreign exchange reserves to short-term external debt", "The interest rate differential between 10-year Indian Government Securities and US Treasury Bonds"], "answer": 0, "exp": "REER adjusts the Nominal Effective Exchange Rate (NEER) by relative consumer price inflation indices; a REER above 100 indicates the domestic currency is overvalued relative to its trade basket, potentially reducing export competitiveness."}, {"section": "Current Affairs & GS", "q": "Q40. Consider the following statements regarding 'Thalliki Vandanam', a flagship welfare initiative in Andhra Pradesh:\n1. It provides annual financial assistance to mothers/guardians for every school-going child (Classes I to XII) studying in recognized government, aided, or private schools.\n2. Unlike earlier iterations restricted to one child per family, it extends support to all eligible school-going children in a household.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. Thalliki Vandanam provides Rs. 15,000 per annum per school-going child (from Class 1 to Intermediate/Class 12) directly into the mother's bank account to curb dropout rates."}, {"section": "Current Affairs & GS", "q": "Q41. What is 'Domestic Systemically Important Banks (D-SIBs)' designation by the Reserve Bank of India?", "options": ["Banks perceived as 'Too Big To Fail' (TBTF) whose distress or failure would cause significant disruption to the essential services and stability of the Indian financial system", "Cooperative banks that operate exclusively in aspirational rural districts", "Foreign banks that hold more than 50% of India's sovereign external debt", "Public sector banks undergoing merger consolidation under the Ministry of Finance"], "answer": 0, "exp": "RBI designates SBI, HDFC Bank, and ICICI Bank as D-SIBs, requiring them to maintain additional Common Equity Tier 1 (CET1) capital buffers beyond normal Basel III requirements."}, {"section": "Current Affairs & GS", "q": "Q42. Consider the following statements regarding the 'Logistics Performance Index (LPI)':\n1. It is a benchmarking tool created by the World Bank to help countries identify challenges and opportunities in their trade logistics performance.\n2. In India, the Ministry of Commerce and Industry publishes the 'LEADS' (Logistics Ease Across Different States) report to assess state-level logistics infrastructure.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. World Bank publishes the global LPI, while DPIIT (Ministry of Commerce & Industry) releases the annual LEADS index ranking Indian states and UTs."}, {"section": "Current Affairs & GS", "q": "Q43. What is 'Deepam-2 Scheme' implemented in Andhra Pradesh?", "options": ["A welfare scheme providing three free LPG cooking gas cylinders per year to eligible white ration card / BPL households", "A rural electrification program installing solar street lights across tribal hamlets", "A micro-credit scheme for women street vendors in urban municipalities", "A scholarship scheme for engineering students from economically weaker sections"], "answer": 0, "exp": "Under the Deepam-2 scheme, the Andhra Pradesh government supplies 3 free LPG cylinders annually to eligible households via direct benefit transfer (DBT) of the cylinder cost."}, {"section": "Current Affairs & GS", "q": "Q44. In the context of Monetary Policy instruments of the RBI, what is 'Standing Deposit Facility (SDF)'?", "options": ["A liquidity absorption facility introduced in 2022 that allows banks to park excess funds with the RBI overnight without requiring the RBI to provide government securities as collateral", "A long-term refinancing window providing 5-year loans to infrastructure NBFCs", "A mandatory reserve ratio maintained in gold bullion by scheduled commercial banks", "An emergency overdraft facility for State Governments to manage temporary cash mismatches"], "answer": 0, "exp": "SDF serves as the floor of the Liquidity Adjustment Facility (LAF) corridor (currently 25 bps below the Policy Repo Rate) and absorbs excess liquidity without collateral constraints."}, {"section": "Current Affairs & GS", "q": "Q45. Consider the following statements regarding the 'Central Bank Digital Currency (CBDC)' or 'e-Rupee' issued by the RBI:\n1. It is a legal tender issued by the Reserve Bank of India in digital form, appearing as a liability on the RBI's balance sheet.\n2. It is exchangeable one-to-one at par with fiat physical currency and does not earn interest.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. The e-Rupee (CBDC-Wholesale and CBDC-Retail) is sovereign digital cash issued directly by the RBI, unlike UPI which is a payment rail transferring commercial bank deposits."}, {"section": "Current Affairs & GS", "q": "Q46. Which of the following best describes 'Ways and Means Advances (WMA)'?", "options": ["Temporary loan facilities provided by the Reserve Bank of India to the Central and State Governments to bridge temporary mismatches in their receipts and payments", "Grants-in-aid recommended by the Finance Commission for disaster relief funds", "Concessional sovereign loans extended by the World Bank for highway construction", "Advance corporate tax installments paid quarterly by scheduled banks"], "answer": 0, "exp": "WMA is a short-term liquidity bridge provided by the RBI under Section 17(5) of the RBI Act, 1934 to help Centre and States manage temporary cash flow mismatches, charged at the repo rate."}, {"section": "Current Affairs & GS", "q": "Q47. Consider the following statements regarding 'Visakhapatnam-Chennai Industrial Corridor (VCIC)':\n1. It is India's first coastal economic corridor and forms a key component of the East Coast Economic Corridor (ECEC).\n2. It is developed with financial and technical support from the Asian Development Bank (ADB).\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. VCIC connects major industrial nodes in Andhra Pradesh (Visakhapatnam, Kakinada, Amaravati/Gannavaram, Yerpedu-Srikalahasti) with Chennai and is backed by ADB."}, {"section": "Current Affairs & GS", "q": "Q48. What is 'K-shaped Economic Recovery'?", "options": ["A post-recession recovery pattern in which different sectors, industries, or income groups recover at vastly diverging rates\u2014some surging upward while others continue to decline", "A rapid, symmetrical economic rebound that restores GDP to its pre-crisis trend line within two quarters", "A prolonged period of zero GDP growth accompanied by double-digit deflation", "An economic recovery driven exclusively by agricultural exports"], "answer": 0, "exp": "In a K-shaped recovery, technology, formal corporates, and high-income households rebound sharply (upward arm of K), while informal sectors, small businesses, and low-income workers lag behind (downward arm of K)."}, {"section": "Current Affairs & GS", "q": "Q49. Consider the following statements regarding 'Priority Sector Lending (PSL)' norms of the Reserve Bank of India:\n1. Domestic scheduled commercial banks are mandated to allocate 40% of their Adjusted Net Bank Credit (ANBC) to priority sectors such as agriculture, MSMEs, export credit, education, and housing.\n2. Small Finance Banks (SFBs) have a higher overall Priority Sector Lending target of 75% of their ANBC.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. Commercial banks have a 40% PSL target (including 18% for agriculture and 7.5% for micro enterprises), whereas Small Finance Banks must meet a 75% PSL target."}, {"section": "Current Affairs & GS", "q": "Q50. What is 'Giffen Good' in microeconomics?", "options": ["An inferior non-luxury staple good for which demand increases as its price rises and decreases as its price falls, violating the basic law of demand", "A luxury status good whose demand rises solely because its high price confers social prestige", "A public good that is non-excludable and non-rivalrous in consumption", "A capital good whose depreciation rate accelerates during inflation"], "answer": 0, "exp": "A Giffen good is a rare type of inferior good where the negative income effect of a price rise outweighs the substitution effect, causing consumers to buy more of the staple when its price increases (whereas Veblen goods are luxury status goods)."}];
+var timerInterval = null;
+var timeRemaining = 3000;
+var studentName = "";
+var finalScore = 0;
+var aptScore = 0;
+var caScore = 0;
+
+window.startExamNow = function() {
+  var nameEl = document.getElementById("studentName");
+  var errorMsg = document.getElementById("errorMsg");
+  var nameInput = nameEl ? nameEl.value.trim() : "";
+
+  if (!nameInput) {
+    if (errorMsg) errorMsg.classList.remove("hidden");
+    if (nameEl) {
+      nameEl.style.borderColor = "#e02424";
+      nameEl.focus();
+    }
+    alert("Please enter your full name first, then tap Start Test.");
+    return;
+  }
+
+  if (errorMsg) errorMsg.classList.add("hidden");
+  studentName = nameInput;
+  document.getElementById("displayStudentName").textContent = "Candidate: " + studentName;
+
+  var container = document.getElementById("questionsContainer");
+  container.innerHTML = "";
+  for (var i = 0; i < questions.length; i++) {
+    var item = questions[i];
+    var card = document.createElement("div");
+    card.className = "q-card";
+    var badgeClass = item.section === "Aptitude" ? "badge-apt" : "badge-ca";
+    var optionsHTML = "";
+    for (var j = 0; j < item.options.length; j++) {
+      optionsHTML += '<label class="option-label"><input type="radio" name="q_' + i + '" value="' + j + '" /><span>' + item.options[j] + '</span></label>';
+    }
+    card.innerHTML = '<span class="badge ' + badgeClass + '">' + item.section + '</span><div class="q-title">' + item.q + '</div><div>' + optionsHTML + '</div>';
+    container.appendChild(card);
+  }
+
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("examScreen").classList.remove("hidden");
+  window.scrollTo(0, 0);
+
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(function() {
+    timeRemaining--;
+    var mins = Math.floor(timeRemaining / 60);
+    var secs = timeRemaining % 60;
+    document.getElementById("timerDisplay").textContent = (mins < 10 ? "0" : "") + mins + ":" + (secs < 10 ? "0" : "") + secs;
+    if (timeRemaining <= 0) {
+      clearInterval(timerInterval);
+      alert("Time is up! Submitting your exam automatically.");
+      window.submitExamNow();
+    }
+  }, 1000);
+};
+
+window.submitExamNow = function() {
+  if (timerInterval) clearInterval(timerInterval);
+  finalScore = 0;
+  aptScore = 0;
+  caScore = 0;
+  var attempted = 0;
+  var wrong = 0;
+
+  var keysheetContainer = document.getElementById("keysheetContainer");
+  keysheetContainer.innerHTML = "";
+
+  for (var i = 0; i < questions.length; i++) {
+    var item = questions[i];
+    var selected = document.querySelector('input[name="q_' + i + '"]:checked');
+    var userVal = selected ? parseInt(selected.value, 10) : -1;
+    if (userVal !== -1) attempted++;
+
+    var isCorrect = userVal === item.answer;
+    if (isCorrect) {
+      finalScore++;
+      if (item.section === "Aptitude") aptScore++;
+      else caScore++;
+    } else if (userVal !== -1) {
+      wrong++;
+    }
+
+    var userText = userVal === -1 ? "Not Answered" : item.options[userVal];
+    var correctText = item.options[item.answer];
+
+    var reviewDiv = document.createElement("div");
+    reviewDiv.className = "review-item";
+    reviewDiv.innerHTML =
+      '<div style="font-weight: 600; margin-bottom: 6px; white-space: pre-line;">' + item.q + '</div>' +
+      '<div>Your Answer: <span class="' + (isCorrect ? 'correct-ans' : 'wrong-ans') + '">' + userText + '</span></div>' +
+      '<div>Correct Answer: <span class="correct-ans">' + correctText + '</span></div>' +
+      '<div class="explanation"><strong>Explanation:</strong> ' + item.exp + '</div>';
+    keysheetContainer.appendChild(reviewDiv);
+  }
+
+  var percentage = ((finalScore / questions.length) * 100).toFixed(1);
+  var unanswered = questions.length - attempted;
+
+  document.getElementById("scoreSummary").innerHTML =
+    '<p style="color:#111827; margin-bottom:6px; font-size:1.1rem;"><strong>Candidate:</strong> ' + studentName + '</p>' +
+    '<p style="color:#111827; margin-bottom:10px; font-size:1.15rem;"><strong>Total Score:</strong> ' + finalScore + ' / ' + questions.length + ' (' + percentage + '%)</p>' +
+    '<div class="score-grid">' +
+      '<div class="stat-card"><strong>Aptitude Score:</strong><br>' + aptScore + ' / 25</div>' +
+      '<div class="stat-card"><strong>Current Affairs &amp; GS:</strong><br>' + caScore + ' / 25</div>' +
+      '<div class="stat-card"><strong>Attempt Breakdown:</strong><br>Correct: ' + finalScore + ' | Wrong: ' + wrong + ' | Unanswered: ' + unanswered + '</div>' +
+    '</div>';
+
+  document.getElementById("examScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+  window.scrollTo(0, 0);
+};
+
+window.shareWhatsAppNow = function() {
+  var text = "*Day 15 Mock Test Result*\nCandidate: " + studentName + "\nTotal Score: " + finalScore + " / " + questions.length + "\nAptitude: " + aptScore + "/25 | Current Affairs & GS: " + caScore + "/25";
+  window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(text), "_blank");
+};
+</script>
+
+</body>
+</html>
