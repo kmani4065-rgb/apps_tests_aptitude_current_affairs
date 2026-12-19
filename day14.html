@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 14 - Quantitative Aptitude &amp; Current Affairs Mock Test</title>
+  <style>
+    :root {
+      --primary: #1a56db;
+      --primary-dark: #1e429f;
+      --success: #0e9f6e;
+      --danger: #e02424;
+      --whatsapp: #25D366;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --badge-apt: #e0e7ff;
+      --badge-apt-text: #1e40af;
+      --badge-ca: #dcfce7;
+      --badge-ca-text: #166534;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 16px;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      padding: 24px;
+    }
+    h1 { font-size: 1.55rem; color: var(--primary-dark); margin-bottom: 8px; }
+    h2 { font-size: 1.25rem; margin-bottom: 12px; color: var(--text); }
+    p { margin-bottom: 12px; color: var(--muted); }
+    .hidden { display: none !important; }
+    .input-group { margin: 16px 0; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      margin: 6px 6px 6px 0;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-whatsapp { background: var(--whatsapp); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    .exam-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--bg);
+      position: sticky;
+      top: 0;
+      background: var(--card);
+      z-index: 10;
+    }
+    .timer {
+      font-weight: 700;
+      color: var(--danger);
+      background: #fee2e2;
+      padding: 6px 14px;
+      border-radius: 6px;
+    }
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 18px;
+      background: #fff;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .badge-apt { background: var(--badge-apt); color: var(--badge-apt-text); }
+    .badge-ca { background: var(--badge-ca); color: var(--badge-ca-text); }
+    .q-title { font-weight: 600; margin-bottom: 14px; color: var(--text); white-space: pre-line; }
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .option-label input { margin-right: 10px; margin-top: 4px; transform: scale(1.15); }
+    .score-box {
+      background: #eff6ff;
+      border-left: 5px solid var(--primary);
+      padding: 18px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .stat-card {
+      background: #fff;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #dbeafe;
+    }
+    .review-item {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+      page-break-inside: avoid;
+    }
+    .correct-ans { color: var(--success); font-weight: 600; }
+    .wrong-ans { color: var(--danger); font-weight: 600; }
+    .explanation {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border-left: 3px solid #64748b;
+      font-size: 0.92rem;
+      color: #334155;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { box-shadow: none; max-width: 100%; padding: 10px; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div id="startScreen">
+    <h1>Day 14: UPSC &amp; Group 1/2 Standard Mock Test</h1>
+    <p><strong>Syllabus:</strong> Ratio, Proportion, Mixtures &amp; Partnership (Consolidation) + General Studies &amp; Current Affairs</p>
+    <ul style="margin-left: 20px; margin-bottom: 16px; color: #374151;">
+      <li>Total Questions: <strong id="totalQCount">50</strong> (25 Quantitative Aptitude + 25 Current Affairs &amp; GS)</li>
+      <li>Duration: <strong>50 Minutes</strong></li>
+      <li>Marking Scheme: <strong>+1 mark</strong> for each correct answer (No negative marking).</li>
+    </ul>
+
+    <div class="input-group">
+      <label for="studentName">Enter Candidate Full Name *</label>
+      <input type="text" id="studentName" placeholder="e.g., Manikanta" />
+    </div>
+
+    <button type="button" id="startBtn" class="btn btn-primary" onclick="window.startExamNow()">Start Test</button>
+    <p id="errorMsg" style="color: #e02424; font-weight: 600; font-size: 0.95rem; margin-top: 10px;" class="hidden">Please enter your full name in the box above to start the exam.</p>
+  </div>
+
+  <div id="examScreen" class="hidden">
+    <div class="exam-header">
+      <div>
+        <strong id="displayStudentName">Candidate</strong>
+        <div style="font-size: 0.85rem; color: var(--muted);">Day 14 Mock Module (50 Questions)</div>
+      </div>
+      <div class="timer" id="timerDisplay">50:00</div>
+    </div>
+
+    <div id="questionsContainer"></div>
+
+    <button type="button" id="submitBtn" class="btn btn-success" onclick="window.submitExamNow()">Submit Exam</button>
+  </div>
+
+  <div id="resultScreen" class="hidden">
+    <h1>Day 14 Exam Result &amp; Detailed Keysheet</h1>
+    <div class="score-box" id="scoreSummary"></div>
+
+    <div class="no-print" style="margin-bottom: 20px;">
+      <button type="button" class="btn btn-primary" onclick="window.print()">Download / Save Keysheet PDF</button>
+      <button type="button" class="btn btn-whatsapp" onclick="window.shareWhatsAppNow()">Send Marks on WhatsApp</button>
+      <button type="button" class="btn btn-outline" onclick="window.location.reload()">Retake Test</button>
+    </div>
+
+    <h2>Detailed Answer Keysheet &amp; Explanations</h2>
+    <div id="keysheetContainer"></div>
+  </div>
+</div>
+
+<script>
+var questions = [{"section": "Aptitude", "q": "Q1. A, B, and C enter into a partnership with capitals in the ratio 7/2 : 4/3 : 6/5. After 4 months, A increases his share by 50%. If the total profit at the end of one year is Rs. 21,600, what is B's share in the profit?", "options": ["Rs. 2,400", "Rs. 3,600", "Rs. 4,000", "Rs. 4,800"], "answer": 2, "exp": "Initial ratio 7/2 : 4/3 : 6/5 (LCM of 2, 3, 5 = 30) = 105 : 40 : 36. Over 12 months: A = 105*4 + 157.5*8 = 420 + 1260 = 1680; B = 40*12 = 480; C = 36*12 = 432. Dividing by 24 gives 70 : 20 : 18 = 35 : 10 : 9 (sum = 54). B's share = (10/54) * 21,600 = Rs. 4,000."}, {"section": "Aptitude", "q": "Q2. Two vessels A and B contain milk and water mixed in the ratios 8 : 5 and 5 : 2 respectively. The ratio in which these two mixtures be mixed to get a new mixture containing 69 (3/13)% milk is:", "options": ["2 : 7", "3 : 5", "5 : 2", "5 : 7"], "answer": 0, "exp": "69 (3/13)% = 900/1300 = 9/13 milk. Milk in A = 8/13, Milk in B = 5/7. By alligation: (9/13 - 8/13) : (5/7 - 9/13) = (1/13) : ((65 - 63)/91) = (1/13) : (2/91) = 7 : 2? Wait: B is stronger (5/7 = 65/91 > 9/13 = 63/91) and A is weaker (8/13 = 56/91). Quantity of A : Quantity of B = (65/91 - 63/91) : (63/91 - 56/91) = 2 : 7."}, {"section": "Aptitude", "q": "Q3. The ratio of the incomes of A and B is 5 : 4 and the ratio of their expenditures is 3 : 2. If at the end of the year, each saves Rs. 1,600, what is the sum of their incomes?", "options": ["Rs. 6,400", "Rs. 7,200", "Rs. 8,000", "Rs. 9,000"], "answer": 1, "exp": "Income parts: 5 and 4; Expenditure parts: 3 and 2. Savings = 5 - 3 = 2 parts for A, and 4 - 2 = 2 parts for B. 2 parts = Rs. 1,600 => 1 part = Rs. 800. Sum of incomes = (5 + 4) * 800 = 9 * 800 = Rs. 7,200."}, {"section": "Aptitude", "q": "Q4. A jar full of whisky contains 40% alcohol. A part of this whisky is replaced by another containing 19% alcohol and now the percentage of alcohol was found to be 26%. The quantity of whisky replaced is:", "options": ["1/3", "2/3", "2/5", "3/5"], "answer": 1, "exp": "By alligation between 40% (remaining) and 19% (added) to get 26%: Ratio of remaining to added = (26 - 19) : (40 - 26) = 7 : 14 = 1 : 2. Thus, fraction replaced = 2 / (1 + 2) = 2/3."}, {"section": "Aptitude", "q": "Q5. A sum of Rs. 427 is to be divided among A, B, and C such that 3 times A's share, 4 times B's share, and 7 times C's share are all equal. The share of C is:", "options": ["Rs. 84", "Rs. 112", "Rs. 140", "Rs. 196"], "answer": 0, "exp": "3A = 4B = 7C = k. Ratio A : B : C = 1/3 : 1/4 : 1/7 (LCM = 84) = 28 : 21 : 12 (sum = 61). C's share = (12/61) * 427 = 12 * 7 = Rs. 84."}, {"section": "Aptitude", "q": "Q6. A and B start a business with Rs. 20,000 and Rs. 35,000 respectively. They agreed to share the profit in the ratio of their capital. C joins the partnership with the condition that A, B, and C will share profit equally and pays Rs. 2,20,000 as premium for this, to be shared between A and B. How much of this premium does B receive?", "options": ["Rs. 40,000", "Rs. 1,20,000", "Rs. 1,80,000", "Rs. 2,00,000"], "answer": 3, "exp": "Initial profit ratio A : B = 20,000 : 35,000 = 4 : 7 (12/33 and 21/33). New equal ratio = 1/3 : 1/3 : 1/3 = 11/33 : 11/33 : 11/33. Sacrifice by A = 12/33 - 11/33 = 1/33; Sacrifice by B = 21/33 - 11/33 = 10/33. Ratio of sacrifice = 1 : 10 => B receives (10/11) * 2,20,000 = Rs. 2,00,000."}, {"section": "Aptitude", "q": "Q7. The ratio of copper and zinc in brass is 13 : 7. How much zinc will be there in 100 kg of brass?", "options": ["20 kg", "35 kg", "55 kg", "65 kg"], "answer": 1, "exp": "Total parts = 13 + 7 = 20. Zinc = (7 / 20) * 100 = 35 kg."}, {"section": "Aptitude", "q": "Q8. In a 40-liter mixture of milk and water, the ratio of milk to water is 7 : 1. In order to make the ratio of milk and water 3 : 1, the quantity of water (in liters) that should be added to the mixture will be:", "options": ["5 (1/3)", "6 (1/2)", "6 (2/3)", "7 (1/2)"], "answer": 2, "exp": "Milk = (7/8)*40 = 35 liters; Water = 5 liters. For ratio 3 : 1, 35 / (5 + w) = 3 / 1 => 15 + 3w = 35 => 3w = 20 => w = 6 (2/3) liters."}, {"section": "Aptitude", "q": "Q9. Two numbers are respectively 20% and 50% more than a third number. The ratio of the two numbers is:", "options": ["2 : 5", "3 : 5", "4 : 5", "6 : 7"], "answer": 2, "exp": "Let the third number be 100. First number = 120, Second number = 150. Ratio = 120 : 150 = 4 : 5."}, {"section": "Aptitude", "q": "Q10. A and B started a partnership business investing some amount in the ratio of 3 : 5. C joined them after six months with an amount equal to that of B. In what proportion should the profit at the end of one year be distributed among A, B, and C?", "options": ["3 : 5 : 2", "3 : 5 : 5", "6 : 10 : 5", "6 : 10 : 3"], "answer": 2, "exp": "Let capitals be A = 3, B = 5, C = 5. Time: A = 12 months, B = 12 months, C = 6 months. Profit ratio = (3*12) : (5*12) : (5*6) = 36 : 60 : 30 = 6 : 10 : 5."}, {"section": "Aptitude", "q": "Q11. How many kilograms of sugar costing Rs. 9 per kg must be mixed with 27 kg of sugar costing Rs. 7 per kg so that there may be a gain of 10% by selling the mixture at Rs. 9.24 per kg?", "options": ["36 kg", "42 kg", "54 kg", "63 kg"], "answer": 3, "exp": "Cost price of mixture = 9.24 / 1.10 = Rs. 8.40 per kg. By alligation between Rs. 9 and Rs. 7 for mean Rs. 8.40: Ratio = (8.40 - 7) : (9 - 8.40) = 1.40 : 0.60 = 7 : 3. Since 3 parts = 27 kg, 7 parts = 63 kg."}, {"section": "Aptitude", "q": "Q12. Seats for Mathematics, Physics, and Biology in a school are in the ratio 5 : 7 : 8. There is a proposal to increase these seats by 40%, 50%, and 75% respectively. What will be the ratio of increased seats?", "options": ["2 : 3 : 4", "6 : 7 : 8", "6 : 8 : 9", "None of these"], "answer": 0, "exp": "New ratio = (5 * 1.40) : (7 * 1.50) : (8 * 1.75) = 7.0 : 10.5 : 14.0. Dividing by 3.5 gives 2 : 3 : 4."}, {"section": "Aptitude", "q": "Q13. A sum of Rs. 1,300 is divided amongst P, Q, R, and S such that (P's share)/(Q's share) = (Q's share)/(R's share) = (R's share)/(S's share) = 2/3. Then, P's share is:", "options": ["Rs. 140", "Rs. 160", "Rs. 240", "Rs. 320"], "answer": 1, "exp": "Ratio P : Q : R : S = 2^3 : (2^2 * 3) : (2 * 3^2) : 3^3 = 8 : 12 : 18 : 27 (sum = 65). P's share = (8 / 65) * 1,300 = 8 * 20 = Rs. 160."}, {"section": "Aptitude", "q": "Q14. A merchant has 1,000 kg of sugar, part of which he sells at 8% profit and the rest at 18% profit. He gains 14% on the whole. The quantity sold at 18% profit is:", "options": ["400 kg", "560 kg", "600 kg", "640 kg"], "answer": 2, "exp": "By alligation: (18 - 14) : (14 - 8) = 4 : 6 = 2 : 3. Quantity at 18% profit = (3 / 5) * 1,000 = 600 kg."}, {"section": "Aptitude", "q": "Q15. A and B invest in a business in the ratio 3 : 2. If 5% of the total profit goes to charity and A's share is Rs. 855, the total profit is:", "options": ["Rs. 1,425", "Rs. 1,500", "Rs. 1,537.50", "Rs. 1,576"], "answer": 1, "exp": "After 5% charity, 95% of total profit is shared in 3 : 2 ratio. A's share = (3/5) * 0.95 * Profit = 0.57 * Profit = 855 => Profit = 855 / 0.57 = Rs. 1,500."}, {"section": "Aptitude", "q": "Q16. In a mixture of 60 liters, the ratio of milk and water is 2 : 1. If this ratio is to be 1 : 2, then the quantity of water to be further added is:", "options": ["20 liters", "30 liters", "40 liters", "60 liters"], "answer": 3, "exp": "Milk = 40 liters, Water = 20 liters. For 1 : 2 ratio, water must be 2 * 40 = 80 liters. Water added = 80 - 20 = 60 liters."}, {"section": "Aptitude", "q": "Q17. If 0.75 : x :: 5 : 8, then x is equal to:", "options": ["1.12", "1.20", "1.25", "1.30"], "answer": 1, "exp": "5x = 0.75 * 8 = 6 => x = 6 / 5 = 1.20."}, {"section": "Aptitude", "q": "Q18. A, B, and C enter into a partnership. A advances Rs. 1,200 for 4 months, B Rs. 1,400 for 8 months, and C Rs. 1,000 for 10 months. They gain Rs. 585 altogether. Find the share of C.", "options": ["Rs. 108", "Rs. 225", "Rs. 252", "Rs. 280"], "answer": 1, "exp": "Ratio = (1200*4) : (1400*8) : (1000*10) = 4800 : 11200 : 10000 = 12 : 28 : 25 (sum = 65). C's share = (25/65) * 585 = 25 * 9 = Rs. 225."}, {"section": "Aptitude", "q": "Q19. Two numbers are in the ratio 3 : 5. If 9 is subtracted from each, the new numbers are in the ratio 12 : 23. The smaller number is:", "options": ["27", "33", "49", "55"], "answer": 1, "exp": "(3x - 9)/(5x - 9) = 12/23 => 69x - 207 = 60x - 108 => 9x = 99 => x = 11. Smaller number = 3 * 11 = 33."}, {"section": "Aptitude", "q": "Q20. A milk vendor has 2 cans of milk. The first contains 25% water and the rest milk. The second contains 50% water. How much milk should he mix from each of the containers so as to get 12 liters of milk such that the ratio of water to milk is 3 : 5?", "options": ["4 liters, 8 liters", "6 liters, 6 liters", "5 liters, 7 liters", "7 liters, 5 liters"], "answer": 1, "exp": "Target water % = (3 / (3 + 5)) * 100 = 37.5%. By alligation between 25% and 50% for mean 37.5%: (50 - 37.5) : (37.5 - 25) = 12.5 : 12.5 = 1 : 1. Thus 6 liters from each."}, {"section": "Aptitude", "q": "Q21. Rs. 700 is divided among A, B, and C so that A receives half as much as B, and B half as much as C. Then C's share is:", "options": ["Rs. 200", "Rs. 300", "Rs. 400", "Rs. 600"], "answer": 2, "exp": "Let A = 1, B = 2, C = 4 (sum = 7). C's share = (4/7) * 700 = Rs. 400."}, {"section": "Aptitude", "q": "Q22. A, B, and C rent a video cassette at a rent of Rs. 350. If they use it for 6 hours, 10 hours, and 12 hours respectively, what is the rent to be paid by C?", "options": ["Rs. 75", "Rs. 125", "Rs. 135", "Rs. 150"], "answer": 3, "exp": "Ratio of usage = 6 : 10 : 12 = 3 : 5 : 6 (sum = 14). C's rent = (6/14) * 350 = 6 * 25 = Rs. 150."}, {"section": "Aptitude", "q": "Q23. If a : b = 5 : 9 and b : c = 4 : 7, find a : b : c.", "options": ["20 : 36 : 63", "20 : 35 : 63", "15 : 36 : 63", "20 : 36 : 45"], "answer": 0, "exp": "Multiply first ratio by 4 (20 : 36) and second ratio by 9 (36 : 63). Combined ratio a : b : c = 20 : 36 : 63."}, {"section": "Aptitude", "q": "Q24. An alloy is to contain copper and zinc in the ratio 9 : 4. The zinc required to be melted with 24 kg of copper is:", "options": ["10 (2/3) kg", "10 (1/3) kg", "9 (2/3) kg", "9 kg"], "answer": 0, "exp": "9 : 4 :: 24 : z => z = (4 * 24) / 9 = 32 / 3 = 10 (2/3) kg."}, {"section": "Aptitude", "q": "Q25. Three partners A, B, and C invest Rs. 26,000, Rs. 34,000, and Rs. 10,000 respectively in a business. At the end of the year, they earn a profit of Rs. 3,500. B's share of profit is:", "options": ["Rs. 1,200", "Rs. 1,500", "Rs. 1,700", "Rs. 1,900"], "answer": 2, "exp": "Ratio = 26 : 34 : 10 = 13 : 17 : 5 (sum = 35). B's share = (17/35) * 3,500 = Rs. 1,700."}, {"section": "Current Affairs & GS", "q": "Q26. Consider the following statements regarding the 'PM-WANI' (Prime Minister Wi-Fi Access Network Interface) scheme:\n1. It aims to proliferate broadband internet services through public Wi-Fi networks across India without requiring any license fee for Public Data Offices (PDOs).\n2. The ecosystem consists of four key entities: Public Data Office (PDO), Public Data Office Aggregator (PDOA), App Provider, and Central Registry.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. PM-WANI unbundles last-mile Wi-Fi delivery to empower small shopkeepers and local entrepreneurs to operate as PDOs without registration or license fees."}, {"section": "Current Affairs & GS", "q": "Q27. With reference to the 'PM-VIKAS' (Pradhan Mantri Virasat Ka Samvardhan) scheme, consider the following statements:\n1. It is a Central Sector Scheme implemented by the Ministry of Minority Affairs.\n2. It converges five erstwhile schemes including Seekho Aur Kamao, USTTAD, and Hamari Dharohar to focus on skill development, leadership, and entrepreneurship of traditional artisans.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. PM-VIKAS integrates skill training, preservation of traditional arts/crafts, and credit linkages for minority and artisan communities."}, {"section": "Current Affairs & GS", "q": "Q28. What is 'INS Arighaat', recently commissioned into the Indian Navy?", "options": ["India's second indigenously built nuclear-powered ballistic missile submarine (SSBN)", "An indigenously designed stealth aircraft carrier equipped with electromagnetic catapults", "A diesel-electric attack submarine fitted with air-independent propulsion", "An autonomous deep-sea hydrographic survey vessel"], "answer": 0, "exp": "INS Arighaat, commissioned at Visakhapatnam, is India's second Arihant-class nuclear-powered ballistic missile submarine (SSBN), strengthening India's nuclear triad."}, {"section": "Current Affairs & GS", "q": "Q29. Consider the following statements regarding 'Article 280' of the Constitution of India:\n1. The President constitutes a Finance Commission every fifth year or at such earlier time as he considers necessary.\n2. The recommendations made by the Finance Commission are strictly binding on the Union Government.\n3. The Finance Commission consists of a Chairman and four other members appointed by the President.\n\nWhich of the statements given above are correct?", "options": ["1 and 2 only", "1 and 3 only", "2 and 3 only", "1, 2 and 3"], "answer": 1, "exp": "Statements 1 and 3 are correct. Statement 2 is incorrect because the recommendations of the Finance Commission are advisory in nature and not legally binding on the government."}, {"section": "Current Affairs & GS", "q": "Q30. In macroeconomics, what does the 'Phillips Curve' illustrate?", "options": ["An inverse relationship between the rate of unemployment and the rate of inflation in an economy", "A direct relationship between higher tax rates and declining government tax revenue", "The relationship between economic growth and environmental degradation over time", "The distribution of income inequality within a population"], "answer": 0, "exp": "The Phillips Curve depicts an inverse trade-off between unemployment and inflation (low unemployment correlates with higher wage and price inflation); Laffer Curve relates tax rates to revenue; Kuznets Curve relates growth to inequality/environment; Lorenz Curve measures inequality."}, {"section": "Current Affairs & GS", "q": "Q31. Consider the following pairs of Biosphere Reserves in India and their corresponding States:\n1. Seshachalam Hills : Andhra Pradesh\n2. Agasthyamalai : Kerala and Tamil Nadu\n3. Similipal : Odisha\n\nHow many of the above pairs are correctly matched?", "options": ["Only one", "Only two", "All three", "None"], "answer": 2, "exp": "All three pairs are correctly matched. Seshachalam Hills (famous for Red Sanders) is in Andhra Pradesh; Agasthyamalai spans Kerala and Tamil Nadu; Similipal is in Mayurbhanj district, Odisha."}, {"section": "Current Affairs & GS", "q": "Q32. With reference to the 'Anti-Defection Law' (Tenth Schedule of the Constitution of India), consider the following statements:\n1. A nominated member of a House becomes disqualified if he joins any political party after the expiry of six months from the date on which he takes his seat.\n2. The decision of the Presiding Officer (Speaker/Chairman) on disqualification questions is final and exempt from judicial review.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 0, "exp": "Statement 1 is correct. Statement 2 is incorrect because in Kihoto Hollohan (1992), the Supreme Court held that the Presiding Officer's decision under the Tenth Schedule is subject to judicial review on grounds of mala fides, perversity, etc."}, {"section": "Current Affairs & GS", "q": "Q33. What is 'Sickle Cell Disease (SCD)', which India aims to eliminate as a public health problem by 2047 under a dedicated National Mission?", "options": ["An inherited blood disorder affecting hemoglobin, causing red blood cells to become rigid and crescent-shaped, blocking blood flow", "A vector-borne protozoan infection transmitted by sandflies affecting the spleen and liver", "A nutritional deficiency caused by severe lack of Vitamin B12 and folic acid", "A viral hemorrhagic fever endemic to tropical wetlands"], "answer": 0, "exp": "Sickle Cell Disease is an autosomal recessive genetic blood disorder where abnormal hemoglobin (HbS) distorts red blood cells into a sickle shape, causing anemia, pain crises, and organ damage."}, {"section": "Current Affairs & GS", "q": "Q34. Consider the following statements regarding 'Unified Payments Interface (UPI) 123PAY':\n1. It enables feature phone users without an internet connection to make instant digital payments.\n2. Users can initiate transactions via IVR numbers, missed calls, OEM-embedded apps, or sound-based proximity technology.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. Launched by RBI and NPCI, UPI 123PAY brings UPI functionality to non-smartphone feature phone users offline."}, {"section": "Current Affairs & GS", "q": "Q35. Which of the following statements about 'Ordinance-making power of the President' under Article 123 of the Constitution of India is NOT correct?", "options": ["An ordinance can be promulgated only when both Houses of Parliament or either of the two Houses is not in session.", "An ordinance has the same force and effect as an Act of Parliament, subject to the same constitutional limitations.", "An ordinance can be issued to amend the Constitution of India during a national emergency.", "Every ordinance must be laid before both Houses of Parliament when they reassemble and ceases to operate at the expiration of six weeks from reassembly unless approved."], "answer": 2, "exp": "Statement C is NOT correct: An ordinance cannot be issued to amend the Constitution; constitutional amendments can only be initiated via a Bill introduced in Parliament under Article 368."}, {"section": "Current Affairs & GS", "q": "Q36. Consider the following statements regarding 'XPoSat' (X-ray Polarimeter Satellite) launched by ISRO:\n1. It is India's first dedicated polarimetry mission to study various dynamics of bright astronomical X-ray sources in extreme conditions.\n2. Its primary payloads are POLIX (Polarimeter Instrument in X-rays) and XSPECT (X-ray Spectroscopy and Timing).\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. XPoSat made India only the second country (after NASA's IXPE) to send a dedicated X-ray polarimetry observatory into space."}, {"section": "Current Affairs & GS", "q": "Q37. What is 'Wholesale Price Index (WPI)' vs. 'Consumer Price Index (CPI)' in India?", "options": ["WPI tracks price changes of goods at the bulk/wholesale level and excludes services, whereas CPI tracks retail price changes of both goods and services consumed by households", "WPI is compiled by the National Statistical Office (NSO), whereas CPI is compiled by the Office of the Economic Adviser", "WPI is currently used by the RBI Monetary Policy Committee as its primary nominal anchor for inflation targeting", "WPI includes housing and education costs, whereas CPI tracks only agricultural commodities"], "answer": 0, "exp": "WPI (compiled by Office of the Economic Adviser, DPIIT) measures wholesale goods prices only; CPI (compiled by NSO, MoSPI) measures retail prices of goods and services and serves as RBI's inflation-targeting benchmark."}, {"section": "Current Affairs & GS", "q": "Q38. Consider the following statements regarding 'Article 164' of the Constitution of India:\n1. The Chief Minister shall be appointed by the Governor and the other Ministers shall be appointed by the Governor on the advice of the Chief Minister.\n2. The total number of Ministers, including the Chief Minister, in the Council of Ministers in a State shall not exceed 15% of the total number of members of the Legislative Assembly of that State (and shall not be less than 12).\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. The 15% ceiling (with a minimum of 12 ministers) was inserted by the 91st Constitutional Amendment Act, 2003."}, {"section": "Current Affairs & GS", "q": "Q39. The 'Kunming-Montreal Global Biodiversity Framework (GBF)' adopted at COP15 includes the famous '30x30' target, which commits nations to:", "options": ["Conserve and manage at least 30% of the world's terrestrial, inland water, and coastal/marine areas by 2030", "Reduce global greenhouse gas emissions by 30% below 1990 levels by 2030", "Increase global forest cover by 30 million hectares every year until 2030", "Phase out 30% of single-use plastics in marine ecosystems by 2030"], "answer": 0, "exp": "Target 3 of the Kunming-Montreal GBF (the '30x30' pledge) calls for effectively conserving and managing at least 30% of Earth's lands, inland waters, coastal areas, and oceans by 2030."}, {"section": "Current Affairs & GS", "q": "Q40. What is 'Quantum Entanglement', a foundational phenomenon behind quantum computing and quantum communication?", "options": ["A physical phenomenon where two or more quantum particles become linked such that the quantum state of one instantaneously correlates with the state of the other regardless of distance", "The process of cooling superconducting circuits to absolute zero to eliminate electrical resistance", "The splitting of heavy atomic nuclei into lighter elements using slow thermal neutrons", "The encryption of classical internet packets using elliptic-curve mathematical keys"], "answer": 0, "exp": "Quantum entanglement creates strong non-classical correlations between particles, enabling quantum key distribution (QKD) and exponentially parallel quantum computation."}, {"section": "Current Affairs & GS", "q": "Q41. Consider the following statements regarding the 'Swachh Bharat Mission (Grameen) Phase-II':\n1. It focuses on sustaining Open Defecation Free (ODF) status and ensuring comprehensive Solid and Liquid Waste Management (SLWM) in all villages (ODF Plus).\n2. Biodegradable waste management, GOBARdhan (Galvanizing Organic Bio-Agro Resources Dhan), and plastic waste management are key components of Phase-II.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. SBM-G Phase-II (2020\u201321 to 2024\u201325/extended) transitions villages from ODF to ODF Plus Model status."}, {"section": "Current Affairs & GS", "q": "Q42. In the context of Defence indigenization, what is 'Project 75 (India)' or 'P-75I'?", "options": ["A programme to construct six advanced conventional diesel-electric submarines equipped with Air-Independent Propulsion (AIP) in India", "A project to manufacture 75 light combat helicopters for high-altitude Himalayan operations", "An initiative to establish 75 defence industrial corridors across border districts", "A naval project to build nuclear-powered aircraft carriers"], "answer": 0, "exp": "Project 75(I) involves indigenous construction of six modern conventional submarines featuring Air-Independent Propulsion (AIP) technology for extended underwater endurance."}, {"section": "Current Affairs & GS", "q": "Q43. Consider the following statements regarding 'Preventive Detention' under Article 22 of the Constitution of India:\n1. Both Parliament and State Legislatures have concurrent power to make laws relating to preventive detention for reasons connected with the security of a State, maintenance of public order, and maintenance of essential supplies and services.\n2. Parliament has exclusive power to make laws on preventive detention for reasons connected with Defence, Foreign Affairs, or the Security of India.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct under the Seventh Schedule (Entry 9 of Union List and Entry 3 of Concurrent List) read with Article 22."}, {"section": "Current Affairs & GS", "q": "Q44. What is 'Ocean Acidification'?", "options": ["The ongoing decrease in the pH of the Earth's oceans caused primarily by the uptake of excess carbon dioxide (CO2) from the atmosphere", "The increase in ocean salinity due to accelerated polar ice sheet melting", "The rapid proliferation of toxic red-tide algae caused by agricultural fertilizer runoff", "The warming of deep ocean currents triggered by underwater volcanic eruptions"], "answer": 0, "exp": "When atmospheric CO2 dissolves in seawater, it forms carbonic acid, releasing hydrogen ions that lower seawater pH and reduce carbonate ions needed by corals and shellfish to build shells/skeletons."}, {"section": "Current Affairs & GS", "q": "Q45. With reference to the 'Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023', which replaced the Code of Criminal Procedure (CrPC), 1973, consider the following statements:\n1. It mandates forensic experts to visit crime scenes to collect forensic evidence for offences punishable with imprisonment of 7 years or more.\n2. It permits the registration of a 'Zero FIR' at any police station regardless of the territorial jurisdiction where the offence occurred.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. BNSS 2023 institutionalizes mandatory forensic investigation for serious crimes (7+ years punishment) and statutory recognition of Zero FIR and e-FIR."}, {"section": "Current Affairs & GS", "q": "Q46. What is 'Tobin Tax' in international finance?", "options": ["A proposed small tax on all spot conversions of one currency into another to penalize short-term speculative currency flows", "A wealth tax levied on unrealized capital gains of billionaire shareholders", "An excise duty imposed on luxury carbon-emitting private jets", "A withholding tax on sovereign bond interest paid to foreign central banks"], "answer": 0, "exp": "Proposed by Nobel laureate economist James Tobin, a Tobin tax is a micro-levy on foreign exchange transactions designed to curb destabilizing short-term currency speculation."}, {"section": "Current Affairs & GS", "q": "Q47. Consider the following statements regarding the 'PM Vishwakarma Scheme':\n1. It is a Central Sector Scheme fully funded by the Government of India to support traditional artisans and craftspeople working with their hands and tools across 18 trades.\n2. Beneficiaries receive collateral-free 'Enterprise Development Loans' in two tranches at a concessional interest rate of 5%.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. PM Vishwakarma provides recognition (PM Vishwakarma Certificate & ID card), skill upgradation with stipend, toolkit incentive (Rs. 15,000), and collateral-free credit (Rs. 1 lakh first tranche + Rs. 2 lakh second tranche at 5%)."}, {"section": "Current Affairs & GS", "q": "Q48. Which of the following is a 'Ramsar Wetland Site' located in Andhra Pradesh?", "options": ["Kolleru Lake", "Pulicat Lake", "Chilika Lake", "Vembanad-Kol Wetland"], "answer": 0, "exp": "Kolleru Lake, situated between the Krishna and Godavari deltas in Andhra Pradesh, is a designated Ramsar Wetland of International Importance."}, {"section": "Current Affairs & GS", "q": "Q49. Consider the following statements regarding 'Article 352' (National Emergency) of the Constitution of India:\n1. A proclamation of National Emergency can be issued by the President only after receiving a written recommendation from the Union Cabinet.\n2. Every proclamation of National Emergency must be approved by both Houses of Parliament within one month from the date of its issue by a special majority.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. Both safeguards\u2014written recommendation of the Cabinet and parliamentary approval within one month by special majority\u2014were introduced by the 44th Constitutional Amendment Act, 1978."}, {"section": "Current Affairs & GS", "q": "Q50. What is 'Edge Computing' in modern information technology?", "options": ["A distributed computing paradigm that brings computation and data storage closer to the source of data generation (such as IoT sensors) to reduce latency and bandwidth use", "Running large-scale batch analytics exclusively on centralized hyperscale cloud data centers", "A hardware firewall placed strictly at international submarine cable landing stations", "Storing archival cold data on magnetic tape libraries"], "answer": 0, "exp": "Edge computing processes time-sensitive data locally on or near the device/sensor ('at the edge' of the network) rather than sending all raw data to a distant cloud server."}];
+var timerInterval = null;
+var timeRemaining = 3000;
+var studentName = "";
+var finalScore = 0;
+var aptScore = 0;
+var caScore = 0;
+
+window.startExamNow = function() {
+  var nameEl = document.getElementById("studentName");
+  var errorMsg = document.getElementById("errorMsg");
+  var nameInput = nameEl ? nameEl.value.trim() : "";
+
+  if (!nameInput) {
+    if (errorMsg) errorMsg.classList.remove("hidden");
+    if (nameEl) {
+      nameEl.style.borderColor = "#e02424";
+      nameEl.focus();
+    }
+    alert("Please enter your full name first, then tap Start Test.");
+    return;
+  }
+
+  if (errorMsg) errorMsg.classList.add("hidden");
+  studentName = nameInput;
+  document.getElementById("displayStudentName").textContent = "Candidate: " + studentName;
+
+  var container = document.getElementById("questionsContainer");
+  container.innerHTML = "";
+  for (var i = 0; i < questions.length; i++) {
+    var item = questions[i];
+    var card = document.createElement("div");
+    card.className = "q-card";
+    var badgeClass = item.section === "Aptitude" ? "badge-apt" : "badge-ca";
+    var optionsHTML = "";
+    for (var j = 0; j < item.options.length; j++) {
+      optionsHTML += '<label class="option-label"><input type="radio" name="q_' + i + '" value="' + j + '" /><span>' + item.options[j] + '</span></label>';
+    }
+    card.innerHTML = '<span class="badge ' + badgeClass + '">' + item.section + '</span><div class="q-title">' + item.q + '</div><div>' + optionsHTML + '</div>';
+    container.appendChild(card);
+  }
+
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("examScreen").classList.remove("hidden");
+  window.scrollTo(0, 0);
+
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(function() {
+    timeRemaining--;
+    var mins = Math.floor(timeRemaining / 60);
+    var secs = timeRemaining % 60;
+    document.getElementById("timerDisplay").textContent = (mins < 10 ? "0" : "") + mins + ":" + (secs < 10 ? "0" : "") + secs;
+    if (timeRemaining <= 0) {
+      clearInterval(timerInterval);
+      alert("Time is up! Submitting your exam automatically.");
+      window.submitExamNow();
+    }
+  }, 1000);
+};
+
+window.submitExamNow = function() {
+  if (timerInterval) clearInterval(timerInterval);
+  finalScore = 0;
+  aptScore = 0;
+  caScore = 0;
+  var attempted = 0;
+  var wrong = 0;
+
+  var keysheetContainer = document.getElementById("keysheetContainer");
+  keysheetContainer.innerHTML = "";
+
+  for (var i = 0; i < questions.length; i++) {
+    var item = questions[i];
+    var selected = document.querySelector('input[name="q_' + i + '"]:checked');
+    var userVal = selected ? parseInt(selected.value, 10) : -1;
+    if (userVal !== -1) attempted++;
+
+    var isCorrect = userVal === item.answer;
+    if (isCorrect) {
+      finalScore++;
+      if (item.section === "Aptitude") aptScore++;
+      else caScore++;
+    } else if (userVal !== -1) {
+      wrong++;
+    }
+
+    var userText = userVal === -1 ? "Not Answered" : item.options[userVal];
+    var correctText = item.options[item.answer];
+
+    var reviewDiv = document.createElement("div");
+    reviewDiv.className = "review-item";
+    reviewDiv.innerHTML =
+      '<div style="font-weight: 600; margin-bottom: 6px; white-space: pre-line;">' + item.q + '</div>' +
+      '<div>Your Answer: <span class="' + (isCorrect ? 'correct-ans' : 'wrong-ans') + '">' + userText + '</span></div>' +
+      '<div>Correct Answer: <span class="correct-ans">' + correctText + '</span></div>' +
+      '<div class="explanation"><strong>Explanation:</strong> ' + item.exp + '</div>';
+    keysheetContainer.appendChild(reviewDiv);
+  }
+
+  var percentage = ((finalScore / questions.length) * 100).toFixed(1);
+  var unanswered = questions.length - attempted;
+
+  document.getElementById("scoreSummary").innerHTML =
+    '<p style="color:#111827; margin-bottom:6px; font-size:1.1rem;"><strong>Candidate:</strong> ' + studentName + '</p>' +
+    '<p style="color:#111827; margin-bottom:10px; font-size:1.15rem;"><strong>Total Score:</strong> ' + finalScore + ' / ' + questions.length + ' (' + percentage + '%)</p>' +
+    '<div class="score-grid">' +
+      '<div class="stat-card"><strong>Aptitude Score:</strong><br>' + aptScore + ' / 25</div>' +
+      '<div class="stat-card"><strong>Current Affairs &amp; GS:</strong><br>' + caScore + ' / 25</div>' +
+      '<div class="stat-card"><strong>Attempt Breakdown:</strong><br>Correct: ' + finalScore + ' | Wrong: ' + wrong + ' | Unanswered: ' + unanswered + '</div>' +
+    '</div>';
+
+  document.getElementById("examScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+  window.scrollTo(0, 0);
+};
+
+window.shareWhatsAppNow = function() {
+  var text = "*Day 14 Mock Test Result*\nCandidate: " + studentName + "\nTotal Score: " + finalScore + " / " + questions.length + "\nAptitude: " + aptScore + "/25 | Current Affairs & GS: " + caScore + "/25";
+  window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(text), "_blank");
+};
+</script>
+
+</body>
+</html>
