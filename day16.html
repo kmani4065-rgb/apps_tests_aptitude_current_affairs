@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 16 - Simple &amp; Compound Interest + Q4 2026 Current Affairs Mock Test</title>
+  <style>
+    :root {
+      --primary: #1a56db;
+      --primary-dark: #1e429f;
+      --success: #0e9f6e;
+      --danger: #e02424;
+      --whatsapp: #25D366;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --badge-apt: #e0e7ff;
+      --badge-apt-text: #1e40af;
+      --badge-ca: #dcfce7;
+      --badge-ca-text: #166534;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 16px;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      padding: 24px;
+    }
+    h1 { font-size: 1.55rem; color: var(--primary-dark); margin-bottom: 8px; }
+    h2 { font-size: 1.25rem; margin-bottom: 12px; color: var(--text); }
+    p { margin-bottom: 12px; color: var(--muted); }
+    .hidden { display: none !important; }
+    .input-group { margin: 16px 0; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      margin: 6px 6px 6px 0;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-whatsapp { background: var(--whatsapp); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    .exam-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--bg);
+      position: sticky;
+      top: 0;
+      background: var(--card);
+      z-index: 10;
+    }
+    .timer {
+      font-weight: 700;
+      color: var(--danger);
+      background: #fee2e2;
+      padding: 6px 14px;
+      border-radius: 6px;
+    }
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 18px;
+      background: #fff;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .badge-apt { background: var(--badge-apt); color: var(--badge-apt-text); }
+    .badge-ca { background: var(--badge-ca); color: var(--badge-ca-text); }
+    .q-title { font-weight: 600; margin-bottom: 14px; color: var(--text); white-space: pre-line; }
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .option-label input { margin-right: 10px; margin-top: 4px; transform: scale(1.15); }
+    .score-box {
+      background: #eff6ff;
+      border-left: 5px solid var(--primary);
+      padding: 18px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .stat-card {
+      background: #fff;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #dbeafe;
+    }
+    .review-item {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+      page-break-inside: avoid;
+    }
+    .correct-ans { color: var(--success); font-weight: 600; }
+    .wrong-ans { color: var(--danger); font-weight: 600; }
+    .explanation {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border-left: 3px solid #64748b;
+      font-size: 0.92rem;
+      color: #334155;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { box-shadow: none; max-width: 100%; padding: 10px; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div id="startScreen">
+    <h1>Day 16: UPSC &amp; Group 1/2 Standard Mock Test</h1>
+    <p><strong>Syllabus:</strong> Simple &amp; Compound Interest (Day 1 of 3) + Q4 2026 Deep Revision (Polity, Environment, Science &amp; Defence)</p>
+    <ul style="margin-left: 20px; margin-bottom: 16px; color: #374151;">
+      <li>Total Questions: <strong id="totalQCount">50</strong> (25 Quantitative Aptitude + 25 Current Affairs &amp; GS)</li>
+      <li>Duration: <strong>50 Minutes</strong></li>
+      <li>Marking Scheme: <strong>+1 mark</strong> for each correct answer (No negative marking).</li>
+    </ul>
+
+    <div class="input-group">
+      <label for="studentName">Enter Candidate Full Name *</label>
+      <input type="text" id="studentName" placeholder="e.g., Manikanta" />
+    </div>
+
+    <button type="button" id="startBtn" class="btn btn-primary" onclick="window.startExamNow()">Start Test</button>
+    <p id="errorMsg" style="color: #e02424; font-weight: 600; font-size: 0.95rem; margin-top: 10px;" class="hidden">Please enter your full name in the box above to start the exam.</p>
+  </div>
+
+  <div id="examScreen" class="hidden">
+    <div class="exam-header">
+      <div>
+        <strong id="displayStudentName">Candidate</strong>
+        <div style="font-size: 0.85rem; color: var(--muted);">Day 16 Mock Module (50 Questions)</div>
+      </div>
+      <div class="timer" id="timerDisplay">50:00</div>
+    </div>
+
+    <div id="questionsContainer"></div>
+
+    <button type="button" id="submitBtn" class="btn btn-success" onclick="window.submitExamNow()">Submit Exam</button>
+  </div>
+
+  <div id="resultScreen" class="hidden">
+    <h1>Day 16 Exam Result &amp; Detailed Keysheet</h1>
+    <div class="score-box" id="scoreSummary"></div>
+
+    <div class="no-print" style="margin-bottom: 20px;">
+      <button type="button" class="btn btn-primary" onclick="window.print()">Download / Save Keysheet PDF</button>
+      <button type="button" class="btn btn-whatsapp" onclick="window.shareWhatsAppNow()">Send Marks on WhatsApp</button>
+      <button type="button" class="btn btn-outline" onclick="window.location.reload()">Retake Test</button>
+    </div>
+
+    <h2>Detailed Answer Keysheet &amp; Explanations</h2>
+    <div id="keysheetContainer"></div>
+  </div>
+</div>
+
+<script>
+var questions = [{"section": "Aptitude", "q": "Q1. A sum of Rs. 12,500 amounts to Rs. 15,500 in 4 years at the rate of simple interest. What is the rate of interest per annum?", "options": ["4%", "5%", "6%", "7.5%"], "answer": 2, "exp": "Simple Interest = 15,500 - 12,500 = Rs. 3,000. Rate = (SI * 100) / (P * T) = (3,000 * 100) / (12,500 * 4) = 3,000 / 500 = 6% per annum."}, {"section": "Aptitude", "q": "Q2. What will be the compound interest on a sum of Rs. 25,000 after 3 years at the rate of 12% per annum compounded annually?", "options": ["Rs. 9,000.30", "Rs. 9,720.00", "Rs. 10,123.20", "Rs. 10,483.20"], "answer": 2, "exp": "Amount = 25,000 * (1.12)^3 = 25,000 * 1.404928 = Rs. 35,123.20. Compound Interest = 35,123.20 - 25,000 = Rs. 10,123.20."}, {"section": "Aptitude", "q": "Q3. At what rate percent per annum will a sum of money double itself in 8 years at simple interest?", "options": ["10%", "12%", "12.5%", "15%"], "answer": 2, "exp": "To double, SI = P. Rate = (P * 100) / (P * 8) = 100 / 8 = 12.5% per annum."}, {"section": "Aptitude", "q": "Q4. The difference between simple and compound interests compounded annually on a certain sum of money for 2 years at 4% per annum is Rs. 1. The sum (in Rs.) is:", "options": ["Rs. 600", "Rs. 625", "Rs. 630", "Rs. 650"], "answer": 1, "exp": "For 2 years, Difference = P * (R / 100)^2 => 1 = P * (4 / 100)^2 = P * (1 / 625) => P = Rs. 625."}, {"section": "Aptitude", "q": "Q5. A sum of money at simple interest amounts to Rs. 815 in 3 years and to Rs. 854 in 4 years. The sum is:", "options": ["Rs. 650", "Rs. 690", "Rs. 698", "Rs. 700"], "answer": 2, "exp": "SI for 1 year = 854 - 815 = Rs. 39. SI for 3 years = 39 * 3 = Rs. 117. Principal = 815 - 117 = Rs. 698."}, {"section": "Aptitude", "q": "Q6. Find the compound interest on Rs. 16,000 at 20% per annum for 9 months, compounded quarterly.", "options": ["Rs. 2,520", "Rs. 2,522", "Rs. 2,524", "Rs. 2,540"], "answer": 1, "exp": "Quarterly rate = 20% / 4 = 5%. Number of quarters in 9 months = 3. Amount = 16,000 * (1.05)^3 = 16,000 * 1.157625 = Rs. 18,522. CI = 18,522 - 16,000 = Rs. 2,522."}, {"section": "Aptitude", "q": "Q7. Simple interest on a certain sum of money for 3 years at 8% per annum is half the compound interest on Rs. 4,000 for 2 years at 10% per annum. The sum placed on simple interest is:", "options": ["Rs. 1,550", "Rs. 1,650", "Rs. 1,750", "Rs. 2,000"], "answer": 2, "exp": "CI on Rs. 4,000 for 2 years at 10% = 4,000 * (1.21 - 1) = Rs. 840. Half of CI = Rs. 420. SI = (P * 8 * 3) / 100 = 420 => 24P = 42,000 => P = Rs. 1,750."}, {"section": "Aptitude", "q": "Q8. If a sum of money at compound interest doubles itself in 6 years, in how many years will it become 8 times itself at the same rate of interest?", "options": ["12 years", "16 years", "18 years", "24 years"], "answer": 2, "exp": "In CI, money multiplies by 2 every 6 years. Since 8 = 2^3, time required = 3 * 6 = 18 years."}, {"section": "Aptitude", "q": "Q9. A man took a loan from a bank at the rate of 12% per annum simple interest. After 3 years he had to pay Rs. 5,400 interest only for the period. The principal amount borrowed by him was:", "options": ["Rs. 2,000", "Rs. 10,000", "Rs. 15,000", "Rs. 20,000"], "answer": 2, "exp": "Principal = (SI * 100) / (R * T) = (5,400 * 100) / (12 * 3) = 540,000 / 36 = Rs. 15,000."}, {"section": "Aptitude", "q": "Q10. The effective annual rate of interest corresponding to a nominal rate of 6% per annum payable half-yearly is:", "options": ["6.06%", "6.07%", "6.08%", "6.09%"], "answer": 3, "exp": "Half-yearly rate = 3%. Effective annual rate = 3 + 3 + (3 * 3) / 100 = 6.09%."}, {"section": "Aptitude", "q": "Q11. A sum of Rs. 10,000 is lent partly at 8% and remaining at 10% per annum simple interest. If the yearly interest on the average is 9.2%, the two parts are respectively:", "options": ["Rs. 4,000 and Rs. 6,000", "Rs. 4,500 and Rs. 5,500", "Rs. 5,000 and Rs. 5,000", "Rs. 5,500 and Rs. 4,500"], "answer": 0, "exp": "By alligation between 8% and 10% with mean 9.2%: Ratio = (10 - 9.2) : (9.2 - 8) = 0.8 : 1.2 = 2 : 3. Parts are (2/5)*10,000 = Rs. 4,000 and (3/5)*10,000 = Rs. 6,000."}, {"section": "Aptitude", "q": "Q12. What is the difference between the compound interests on Rs. 5,000 for 1 (1/2) years at 4% per annum compounded yearly and half-yearly?", "options": ["Rs. 2.04", "Rs. 3.06", "Rs. 4.80", "Rs. 8.30"], "answer": 0, "exp": "Yearly compounding for 1.5 yrs: Amount = 5,000 * 1.04 * 1.02 = Rs. 5,304 (CI = Rs. 304). Half-yearly (3 periods at 2%): Amount = 5,000 * (1.02)^3 = 5,000 * 1.061208 = Rs. 5,306.04 (CI = Rs. 306.04). Difference = Rs. 2.04."}, {"section": "Aptitude", "q": "Q13. How long will it take a sum of money invested at 5% per annum simple interest to increase its value by 40%?", "options": ["5 years", "6 years", "7 years", "8 years"], "answer": 3, "exp": "Increase of 40% means SI = 0.40P. Time = (0.40P * 100) / (P * 5) = 40 / 5 = 8 years."}, {"section": "Aptitude", "q": "Q14. The compound interest on Rs. 30,000 at 7% per annum is Rs. 4,347. The period (in years) is:", "options": ["2 years", "2.5 years", "3 years", "4 years"], "answer": 0, "exp": "Amount = 30,000 + 4,347 = Rs. 34,347. Ratio A / P = 34,347 / 30,000 = 11,449 / 10,000 = (107 / 100)^2. Thus, n = 2 years."}, {"section": "Aptitude", "q": "Q15. A person borrows Rs. 5,000 for 2 years at 4% p.a. simple interest. He immediately lends it to another person at 6 (1/4)% p.a. for 2 years. Find his gain in the transaction per year.", "options": ["Rs. 112.50", "Rs. 125.00", "Rs. 150.00", "Rs. 167.50"], "answer": 0, "exp": "Net rate gain per year = 6.25% - 4% = 2.25%. Gain per year = 2.25% of 5,000 = (2.25 / 100) * 5,000 = Rs. 112.50."}, {"section": "Aptitude", "q": "Q16. Find the compound interest on Rs. 10,000 in 2 years at 4% per annum, the interest being compounded half-yearly.", "options": ["Rs. 636.80", "Rs. 824.32", "Rs. 912.86", "Rs. 828.82"], "answer": 1, "exp": "Rate per half-year = 2%, n = 4 half-years. Amount = 10,000 * (1.02)^4 = 10,000 * 1.08243216 = Rs. 10,824.32. CI = Rs. 824.32."}, {"section": "Aptitude", "q": "Q17. If the simple interest on a sum of money for 2 years at 5% per annum is Rs. 50, what is the compound interest on the same sum at the same rate and for the same time?", "options": ["Rs. 51.25", "Rs. 52.00", "Rs. 54.25", "Rs. 60.00"], "answer": 0, "exp": "SI for 1 year = Rs. 25. For 2nd year, CI earns extra 5% on 1st year's interest = 5% of 25 = Rs. 1.25. Total CI = 50 + 1.25 = Rs. 51.25."}, {"section": "Aptitude", "q": "Q18. A sum fetched a total simple interest of Rs. 4,016.25 at the rate of 9% p.a. in 5 years. What is the sum?", "options": ["Rs. 4,462.50", "Rs. 8,032.50", "Rs. 8,900.00", "Rs. 8,925.00"], "answer": 3, "exp": "P = (4,016.25 * 100) / (9 * 5) = 401,625 / 45 = Rs. 8,925."}, {"section": "Aptitude", "q": "Q19. There is a 60% increase in an amount in 6 years at simple interest. What will be the compound interest of Rs. 12,000 after 3 years at the same rate?", "options": ["Rs. 2,160", "Rs. 3,120", "Rs. 3,972", "Rs. 6,240"], "answer": 2, "exp": "60% increase in 6 years => Rate = 60 / 6 = 10% p.a. CI on Rs. 12,000 for 3 years at 10% = 12,000 * (1.331 - 1) = 12,000 * 0.331 = Rs. 3,972."}, {"section": "Aptitude", "q": "Q20. In how many years will Rs. 2,000 amount to Rs. 2,420 at 10% per annum compound interest?", "options": ["2 years", "2.5 years", "3 years", "4 years"], "answer": 0, "exp": "A / P = 2,420 / 2,000 = 121 / 100 = (11 / 10)^2. Hence, n = 2 years."}, {"section": "Aptitude", "q": "Q21. A sum of Rs. 725 is lent in the beginning of a year at a certain rate of interest. After 8 months, a sum of Rs. 362.50 more is lent but at the rate twice the former. At the end of the year, Rs. 33.50 is earned as interest from both the loans. What was the original rate of interest?", "options": ["3.46%", "4.5%", "5%", "6%"], "answer": 0, "exp": "(725 * R * 1)/100 + (362.50 * 2R * (4/12))/100 = 33.50 => 725R + (725/3)R = 3,350 => (2900/3)R = 3,350 => R = 10,050 / 2,900 = 3.465% (approx 3.46%)."}, {"section": "Aptitude", "q": "Q22. What will be the difference between simple and compound interest at 10% per annum on a sum of Rs. 1,000 after 4 years?", "options": ["Rs. 31.90", "Rs. 32.10", "Rs. 40.40", "Rs. 64.10"], "answer": 3, "exp": "SI for 4 years at 10% = 40% of 1,000 = Rs. 400. CI for 4 years at 10% = 1,000 * ((1.1)^4 - 1) = 1,000 * (1.4641 - 1) = Rs. 464.10. Difference = 464.10 - 400 = Rs. 64.10."}, {"section": "Aptitude", "q": "Q23. Reena took a loan of Rs. 1,200 with simple interest for as many years as the rate of interest. If she paid Rs. 432 as interest at the end of the loan period, what was the rate of interest?", "options": ["3.6%", "6%", "12%", "18%"], "answer": 1, "exp": "Let R = T = x. (1,200 * x * x) / 100 = 432 => 12x^2 = 432 => x^2 = 36 => x = 6%."}, {"section": "Aptitude", "q": "Q24. The least number of complete years in which a sum of money put out at 20% compound interest will be more than doubled is:", "options": ["3 years", "4 years", "5 years", "6 years"], "answer": 1, "exp": "(1.2)^3 = 1.728 (< 2); (1.2)^4 = 2.0736 (> 2). So, 4 complete years."}, {"section": "Aptitude", "q": "Q25. A sum of money becomes Rs. 13,380 after 3 years and Rs. 20,070 after 6 years on compound interest. The sum is:", "options": ["Rs. 8,800", "Rs. 8,890", "Rs. 8,920", "Rs. 9,040"], "answer": 2, "exp": "Growth factor for 3 years = 20,070 / 13,380 = 3 / 2 = 1.5. Therefore, P * 1.5 = 13,380 => P = 13,380 / 1.5 = Rs. 8,920."}, {"section": "Current Affairs & GS", "q": "Q26. Consider the following statements regarding the 'One Nation, One Election' (Simultaneous Elections) framework examined by the High-Level Committee:\n1. Amending the Constitution to synchronize Lok Sabha and State Legislative Assembly elections requires ratification by at least half of the State Legislatures under Article 368(2) if it affects federal provisions, though bills altering Assembly terms alone were analyzed for parliamentary passage.\n2. Synchronizing local body (Panchayat and Municipality) elections with Parliamentary and Assembly elections strictly requires ratification by not less than one-half of the States under Article 368(2).\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. As per the Kovind Committee report, introducing a common electoral roll and synchronizing local body elections (Articles 243K and 243ZA) directly impacts State powers and mandates ratification by at least 50% of State Legislatures."}, {"section": "Current Affairs & GS", "q": "Q27. With reference to the 'Nari Shakti Vandan Adhiniyam' (106th Constitutional Amendment Act), consider the following statements:\n1. It reserves one-third of all seats for women in the Lok Sabha, State Legislative Assemblies, and the Legislative Assembly of the National Capital Territory of Delhi.\n2. The reservation comes into effect immediately after an exercise of delimitation is undertaken following the publication of the relevant figures of the first Census taken after the commencement of the Act.\n3. Within the one-third quota reserved for women, one-third of seats are sub-reserved for women belonging to Scheduled Castes and Scheduled Tribes.\n\nWhich of the statements given above are correct?", "options": ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"], "answer": 3, "exp": "All three statements are correct. Inserted via Articles 330A, 332A, and 334A, the reservation applies for a 15-year period (extendable by Parliament) post-Census and delimitation."}, {"section": "Current Affairs & GS", "q": "Q28. Consider the following statements regarding 'Green Credit Programme (GCP)' notified by the Ministry of Environment, Forest and Climate Change:\n1. It is a market-based mechanism designed to incentivize voluntary pro-planet actions across sectors such as tree plantation, water conservation, sustainable agriculture, and waste management.\n2. The Indian Council of Forestry Research and Education (ICFRE) serves as the Administrator of the Green Credit Programme.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. Operated under the Environment (Protection) Act, 1986, GCP generates tradable Green Credits independent of carbon credits under the Carbon Credit Trading Scheme."}, {"section": "Current Affairs & GS", "q": "Q29. What is 'Aditya-L1', India's first space-based solar observatory mission?", "options": ["A spacecraft placed in a halo orbit around the Sun-Earth Lagrange Point 1 (L1), located about 1.5 million km from Earth, to continuously observe the solar photosphere, chromosphere, and corona", "A solar-powered rover operating in the permanently shadowed craters of the lunar south pole", "An orbital satellite positioned at Lagrange Point 2 (L2) to study deep-space infrared exoplanets", "A geostationary satellite monitoring terrestrial solar park generation across India"], "answer": 0, "exp": "Halo orbit around L1 gives Aditya-L1 an uninterrupted, eclipse-free view of the Sun to study coronal mass ejections (CMEs), solar flares, and space weather."}, {"section": "Current Affairs & GS", "q": "Q30. Consider the following statements regarding 'BrahMos' supersonic cruise missile:\n1. It is a joint venture between India's DRDO and Russia's NPO Mashinostroyenia, named after the Brahmaputra and Moskva rivers.\n2. It operates on the 'Fire and Forget' principle and uses a two-stage propulsion system (solid propellant booster first stage and liquid ramjet second stage).\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. BrahMos flies at Mach 2.8\u20133.0 and has land, ship, submarine, and air-launched (Su-30MKI) variants."}, {"section": "Current Affairs & GS", "q": "Q31. With reference to the 'Collegium System' for appointment of judges to the Supreme Court and High Courts, consider the following statements:\n1. The term 'Collegium' is explicitly defined in Article 124(2) of the Constitution of India.\n2. The Supreme Court Collegium is headed by the Chief Justice of India and comprises the four other senior-most judges of the Supreme Court.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 1, "exp": "Statement 1 is incorrect: The word 'Collegium' does not appear anywhere in the Constitution; it evolved through the Three Judges Cases (1981, 1993, 1998). Statement 2 is correct."}, {"section": "Current Affairs & GS", "q": "Q32. What is 'Per- and Polyfluoroalkyl Substances (PFAS)', frequently referred to as 'Forever Chemicals' in environmental science?", "options": ["Synthetic organofluorine chemical compounds with extremely strong carbon-fluorine bonds that resist degradation in the environment and bioaccumulate in living organisms", "Naturally occurring heavy metals released during volcanic eruptions in the Pacific Ring of Fire", "Biodegradable plant-based polymers used in organic food packaging", "Radioactive isotopes generated inside pressurized heavy water nuclear reactors"], "answer": 0, "exp": "PFAS are widely used in non-stick cookware, firefighting foams, and water-repellent fabrics; their carbon-fluorine bond is one of the strongest in organic chemistry, preventing natural breakdown."}, {"section": "Current Affairs & GS", "q": "Q33. Consider the following statements regarding 'National Green Tribunal (NGT)':\n1. It was established under the National Green Tribunal Act, 2010 for expeditious disposal of cases relating to environmental protection and conservation of forests.\n2. The NGT is strictly bound by the procedure laid down under the Code of Civil Procedure, 1908, rather than principles of natural justice.\n3. India became the third country in the world (after Australia and New Zealand) to set up a specialized environmental tribunal.\n\nWhich of the statements given above are correct?", "options": ["1 and 2 only", "1 and 3 only", "2 and 3 only", "1, 2 and 3"], "answer": 1, "exp": "Statements 1 and 3 are correct. Statement 2 is incorrect because under Section 19 of the NGT Act, the Tribunal is NOT bound by the Code of Civil Procedure, 1908, and is guided by principles of natural justice."}, {"section": "Current Affairs & GS", "q": "Q34. What is 'Agni-5 with MIRV technology' tested under India's Mission Divyastra?", "options": ["Multiple Independently Targetable Re-entry Vehicle capability, enabling a single ballistic missile to carry multiple nuclear warheads programmed to hit separate targets hundreds of kilometers apart", "A hypersonic scramjet engine capable of sustained flight at Mach 8 inside the atmosphere", "An anti-satellite kinetic kill vehicle designed to intercept low-Earth orbit satellites", "A submarine-launched underwater autonomous torpedo drone"], "answer": 0, "exp": "MIRV (Multiple Independently Targetable Re-entry Vehicle) allows one Agni-5 missile to deploy multiple warheads independently against distinct targets, placing India in a select group of nations (US, Russia, China, UK, France)."}, {"section": "Current Affairs & GS", "q": "Q35. Consider the following statements regarding 'Public Accounts Committee (PAC)' of the Parliament of India:\n1. It consists of 22 members\u201415 elected by the Lok Sabha and 7 elected by the Rajya Sabha\u2014for a term of one year.\n2. A Union Minister can be elected as a member of the PAC if nominated by the Speaker of the Lok Sabha.\n3. Since 1967, by convention, the Chairman of the PAC is appointed from the Opposition party.\n\nWhich of the statements given above are correct?", "options": ["1 and 2 only", "1 and 3 only", "2 and 3 only", "1, 2 and 3"], "answer": 1, "exp": "Statements 1 and 3 are correct. Statement 2 is incorrect because a Minister cannot be elected as a member of the Public Accounts Committee (nor Estimates Committee or Committee on Public Undertakings)."}, {"section": "Current Affairs & GS", "q": "Q36. In the context of Biotechnology, what is 'CRISPR-Cas9'?", "options": ["A precise gene-editing tool that uses a guide RNA to direct the Cas9 endonuclease enzyme to cut specific DNA sequences for modification", "A vaccine delivery nanoparticle platform made exclusively of messenger RNA", "A high-throughput DNA sequencing machine used for whole-genome mapping", "An artificial intelligence model for predicting 3D protein folding structures"], "answer": 0, "exp": "CRISPR-Cas9 acts as 'molecular scissors' allowing targeted addition, removal, or alteration of genetic material in living cells."}, {"section": "Current Affairs & GS", "q": "Q37. Consider the following statements regarding the 'International Big Cat Alliance (IBCA)' launched by India:\n1. It aims to conserve seven major big cats: Tiger, Lion, Leopard, Snow Leopard, Cheetah, Jaguar, and Puma.\n2. Its framework agreement establishes its headquarters and secretariat in India.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. India is the only country naturally hosting five of the seven big cats (all except Jaguar and Puma, which are native to the Americas)."}, {"section": "Current Affairs & GS", "q": "Q38. What is 'INS Vikrant (IAC-1)'?", "options": ["India's first indigenously designed and built aircraft carrier, constructed by Cochin Shipyard Limited", "India's first nuclear-powered attack submarine leased from Russia", "An indigenous amphibious assault dock ship built at Mazagon Dock", "A stealth guided-missile destroyer of the Visakhapatnam class"], "answer": 0, "exp": "Commissioned in 2022, INS Vikrant (IAC-1) is India's first domestically built aircraft carrier (~45,000 tonnes displacement), operating STOBAR (Short Take-Off But Arrested Recovery) aviation."}, {"section": "Current Affairs & GS", "q": "Q39. Consider the following statements regarding 'Article 371D' of the Constitution of India:\n1. It contains special provisions with respect to the State of Andhra Pradesh (and Telangana) regarding equitable opportunities in public employment and education.\n2. It empowers the President to provide for the constitution of an Administrative Tribunal for the State to deal with service disputes.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. Inserted by the 32nd Constitutional Amendment Act, 1973, Article 371D provides special zonal/local reservations in public employment and higher education."}, {"section": "Current Affairs & GS", "q": "Q40. What is 'Loss and Damage Fund' operationalized under the UNFCCC COP process?", "options": ["A dedicated climate finance fund to assist vulnerable developing countries in recovering from unavoidable economic and non-economic impacts of climate change (such as extreme weather and sea-level rise)", "An insurance pool compensating fossil fuel companies for stranded coal assets", "A biodiversity fund dedicated exclusively to reforestation in boreal latitudes", "A trade compensation mechanism for countries affected by carbon border tariffs"], "answer": 0, "exp": "Operationalized at COP28 (with the World Bank hosting it initially), the Loss and Damage Fund provides financial support to climate-vulnerable nations experiencing irreversible climate destruction."}, {"section": "Current Affairs & GS", "q": "Q41. Consider the following statements regarding 'Gaganyaan' mission of ISRO:\n1. It aims to demonstrate human spaceflight capability by launching a crew of 3 members to a Low Earth Orbit of about 400 km for a 3-day mission and bringing them back safely.\n2. The Human-Rated Launch Vehicle Mark-3 (HLVM3) is identified as the launch vehicle for the Gaganyaan mission.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. HLVM3 features a Crew Escape System (CES) to safely pull the Crew Module away in case of any launch anomaly."}, {"section": "Current Affairs & GS", "q": "Q42. What is 'S-400 Triumf' air defence system inducted by the Indian Air Force (named 'Sudarshan Chakra')?", "options": ["A long-range mobile surface-to-air missile (SAM) system capable of engaging aircraft, UAVs, cruise missiles, and ballistic missiles up to 400 km away", "A ship-borne anti-submarine rocket launcher", "An indigenous short-range shoulder-fired man-portable air defence system", "A high-altitude airborne early warning and control (AEW&C) radar aircraft"], "answer": 0, "exp": "Procured from Russia, the S-400 Triumf can track and engage multiple aerial targets simultaneously across layered ranges (40 km, 120 km, 250 km, and 400 km)."}, {"section": "Current Affairs & GS", "q": "Q43. Consider the following statements regarding 'Gram Nyayalayas' in India:\n1. They were established under the Gram Nyayalayas Act, 2008 to provide inexpensive and speedy justice to citizens at their doorstep in rural areas.\n2. A Gram Nyayalaya is presided over by a Nyayadhikari who is appointed by the State Government in consultation with the respective High Court.\n3. Gram Nyayalayas exercise only civil jurisdiction and have no power to try criminal offences.\n\nWhich of the statements given above are correct?", "options": ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"], "answer": 0, "exp": "Statements 1 and 2 are correct. Statement 3 is incorrect because Gram Nyayalayas are mobile courts that exercise BOTH civil and criminal jurisdiction."}, {"section": "Current Affairs & GS", "q": "Q44. What is 'Bio-fortification' in agricultural science?", "options": ["The process of breeding food crops (through conventional selective breeding or modern biotechnology) to increase their nutritional value, such as higher iron, zinc, or vitamin A content", "Spraying synthetic micronutrients onto harvested grains during warehouse storage", "Adding chemical preservatives to processed foods to extend shelf life", "Using genetically modified bacteria to remediate oil spills in coastal waters"], "answer": 0, "exp": "Bio-fortification enhances the micronutrient density of staple crops (e.g., zinc-rich wheat, iron-rich pearl millet, golden rice) during plant growth rather than through post-harvest fortification."}, {"section": "Current Affairs & GS", "q": "Q45. Consider the following statements regarding the 'National Disaster Management Authority (NDMA)' in India:\n1. It is a statutory body established under the Disaster Management Act, 2005.\n2. The Prime Minister of India is the ex-officio Chairperson of the NDMA.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. At the state level, the State Disaster Management Authority (SDMA) is headed ex-officio by the Chief Minister."}, {"section": "Current Affairs & GS", "q": "Q46. What is 'Kessler Syndrome' in space science?", "options": ["A theoretical scenario in which the density of objects in Low Earth Orbit (LEO) becomes high enough that collisions between space debris cause a cascade generating exponentially more debris", "The physiological loss of bone density experienced by astronauts in microgravity", "The disruption of satellite GPS signals caused by solar geomagnetic storms", "The gravitational slingshot effect used by interplanetary probes to gain velocity"], "answer": 0, "exp": "Proposed by NASA scientist Donald Kessler, Kessler Syndrome warns that cascading orbital collisions could render Low Earth Orbit unusable for satellites and human spaceflight for generations."}, {"section": "Current Affairs & GS", "q": "Q47. Consider the following statements regarding 'Article 324' (Election Commission of India):\n1. The superintendence, direction, and control of elections to Parliament, State Legislatures, and the offices of President and Vice-President are vested in the Election Commission.\n2. Elections to Panchayats and Municipalities in the States are also conducted directly by the Election Commission of India under Article 324.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 0, "exp": "Statement 1 is correct. Statement 2 is incorrect because elections to Panchayats and Municipalities are conducted by separate State Election Commissions constituted under Articles 243K and 243ZA."}, {"section": "Current Affairs & GS", "q": "Q48. Which of the following best describes 'Blue Hydrogen' vs. 'Green Hydrogen'?", "options": ["Blue hydrogen is produced from natural gas using steam methane reforming coupled with carbon capture and storage (CCS), whereas green hydrogen is produced via electrolysis of water powered by renewable energy", "Blue hydrogen is extracted from ocean seawater without electricity, whereas green hydrogen is produced from coal gasification", "Blue hydrogen emits no carbon dioxide at any stage, whereas green hydrogen relies on nuclear fission", "Blue hydrogen is used exclusively in aviation, whereas green hydrogen is used only in fertilizers"], "answer": 0, "exp": "Grey hydrogen comes from natural gas without CCS; Blue hydrogen adds Carbon Capture and Storage (CCS); Green hydrogen uses renewable electricity to split water (H2O) into H2 and O2 with zero carbon emissions."}, {"section": "Current Affairs & GS", "q": "Q49. Consider the following statements regarding 'INSV Tarini' and the 'Navika Sagar Parikrama' expeditions of the Indian Navy:\n1. INSV Tarini is an indigenously built sailing vessel inducted into the Indian Navy.\n2. Navika Sagar Parikrama missions involve all-women Indian Navy officer crews circumnavigating the globe via the Great Capes.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. INSV Tarini (built by Aquarius Shipyard, Goa) has spearheaded India's historic all-women global circumnavigation expeditions."}, {"section": "Current Affairs & GS", "q": "Q50. Under the Constitution of India, which of the following is/are part of the 'Basic Structure' doctrine propounded in the Kesavananda Bharati case (1973)?\n1. Supremacy of the Constitution\n2. Judicial Review\n3. Secular character of the Constitution\n4. Federal character of the Constitution\n\nSelect the correct answer using the code given below:", "options": ["1 and 2 only", "1, 3 and 4 only", "2, 3 and 4 only", "1, 2, 3 and 4"], "answer": 3, "exp": "All four\u2014Supremacy of the Constitution, Judicial Review, Secularism, and Federalism\u2014have been affirmed by the Supreme Court as essential features of the Basic Structure of the Constitution."}];
+var timerInterval = null;
+var timeRemaining = 3000;
+var studentName = "";
+var finalScore = 0;
+var aptScore = 0;
+var caScore = 0;
+
+window.startExamNow = function() {
+  var nameEl = document.getElementById("studentName");
+  var errorMsg = document.getElementById("errorMsg");
+  var nameInput = nameEl ? nameEl.value.trim() : "";
+
+  if (!nameInput) {
+    if (errorMsg) errorMsg.classList.remove("hidden");
+    if (nameEl) {
+      nameEl.style.borderColor = "#e02424";
+      nameEl.focus();
+    }
+    alert("Please enter your full name first, then tap Start Test.");
+    return;
+  }
+
+  if (errorMsg) errorMsg.classList.add("hidden");
+  studentName = nameInput;
+  document.getElementById("displayStudentName").textContent = "Candidate: " + studentName;
+
+  var container = document.getElementById("questionsContainer");
+  container.innerHTML = "";
+  for (var i = 0; i < questions.length; i++) {
+    var item = questions[i];
+    var card = document.createElement("div");
+    card.className = "q-card";
+    var badgeClass = item.section === "Aptitude" ? "badge-apt" : "badge-ca";
+    var optionsHTML = "";
+    for (var j = 0; j < item.options.length; j++) {
+      optionsHTML += '<label class="option-label"><input type="radio" name="q_' + i + '" value="' + j + '" /><span>' + item.options[j] + '</span></label>';
+    }
+    card.innerHTML = '<span class="badge ' + badgeClass + '">' + item.section + '</span><div class="q-title">' + item.q + '</div><div>' + optionsHTML + '</div>';
+    container.appendChild(card);
+  }
+
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("examScreen").classList.remove("hidden");
+  window.scrollTo(0, 0);
+
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(function() {
+    timeRemaining--;
+    var mins = Math.floor(timeRemaining / 60);
+    var secs = timeRemaining % 60;
+    document.getElementById("timerDisplay").textContent = (mins < 10 ? "0" : "") + mins + ":" + (secs < 10 ? "0" : "") + secs;
+    if (timeRemaining <= 0) {
+      clearInterval(timerInterval);
+      alert("Time is up! Submitting your exam automatically.");
+      window.submitExamNow();
+    }
+  }, 1000);
+};
+
+window.submitExamNow = function() {
+  if (timerInterval) clearInterval(timerInterval);
+  finalScore = 0;
+  aptScore = 0;
+  caScore = 0;
+  var attempted = 0;
+  var wrong = 0;
+
+  var keysheetContainer = document.getElementById("keysheetContainer");
+  keysheetContainer.innerHTML = "";
+
+  for (var i = 0; i < questions.length; i++) {
+    var item = questions[i];
+    var selected = document.querySelector('input[name="q_' + i + '"]:checked');
+    var userVal = selected ? parseInt(selected.value, 10) : -1;
+    if (userVal !== -1) attempted++;
+
+    var isCorrect = userVal === item.answer;
+    if (isCorrect) {
+      finalScore++;
+      if (item.section === "Aptitude") aptScore++;
+      else caScore++;
+    } else if (userVal !== -1) {
+      wrong++;
+    }
+
+    var userText = userVal === -1 ? "Not Answered" : item.options[userVal];
+    var correctText = item.options[item.answer];
+
+    var reviewDiv = document.createElement("div");
+    reviewDiv.className = "review-item";
+    reviewDiv.innerHTML =
+      '<div style="font-weight: 600; margin-bottom: 6px; white-space: pre-line;">' + item.q + '</div>' +
+      '<div>Your Answer: <span class="' + (isCorrect ? 'correct-ans' : 'wrong-ans') + '">' + userText + '</span></div>' +
+      '<div>Correct Answer: <span class="correct-ans">' + correctText + '</span></div>' +
+      '<div class="explanation"><strong>Explanation:</strong> ' + item.exp + '</div>';
+    keysheetContainer.appendChild(reviewDiv);
+  }
+
+  var percentage = ((finalScore / questions.length) * 100).toFixed(1);
+  var unanswered = questions.length - attempted;
+
+  document.getElementById("scoreSummary").innerHTML =
+    '<p style="color:#111827; margin-bottom:6px; font-size:1.1rem;"><strong>Candidate:</strong> ' + studentName + '</p>' +
+    '<p style="color:#111827; margin-bottom:10px; font-size:1.15rem;"><strong>Total Score:</strong> ' + finalScore + ' / ' + questions.length + ' (' + percentage + '%)</p>' +
+    '<div class="score-grid">' +
+      '<div class="stat-card"><strong>Aptitude Score:</strong><br>' + aptScore + ' / 25</div>' +
+      '<div class="stat-card"><strong>Current Affairs &amp; GS:</strong><br>' + caScore + ' / 25</div>' +
+      '<div class="stat-card"><strong>Attempt Breakdown:</strong><br>Correct: ' + finalScore + ' | Wrong: ' + wrong + ' | Unanswered: ' + unanswered + '</div>' +
+    '</div>';
+
+  document.getElementById("examScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+  window.scrollTo(0, 0);
+};
+
+window.shareWhatsAppNow = function() {
+  var text = "*Day 16 Mock Test Result*\nCandidate: " + studentName + "\nTotal Score: " + finalScore + " / " + questions.length + "\nAptitude: " + aptScore + "/25 | Current Affairs & GS: " + caScore + "/25";
+  window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(text), "_blank");
+};
+</script>
+
+</body>
+</html>
