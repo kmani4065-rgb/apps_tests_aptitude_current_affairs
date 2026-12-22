@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 17 - Simple &amp; Compound Interest (Day 2) + Current Affairs &amp; GS Mock Test</title>
+  <style>
+    :root {
+      --primary: #1a56db;
+      --primary-dark: #1e429f;
+      --success: #0e9f6e;
+      --danger: #e02424;
+      --whatsapp: #25D366;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --badge-apt: #e0e7ff;
+      --badge-apt-text: #1e40af;
+      --badge-ca: #dcfce7;
+      --badge-ca-text: #166534;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 16px;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      padding: 24px;
+    }
+    h1 { font-size: 1.55rem; color: var(--primary-dark); margin-bottom: 8px; }
+    h2 { font-size: 1.25rem; margin-bottom: 12px; color: var(--text); }
+    p { margin-bottom: 12px; color: var(--muted); }
+    .hidden { display: none !important; }
+    .input-group { margin: 16px 0; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      margin: 6px 6px 6px 0;
+      touch-action: manipulation;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-whatsapp { background: var(--whatsapp); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    .exam-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--bg);
+      position: sticky;
+      top: 0;
+      background: var(--card);
+      z-index: 10;
+    }
+    .timer {
+      font-weight: 700;
+      color: var(--danger);
+      background: #fee2e2;
+      padding: 6px 14px;
+      border-radius: 6px;
+    }
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 18px;
+      background: #fff;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .badge-apt { background: var(--badge-apt); color: var(--badge-apt-text); }
+    .badge-ca { background: var(--badge-ca); color: var(--badge-ca-text); }
+    .q-title { font-weight: 600; margin-bottom: 14px; color: var(--text); white-space: pre-line; }
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .option-label input { margin-right: 10px; margin-top: 4px; transform: scale(1.15); }
+    .score-box {
+      background: #eff6ff;
+      border-left: 5px solid var(--primary);
+      padding: 18px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .stat-card {
+      background: #fff;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #dbeafe;
+    }
+    .review-item {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+      page-break-inside: avoid;
+    }
+    .correct-ans { color: var(--success); font-weight: 600; }
+    .wrong-ans { color: var(--danger); font-weight: 600; }
+    .explanation {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border-left: 3px solid #64748b;
+      font-size: 0.92rem;
+      color: #334155;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { box-shadow: none; max-width: 100%; padding: 10px; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div id="startScreen">
+    <h1>Day 17: UPSC &amp; Group 1/2 Standard Mock Test</h1>
+    <p><strong>Syllabus:</strong> Simple &amp; Compound Interest (Day 2 of 3) + Current Affairs &amp; GS (Polity, Economy, Environment, Science &amp; Tech)</p>
+    <ul style="margin-left: 20px; margin-bottom: 16px; color: #374151;">
+      <li>Total Questions: <strong id="totalQCount">50</strong> (25 Quantitative Aptitude + 25 Current Affairs &amp; GS)</li>
+      <li>Duration: <strong>50 Minutes</strong></li>
+      <li>Marking Scheme: <strong>+1 mark</strong> for each correct answer (No negative marking).</li>
+    </ul>
+
+    <div class="input-group">
+      <label for="studentName">Enter Candidate Full Name *</label>
+      <input type="text" id="studentName" placeholder="e.g., Manikanta" />
+    </div>
+
+    <button type="button" id="startBtn" class="btn btn-primary" onclick="window.startExamNow()">Start Test</button>
+    <p id="errorMsg" style="color: #e02424; font-weight: 600; font-size: 0.95rem; margin-top: 10px;" class="hidden">Please enter your full name in the box above to start the exam.</p>
+  </div>
+
+  <div id="examScreen" class="hidden">
+    <div class="exam-header">
+      <div>
+        <strong id="displayStudentName">Candidate</strong>
+        <div style="font-size: 0.85rem; color: var(--muted);">Day 17 Mock Module (50 Questions)</div>
+      </div>
+      <div class="timer" id="timerDisplay">50:00</div>
+    </div>
+
+    <div id="questionsContainer"></div>
+
+    <button type="button" id="submitBtn" class="btn btn-success" onclick="window.submitExamNow()">Submit Exam</button>
+  </div>
+
+  <div id="resultScreen" class="hidden">
+    <h1>Day 17 Exam Result &amp; Detailed Keysheet</h1>
+    <div class="score-box" id="scoreSummary"></div>
+
+    <div class="no-print" style="margin-bottom: 20px;">
+      <button type="button" class="btn btn-primary" onclick="window.print()">Download / Save Keysheet PDF</button>
+      <button type="button" class="btn btn-whatsapp" onclick="window.shareWhatsAppNow()">Send Marks on WhatsApp</button>
+      <button type="button" class="btn btn-outline" onclick="window.location.reload()">Retake Test</button>
+    </div>
+
+    <h2>Detailed Answer Keysheet &amp; Explanations</h2>
+    <div id="keysheetContainer"></div>
+  </div>
+</div>
+
+<script>
+var questions = [{"section": "Aptitude", "q": "Q1. The difference between compound interest (compounded annually) and simple interest on a certain sum of money for 3 years at 10% per annum is Rs. 93. What is the sum?", "options": ["Rs. 2,500", "Rs. 3,000", "Rs. 3,100", "Rs. 3,200"], "answer": 1, "exp": "For 3 years, CI - SI = P * (R/100)^2 * (3 + R/100) = P * (0.01) * (3.1) = 0.031P. So 0.031P = 93 => P = 93 / 0.031 = Rs. 3,000."}, {"section": "Aptitude", "q": "Q2. What annual payment will discharge a debt of Rs. 6,450 due in 4 years at 5% per annum simple interest?", "options": ["Rs. 1,400", "Rs. 1,500", "Rs. 1,600", "Rs. 1,612.50"], "answer": 1, "exp": "Let each annual installment be x. Total paid = x + (x + 0.05x) + (x + 0.10x) + (x + 0.15x) = 4.30x. Setting 4.30x = 6,450 gives x = Rs. 1,500."}, {"section": "Aptitude", "q": "Q3. A sum of Rs. 21,000 is borrowed at 10% per annum compound interest and is to be paid back in two equal annual installments. What is the value of each installment?", "options": ["Rs. 11,550", "Rs. 12,000", "Rs. 12,100", "Rs. 12,600"], "answer": 2, "exp": "P = x / 1.1 + x / (1.1)^2 = x * (110 + 100) / 121 = 210x / 121. Setting 210x / 121 = 21,000 gives x = 100 * 121 = Rs. 12,100."}, {"section": "Aptitude", "q": "Q4. The difference between CI and SI on a certain sum for 3 years at 5% per annum is Rs. 122. Find the principal sum.", "options": ["Rs. 12,000", "Rs. 15,000", "Rs. 16,000", "Rs. 18,000"], "answer": 2, "exp": "CI - SI = P * (5/100)^2 * (3 + 5/100) = P * (1/400) * (61/20) = 61P / 8,000 = 122 => P = 2 * 8,000 = Rs. 16,000."}, {"section": "Aptitude", "q": "Q5. What is the compound interest on Rs. 15,000 for 2 years 4 months at 10% per annum compounded annually?", "options": ["Rs. 3,655", "Rs. 3,755", "Rs. 3,855", "Rs. 3,915"], "answer": 1, "exp": "4 months = 1/3 year. Amount = 15,000 * (1.1)^2 * (1 + (1/3)*0.10) = 15,000 * 1.21 * (31/30) = 500 * 1.21 * 31 = 605 * 31 = Rs. 18,755. CI = 18,755 - 15,000 = Rs. 3,755."}, {"section": "Aptitude", "q": "Q6. The ratio of (CI - SI) for 3 years to (CI - SI) for 2 years on the same principal and at the same annual rate of interest is 25 : 8. What is the rate of interest per annum?", "options": ["10%", "12.5%", "15%", "16%"], "answer": 1, "exp": "Ratio = (3 + R/100) / 1 = 25 / 8 = 3.125 => R/100 = 0.125 => R = 12.5% per annum."}, {"section": "Aptitude", "q": "Q7. A father divides Rs. 25,220 between his two sons aged 15 years and 17 years so that both receive equal amounts when they turn 20, at 5% per annum compound interest. What is the elder son's present share?", "options": ["Rs. 12,000", "Rs. 12,610", "Rs. 13,220", "Rs. 13,230"], "answer": 2, "exp": "Elder son invests for 3 years and younger for 5 years. Ratio of elder to younger = (1.05)^2 : 1 = 441 : 400. Elder share = (441 / 841) * 25,220 = Rs. 13,220.47 (closest exact option: Rs. 13,220)."}, {"section": "Aptitude", "q": "Q8. A sum of Rs. 3,310 is borrowed at 10% per annum compound interest and repaid in three equal annual installments. Find the amount of each installment.", "options": ["Rs. 1,210", "Rs. 1,300", "Rs. 1,331", "Rs. 1,464"], "answer": 2, "exp": "P = x * (1/1.1 + 1/1.21 + 1/1.331) = x * (121 + 110 + 100) / 133.1 = 331x / 133.1. Setting 331x / 133.1 = 3,310 gives x = Rs. 1,331."}, {"section": "Aptitude", "q": "Q9. On a certain sum of money, the simple interest for 2 years is Rs. 600 and the compound interest (compounded annually) for the same period and rate is Rs. 624. What is the principal sum?", "options": ["Rs. 3,250", "Rs. 3,500", "Rs. 3,750", "Rs. 4,000"], "answer": 2, "exp": "1-year SI = Rs. 300. Extra interest in year 2 = 624 - 600 = Rs. 24. Rate R = (24 / 300) * 100 = 8%. Principal P = (300 * 100) / 8 = Rs. 3,750."}, {"section": "Aptitude", "q": "Q10. A sum of money invested at compound interest amounts to Rs. 4,840 in 2 years and Rs. 5,324 in 3 years. Find the principal sum.", "options": ["Rs. 3,800", "Rs. 4,000", "Rs. 4,200", "Rs. 4,400"], "answer": 1, "exp": "Annual growth factor = 5,324 / 4,840 = 1.1 (i.e., 10% p.a.). Principal = 4,840 / (1.1)^2 = 4,840 / 1.21 = Rs. 4,000."}, {"section": "Aptitude", "q": "Q11. A sum of Rs. 2,600 is lent in two parts on simple interest: the first part at 10% p.a. for 5 years and the second part at 9% p.a. for 6 years. If both parts yield equal simple interest, what is the first part?", "options": ["Rs. 1,250", "Rs. 1,300", "Rs. 1,350", "Rs. 1,400"], "answer": 2, "exp": "50% of P1 = 54% of P2 => P1 : P2 = 54 : 50 = 27 : 25. First part P1 = (27 / 52) * 2,600 = 27 * 50 = Rs. 1,350."}, {"section": "Aptitude", "q": "Q12. What annual installment will discharge a debt of Rs. 10,920 due in 3 years at 12% per annum simple interest?", "options": ["Rs. 3,000", "Rs. 3,150", "Rs. 3,250", "Rs. 3,400"], "answer": 2, "exp": "Total amount paid = x + 1.12x + 1.24x = 3.36x. Setting 3.36x = 10,920 gives x = 10,920 / 3.36 = Rs. 3,250."}, {"section": "Aptitude", "q": "Q13. The compound interest on a sum of money for the 2nd year is Rs. 660 and for the 3rd year is Rs. 726 (compounded annually). What is the principal sum?", "options": ["Rs. 5,500", "Rs. 6,000", "Rs. 6,200", "Rs. 6,600"], "answer": 1, "exp": "Rate R = ((726 - 660) / 660) * 100 = 10%. Year-1 interest = 660 / 1.1 = Rs. 600. Since 10% of P = 600, P = Rs. 6,000."}, {"section": "Aptitude", "q": "Q14. Find the compound interest on Rs. 8,000 for 1 year 6 months at 10% per annum compounded annually.", "options": ["Rs. 1,200", "Rs. 1,220", "Rs. 1,240", "Rs. 1,261"], "answer": 2, "exp": "Amount = 8,000 * 1.10 * 1.05 = 8,800 * 1.05 = Rs. 9,240. Compound Interest = 9,240 - 8,000 = Rs. 1,240."}, {"section": "Aptitude", "q": "Q15. A sum of Rs. 1,550 is lent in two parts at simple interest: one at 8% per annum and the other at 6% per annum. If the total annual interest received is Rs. 106, how much was lent at 8%?", "options": ["Rs. 600", "Rs. 650", "Rs. 700", "Rs. 900"], "answer": 1, "exp": "If all Rs. 1,550 were at 6%, interest would be Rs. 93. Extra interest = 106 - 93 = Rs. 13 from the extra 2% rate. Amount at 8% = 13 / 0.02 = Rs. 650."}, {"section": "Aptitude", "q": "Q16. The rate of simple interest on a sum is 6% p.a. for the first 2 years, 9% p.a. for the next 3 years, and 14% p.a. for the period beyond 5 years. If the total interest for 9 years is Rs. 11,400, what is the sum?", "options": ["Rs. 11,000", "Rs. 11,500", "Rs. 12,000", "Rs. 12,500"], "answer": 2, "exp": "Total interest percentage = (6 * 2) + (9 * 3) + (14 * 4) = 12% + 27% + 56% = 95%. Since 95% of P = 11,400, P = 11,400 / 0.95 = Rs. 12,000."}, {"section": "Aptitude", "q": "Q17. If the difference between CI (compounded annually) and SI on a sum for 3 years at 20% per annum is Rs. 1,280, what is the principal sum?", "options": ["Rs. 8,000", "Rs. 9,600", "Rs. 10,000", "Rs. 12,000"], "answer": 2, "exp": "CI - SI = P * (0.2)^2 * (3 + 0.2) = P * 0.04 * 3.2 = 0.128P. Setting 0.128P = 1,280 gives P = Rs. 10,000."}, {"section": "Aptitude", "q": "Q18. A mobile phone is priced at Rs. 15,000 cash, or Rs. 3,500 down payment followed by 3 equal monthly installments of Rs. 4,000 each. What is the approximate rate of simple interest per annum?", "options": ["24.00%", "26.67%", "28.50%", "30.00%"], "answer": 1, "exp": "Balance financed = 15,000 - 3,500 = Rs. 11,500. Total paid in installments = Rs. 12,000; interest = Rs. 500. Sum of monthly principals = 11,500 + 7,500 + 3,500 = Rs. 22,500 for 1 month. R = (500 * 100 * 12) / 22,500 = 26.67%."}, {"section": "Aptitude", "q": "Q19. A sum of money triples itself in 5 years at compound interest (compounded annually). In how many years will it become 27 times itself at the same rate?", "options": ["10 years", "12 years", "15 years", "20 years"], "answer": 2, "exp": "Since 27 = 3^3 and each factor of 3 takes 5 years under compound interest, total time = 3 * 5 = 15 years."}, {"section": "Aptitude", "q": "Q20. What is the difference between compound interest compounded half-yearly and compound interest compounded annually on Rs. 20,000 for 1 year at 10% per annum?", "options": ["Rs. 40", "Rs. 50", "Rs. 60", "Rs. 100"], "answer": 1, "exp": "Annual CI = 10% of 20,000 = Rs. 2,000. Half-yearly effective rate = 5 + 5 + (5*5)/100 = 10.25%. Difference = 0.25% of 20,000 = Rs. 50."}, {"section": "Aptitude", "q": "Q21. A sum becomes Rs. 6,000 in 4 years and Rs. 9,000 in 8 years at compound interest (compounded annually). What is the original principal?", "options": ["Rs. 3,600", "Rs. 4,000", "Rs. 4,200", "Rs. 4,500"], "answer": 1, "exp": "4-year growth factor = 9,000 / 6,000 = 1.5. Thus P = 6,000 / 1.5 = Rs. 4,000."}, {"section": "Aptitude", "q": "Q22. The simple interest on a sum of money is 4/9 of the principal. If the number of years equals the annual rate percent, find the rate percent per annum.", "options": ["5 (1/3)%", "6%", "6 (2/3)%", "7 (1/2)%"], "answer": 2, "exp": "R^2 / 100 = 4 / 9 => R / 10 = 2 / 3 => R = 20 / 3 = 6 (2/3)%."}, {"section": "Aptitude", "q": "Q23. At what rate percent per annum compound interest will Rs. 1,600 amount to Rs. 1,852.20 in 1 year 6 months when compounded half-yearly?", "options": ["8%", "10%", "12%", "15%"], "answer": 1, "exp": "3 half-years: A / P = 1,852.20 / 1,600 = 9,261 / 8,000 = (21 / 20)^3. Half-yearly rate = 1/20 = 5%, so annual rate = 10%."}, {"section": "Aptitude", "q": "Q24. A sum of Rs. 12,000 deposited at compound interest doubles after 5 years. What will it amount to after 20 years?", "options": ["Rs. 96,000", "Rs. 1,44,000", "Rs. 1,80,000", "Rs. 1,92,000"], "answer": 3, "exp": "20 years = four 5-year doubling periods. Amount = 12,000 * 2^4 = 12,000 * 16 = Rs. 1,92,000."}, {"section": "Aptitude", "q": "Q25. Simple interest on a sum for 2 years at 10% p.a. is Rs. 800. If the same sum is invested at 10% p.a. compound interest for 2 years (compounded annually), how much extra interest is earned?", "options": ["Rs. 20", "Rs. 30", "Rs. 40", "Rs. 80"], "answer": 2, "exp": "1-year SI = Rs. 400. Extra interest under CI in year 2 = 10% of Rs. 400 = Rs. 40."}, {"section": "Current Affairs & GS", "q": "Q26. Consider the following statements regarding the 'Sixteenth Finance Commission' of India:\n1. It is constituted under Article 280 of the Constitution of India with Dr. Arvind Panagariya as its Chairman.\n2. Its recommendations cover the five-year award period beginning April 1, 2026.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. Constituted under Article 280 under Chairman Dr. Arvind Panagariya, the 16th Finance Commission covers the five-year period from April 1, 2026 to March 31, 2031."}, {"section": "Current Affairs & GS", "q": "Q27. With reference to the 'Terms of Reference' of the Sixteenth Finance Commission, it was specifically asked to review the present arrangements on financing Disaster Management initiatives under which statute?", "options": ["Environment (Protection) Act, 1986", "Disaster Management Act, 2005", "National Green Tribunal Act, 2010", "Fiscal Responsibility and Budget Management Act, 2003"], "answer": 1, "exp": "The 16th Finance Commission's Terms of Reference direct it to review financing arrangements for Disaster Management initiatives with reference to funds constituted under the Disaster Management Act, 2005."}, {"section": "Current Affairs & GS", "q": "Q28. Under Article 281 of the Constitution of India, what is the constitutional procedure regarding the report submitted by the Finance Commission?", "options": ["The President causes every recommendation made by the Commission together with an explanatory memorandum on the action taken to be laid before each House of Parliament", "The report becomes binding law automatically upon submission to the Prime Minister", "The report must be ratified by at least half of the State Legislatures before implementation", "The report is laid exclusively before the Lok Sabha as a Money Bill"], "answer": 0, "exp": "Article 281 mandates that the President lay every recommendation of the Finance Commission along with an explanatory memorandum of action taken before both Houses of Parliament."}, {"section": "Current Affairs & GS", "q": "Q29. Consider the following statements regarding the 'National Critical Mineral Mission (NCMM)':\n1. It aims to build a resilient domestic and global supply chain for critical minerals essential for clean energy, electronics, and defence.\n2. It covers exploration, mining, beneficiation, processing, and recovery from end-of-life products.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. NCMM integrates domestic exploration, overseas asset acquisition, beneficiation/processing parks, and urban mining/recycling of critical minerals."}, {"section": "Current Affairs & GS", "q": "Q30. Under the Mines and Minerals (Development and Regulation) Amendment Act, 2023, which of the following minerals was removed from the list of Atomic Minerals to enable private sector auctioning?", "options": ["Uranium", "Thorium", "Lithium", "Plutonium"], "answer": 2, "exp": "The MMDR Amendment Act, 2023 removed six minerals\u2014including lithium, beryllium, niobium, titanium, tantalum, and zirconium\u2014from the Atomic Minerals list to unlock private exploration and auctioning."}, {"section": "Current Affairs & GS", "q": "Q31. With reference to the 'Anusandhan National Research Foundation (ANRF)', consider the following statements:\n1. It was established under the Anusandhan National Research Foundation Act, 2023, subsuming the Science and Engineering Research Board (SERB).\n2. The Prime Minister of India serves as the ex-officio President of the ANRF Governing Board.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. ANRF seeds and scales R&D across universities, colleges, and industry, with the Prime Minister as ex-officio President of its Governing Board."}, {"section": "Current Affairs & GS", "q": "Q32. Consider the following statements regarding the 'IndiaAI Mission':\n1. It seeks to expand sovereign high-end GPU compute capacity through public-private partnerships.\n2. It includes building indigenous foundational models trained on Indian datasets and establishing the IndiaAI Safety Institute.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. The mission spans seven pillars including compute capacity, innovation centre, datasets platform, application development, future skills, startup financing, and safe & trusted AI."}, {"section": "Current Affairs & GS", "q": "Q33. What is the primary objective of the 'BioE3 (Biotechnology for Economy, Environment and Employment)' Policy?", "options": ["Promoting high-performance biomanufacturing across thematic sectors such as bio-based chemicals, smart proteins, precision biotherapeutics, and climate-resilient agriculture", "Replacing all conventional steel mills with bamboo construction by 2030", "Regulating clinical trials of veterinary vaccines exclusively under state governments", "Banning fermentation-based enzymes in industrial manufacturing"], "answer": 0, "exp": "BioE3 fosters regenerative, low-carbon biomanufacturing through Biofoundries and Bio-AI hubs spanning chemicals, enzymes, functional foods, biotherapeutics, and carbon capture."}, {"section": "Current Affairs & GS", "q": "Q34. Consider the following statements regarding the 'National Quantum Mission (NQM)':\n1. It is implemented by the Department of Science and Technology (DST) for the period 2023\u201324 to 2030\u201331.\n2. It focuses on four Thematic Hubs: Quantum Computing, Quantum Communication, Quantum Sensing & Metrology, and Quantum Materials & Devices.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. NQM targets intermediate-scale quantum computers (50\u20131,000 physical qubits) and secure satellite/fiber quantum communication links."}, {"section": "Current Affairs & GS", "q": "Q35. What is 'Digital Public Infrastructure (DPI)' in India's governance framework?", "options": ["Interoperable, open-protocol population-scale digital building blocks across digital identity (Aadhaar), fast payments (UPI), and consent-based data sharing (Account Aggregator/DigiLocker)", "A single proprietary government cloud closed to private fintech developers", "A satellite internet constellation operated solely by defense forces", "A hardware subsidy program for imported personal computers"], "answer": 0, "exp": "DPI combines open APIs, interoperability, and public-private innovation across identity, payments, and verifiable data exchange layers."}, {"section": "Current Affairs & GS", "q": "Q36. With reference to the 'Digital Personal Data Protection (DPDP) Act, 2023', consider the following statements:\n1. It applies to the processing of digital personal data within India, whether collected online or digitized after offline collection.\n2. It establishes the Data Protection Board of India as an adjudicatory body to address personal data breaches and impose monetary penalties.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. It also applies extraterritorially when processing outside India relates to offering goods or services to Data Principals in India."}, {"section": "Current Affairs & GS", "q": "Q37. Under the 'Bharatiya Nyaya Sanhita (BNS), 2023' (which replaced the Indian Penal Code, 1860), which punishment was introduced for the first time as a formal sentencing category for select petty offences?", "options": ["Community service", "Solitary exile", "Confiscation of voting rights", "Mandatory overseas deportation"], "answer": 0, "exp": "Section 4 of BNS, 2023 introduced community service as a formal punishment option for minor offences such as petty theft, public intoxication, and defamation."}, {"section": "Current Affairs & GS", "q": "Q38. Under the 'Bharatiya Sakshya Adhiniyam (BSA), 2023' (which replaced the Indian Evidence Act, 1872), how are electronic and digital records classified?", "options": ["They are treated as primary documentary evidence on par with paper documents, subject to statutory admissibility requirements", "They are inadmissible in criminal trials", "They are admissible only if printed on stamp paper", "They are admissible solely in civil property disputes"], "answer": 0, "exp": "BSA, 2023 expands the definition of 'document' and 'evidence' to include electronic and digital records as primary evidence when stored properly."}, {"section": "Current Affairs & GS", "q": "Q39. Consider the following statements regarding the 'PM Surya Ghar: Muft Bijli Yojana':\n1. It provides central financial assistance (subsidy) for residential rooftop solar installations and targets up to 300 units of free electricity per month for beneficiary households.\n2. It targets rooftop solar adoption across 1 crore households nationwide.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. The scheme offers direct bank subsidies (up to Rs. 78,000 for 3 kW and above systems) alongside collateral-free loans."}, {"section": "Current Affairs & GS", "q": "Q40. What is the core aim of the 'PM-JANMAN' (Pradhan Mantri Janjati Adivasi Nyaya Maha Abhiyan) initiative?", "options": ["Saturation of basic facilities\u2014safe housing, clean water, roads, electricity, telecom, health, and education\u2014for 75 Particularly Vulnerable Tribal Groups (PVTGs)", "Providing export credit guarantees exclusively to metropolitan IT parks", "Funding deep-sea polymetallic nodule mining vessels", "Subsidizing aviation fuel for regional charter airlines"], "answer": 0, "exp": "PM-JANMAN coordinates 11 critical interventions across 9 ministries specifically targeting the 75 identified PVTGs."}, {"section": "Current Affairs & GS", "q": "Q41. Consider the following statements regarding the 'Carbon Credit Trading Scheme (CCTS)' of India:\n1. It operates under the statutory framework of the Energy Conservation Act, 2001 (as amended in 2022).\n2. The Bureau of Energy Efficiency (BEE) acts as the Administrator for the Indian Carbon Market.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. CCTS covers both compliance mechanisms for obligated energy-intensive sectors and voluntary offset mechanisms."}, {"section": "Current Affairs & GS", "q": "Q42. What does the 'Kunming-Montreal Global Biodiversity Framework's 30x30 target' call for by the year 2030?", "options": ["Effective conservation and management of at least 30% of the world's terrestrial, inland water, coastal, and marine areas", "Generating 30% of global electricity from nuclear fusion reactors", "Reducing global maritime container traffic by 30%", "Converting 30% of deserts into commercial timber plantations"], "answer": 0, "exp": "Target 3 ('30x30') of the Kunming-Montreal GBF commits parties to conserve at least 30% of land, inland waters, and oceans equitably by 2030."}, {"section": "Current Affairs & GS", "q": "Q43. Which of the following correctly describes the European Union's 'Carbon Border Adjustment Mechanism (CBAM)'?", "options": ["A border carbon pricing mechanism applied to imports of carbon-intensive goods (such as steel, aluminium, cement, fertilizers, electricity, and hydrogen) to prevent carbon leakage", "A direct grant paid by the EU to coal-fired power plants outside Europe", "A ban on agricultural exports between EU member states", "A maritime passenger visa fee at European cruise ports"], "answer": 0, "exp": "CBAM aligns the carbon cost of covered imports with the carbon price paid by domestic producers under the EU Emissions Trading System (ETS)."}, {"section": "Current Affairs & GS", "q": "Q44. In the context of Indian Space Programme, what did ISRO's 'SpaDeX' (Space Docking Experiment) mission demonstrate?", "options": ["Rendezvous, docking, undocking, and electrical power transfer between two small spacecraft (Chaser and Target) in Low Earth Orbit", "Sample return from the surface of Mars", "Crewed lunar landing at Shackleton Crater", "Nuclear thermal propulsion in geostationary transfer orbit"], "answer": 0, "exp": "SpaDeX validated indigenous orbital rendezvous and docking technology essential for future lunar sample-return missions and the Bharatiya Antariksh Station."}, {"section": "Current Affairs & GS", "q": "Q45. Consider the following statements regarding 'NavIC' (Navigation with Indian Constellation):\n1. It is an independent regional navigation satellite system developed by ISRO covering India and a region extending 1,500 km beyond its borders.\n2. It provides both Standard Positioning Service (SPS) for civilian users and Restricted Service (RS) for authorized users.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. Second-generation NavIC (NVS) satellites also add the civilian L1 band to improve compatibility with smartphones and wearables."}, {"section": "Current Affairs & GS", "q": "Q46. With reference to the 'Reserve Bank of India's Standing Deposit Facility (SDF)', consider the following statements:\n1. It allows eligible banks to park overnight excess liquidity with the RBI without requiring government securities as collateral.\n2. It serves as the floor of the Liquidity Adjustment Facility (LAF) corridor.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. Introduced in 2022, SDF acts as the uncollateralized floor of the LAF corridor, while the Marginal Standing Facility (MSF) acts as the ceiling."}, {"section": "Current Affairs & GS", "q": "Q47. In macroeconomics and public finance, what is meant by 'Primary Deficit'?", "options": ["Fiscal deficit minus interest payments on previous borrowings", "Revenue expenditure minus revenue receipts", "Total capital expenditure minus disinvestment receipts", "Current account deficit minus net foreign direct investment"], "answer": 0, "exp": "Primary Deficit = Fiscal Deficit - Interest Payments. It reflects borrowing needed to meet current-year expenses excluding legacy debt-servicing obligations."}, {"section": "Current Affairs & GS", "q": "Q48. Which of the following Fundamental Rights under the Constitution of India are available exclusively to Indian citizens and NOT to foreigners?", "options": ["Articles 15, 16, 19, 29 and 30", "Articles 14, 20, 21, 21A and 22", "Articles 23, 24, 25 and 28", "Articles 14, 19, 21 and 32"], "answer": 0, "exp": "Articles 15, 16, 19, 29, and 30 apply exclusively to citizens of India, whereas rights such as Articles 14, 20, 21, 21A, 22, 23, 24, and 25\u201328 extend to both citizens and foreigners (except enemy aliens where restricted)."}, {"section": "Current Affairs & GS", "q": "Q49. Consider the following statements regarding a 'Joint Sitting of Parliament' under Article 108 of the Constitution of India:\n1. It can be summoned by the President to resolve a deadlock on an ordinary bill, but NOT on a Money Bill or a Constitutional Amendment Bill.\n2. The Speaker of the Lok Sabha presides over a joint sitting, and in the Speaker's absence, the Deputy Speaker of the Lok Sabha presides.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. If both Speaker and Deputy Speaker of Lok Sabha are absent, the Deputy Chairman of Rajya Sabha presides (never the Chairman of Rajya Sabha)."}, {"section": "Current Affairs & GS", "q": "Q50. Under the 'Tenth Schedule' (Anti-Defection Law) of the Constitution of India, who is the deciding authority on questions of disqualification of a member of a House on the ground of defection?", "options": ["The Presiding Officer of the House (Speaker in Lok Sabha/Assembly; Chairman in Rajya Sabha/Council), subject to judicial review", "The President of India on the advice of the Election Commission", "The Attorney General of India", "The Supreme Court acting as a court of first instance"], "answer": 0, "exp": "Paragraph 6 of the Tenth Schedule vests deciding authority in the Presiding Officer of the concerned House, and Kihoto Hollohan (1992) held that the decision is subject to judicial review."}];
+var timerInterval = null;
+var timeRemaining = 3000;
+var studentName = "";
+var finalScore = 0;
+var aptScore = 0;
+var caScore = 0;
+
+window.startExamNow = function() {
+  var nameEl = document.getElementById("studentName");
+  var errorMsg = document.getElementById("errorMsg");
+  var nameInput = nameEl ? nameEl.value.trim() : "";
+
+  if (!nameInput) {
+    if (errorMsg) errorMsg.classList.remove("hidden");
+    if (nameEl) {
+      nameEl.style.borderColor = "#e02424";
+      nameEl.focus();
+    }
+    alert("Please enter your full name first, then tap Start Test.");
+    return;
+  }
+
+  if (errorMsg) errorMsg.classList.add("hidden");
+  studentName = nameInput;
+  document.getElementById("displayStudentName").textContent = "Candidate: " + studentName;
+
+  var container = document.getElementById("questionsContainer");
+  container.innerHTML = "";
+  for (var i = 0; i < questions.length; i++) {
+    var item = questions[i];
+    var card = document.createElement("div");
+    card.className = "q-card";
+    var badgeClass = item.section === "Aptitude" ? "badge-apt" : "badge-ca";
+    var optionsHTML = "";
+    for (var j = 0; j < item.options.length; j++) {
+      optionsHTML += '<label class="option-label"><input type="radio" name="q_' + i + '" value="' + j + '" /><span>' + item.options[j] + '</span></label>';
+    }
+    card.innerHTML = '<span class="badge ' + badgeClass + '">' + item.section + '</span><div class="q-title">' + item.q + '</div><div>' + optionsHTML + '</div>';
+    container.appendChild(card);
+  }
+
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("examScreen").classList.remove("hidden");
+  window.scrollTo(0, 0);
+
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(function() {
+    timeRemaining--;
+    var mins = Math.floor(timeRemaining / 60);
+    var secs = timeRemaining % 60;
+    document.getElementById("timerDisplay").textContent = (mins < 10 ? "0" : "") + mins + ":" + (secs < 10 ? "0" : "") + secs;
+    if (timeRemaining <= 0) {
+      clearInterval(timerInterval);
+      alert("Time is up! Submitting your exam automatically.");
+      window.submitExamNow();
+    }
+  }, 1000);
+};
+
+window.submitExamNow = function() {
+  if (timerInterval) clearInterval(timerInterval);
+  finalScore = 0;
+  aptScore = 0;
+  caScore = 0;
+  var attempted = 0;
+  var wrong = 0;
+
+  var keysheetContainer = document.getElementById("keysheetContainer");
+  keysheetContainer.innerHTML = "";
+
+  for (var i = 0; i < questions.length; i++) {
+    var item = questions[i];
+    var selected = document.querySelector('input[name="q_' + i + '"]:checked');
+    var userVal = selected ? parseInt(selected.value, 10) : -1;
+    if (userVal !== -1) attempted++;
+
+    var isCorrect = userVal === item.answer;
+    if (isCorrect) {
+      finalScore++;
+      if (item.section === "Aptitude") aptScore++;
+      else caScore++;
+    } else if (userVal !== -1) {
+      wrong++;
+    }
+
+    var userText = userVal === -1 ? "Not Answered" : item.options[userVal];
+    var correctText = item.options[item.answer];
+
+    var reviewDiv = document.createElement("div");
+    reviewDiv.className = "review-item";
+    reviewDiv.innerHTML =
+      '<div style="font-weight: 600; margin-bottom: 6px; white-space: pre-line;">' + item.q + '</div>' +
+      '<div>Your Answer: <span class="' + (isCorrect ? 'correct-ans' : 'wrong-ans') + '">' + userText + '</span></div>' +
+      '<div>Correct Answer: <span class="correct-ans">' + correctText + '</span></div>' +
+      '<div class="explanation"><strong>Explanation:</strong> ' + item.exp + '</div>';
+    keysheetContainer.appendChild(reviewDiv);
+  }
+
+  var percentage = ((finalScore / questions.length) * 100).toFixed(1);
+  var unanswered = questions.length - attempted;
+
+  document.getElementById("scoreSummary").innerHTML =
+    '<p style="color:#111827; margin-bottom:6px; font-size:1.1rem;"><strong>Candidate:</strong> ' + studentName + '</p>' +
+    '<p style="color:#111827; margin-bottom:10px; font-size:1.15rem;"><strong>Total Score:</strong> ' + finalScore + ' / ' + questions.length + ' (' + percentage + '%)</p>' +
+    '<div class="score-grid">' +
+      '<div class="stat-card"><strong>Aptitude Score:</strong><br>' + aptScore + ' / 25</div>' +
+      '<div class="stat-card"><strong>Current Affairs &amp; GS:</strong><br>' + caScore + ' / 25</div>' +
+      '<div class="stat-card"><strong>Attempt Breakdown:</strong><br>Correct: ' + finalScore + ' | Wrong: ' + wrong + ' | Unanswered: ' + unanswered + '</div>' +
+    '</div>';
+
+  document.getElementById("examScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+  window.scrollTo(0, 0);
+};
+
+window.shareWhatsAppNow = function() {
+  var text = "*Day 17 Mock Test Result*\nCandidate: " + studentName + "\nTotal Score: " + finalScore + " / " + questions.length + "\nAptitude: " + aptScore + "/25 | Current Affairs & GS: " + caScore + "/25";
+  window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(text), "_blank");
+};
+</script>
+
+</body>
+</html>
