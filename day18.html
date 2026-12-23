@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 18 - Simple &amp; Compound Interest (Day 3 of 3) + Current Affairs &amp; GS Mock Test</title>
+  <style>
+    :root {
+      --primary: #1a56db;
+      --primary-dark: #1e429f;
+      --success: #0e9f6e;
+      --danger: #e02424;
+      --whatsapp: #25D366;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --badge-apt: #e0e7ff;
+      --badge-apt-text: #1e40af;
+      --badge-ca: #dcfce7;
+      --badge-ca-text: #166534;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 16px;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      padding: 24px;
+    }
+    h1 { font-size: 1.55rem; color: var(--primary-dark); margin-bottom: 8px; }
+    h2 { font-size: 1.25rem; margin-bottom: 12px; color: var(--text); }
+    p { margin-bottom: 12px; color: var(--muted); }
+    .hidden { display: none !important; }
+    .input-group { margin: 16px 0; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      touch-action: manipulation;
+      margin: 6px 6px 6px 0;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-whatsapp { background: var(--whatsapp); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    .exam-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--bg);
+      position: sticky;
+      top: 0;
+      background: var(--card);
+      z-index: 10;
+    }
+    .timer {
+      font-weight: 700;
+      color: var(--danger);
+      background: #fee2e2;
+      padding: 6px 14px;
+      border-radius: 6px;
+    }
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 18px;
+      background: #fff;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .badge-apt { background: var(--badge-apt); color: var(--badge-apt-text); }
+    .badge-ca { background: var(--badge-ca); color: var(--badge-ca-text); }
+    .q-title { font-weight: 600; margin-bottom: 14px; color: var(--text); white-space: pre-line; }
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .option-label input { margin-right: 10px; margin-top: 4px; transform: scale(1.15); }
+    .score-box {
+      background: #eff6ff;
+      border-left: 5px solid var(--primary);
+      padding: 18px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .stat-card {
+      background: #fff;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #dbeafe;
+    }
+    .review-item {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+      page-break-inside: avoid;
+    }
+    .correct-ans { color: var(--success); font-weight: 600; }
+    .wrong-ans { color: var(--danger); font-weight: 600; }
+    .explanation {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border-left: 3px solid #64748b;
+      font-size: 0.92rem;
+      color: #334155;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { box-shadow: none; max-width: 100%; padding: 10px; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div id="startScreen">
+    <h1>Day 18: UPSC &amp; Group 1/2 Standard Mock Test</h1>
+    <p><strong>Syllabus:</strong> Simple &amp; Compound Interest (Day 3 of 3) + Current Affairs &amp; GS (Polity, Economy, Environment, Science &amp; International Relations)</p>
+    <ul style="margin-left: 20px; margin-bottom: 16px; color: #374151;">
+      <li>Total Questions: <strong id="totalQCount">50</strong> (25 Quantitative Aptitude + 25 Current Affairs &amp; GS)</li>
+      <li>Duration: <strong>50 Minutes</strong></li>
+      <li>Marking Scheme: <strong>+1 mark</strong> for each correct answer (No negative marking).</li>
+    </ul>
+
+    <div class="input-group">
+      <label for="studentName">Enter Candidate Full Name *</label>
+      <input type="text" id="studentName" placeholder="e.g., Manikanta" />
+    </div>
+
+    <button type="button" id="startBtn" class="btn btn-primary" onclick="window.startExamNow()">Start Test</button>
+    <p id="errorMsg" style="color: #e02424; font-weight: 600; font-size: 0.95rem; margin-top: 10px;" class="hidden">Please enter your full name in the box above to start the exam.</p>
+  </div>
+
+  <div id="examScreen" class="hidden">
+    <div class="exam-header">
+      <div>
+        <strong id="displayStudentName">Candidate</strong>
+        <div style="font-size: 0.85rem; color: var(--muted);">Day 18 Mock Module (50 Questions)</div>
+      </div>
+      <div class="timer" id="timerDisplay">50:00</div>
+    </div>
+
+    <div id="questionsContainer"></div>
+
+    <button type="button" id="submitBtn" class="btn btn-success" onclick="window.submitExamNow()">Submit Exam</button>
+  </div>
+
+  <div id="resultScreen" class="hidden">
+    <h1>Day 18 Exam Result &amp; Detailed Keysheet</h1>
+    <div class="score-box" id="scoreSummary"></div>
+
+    <div class="no-print" style="margin-bottom: 20px;">
+      <button type="button" class="btn btn-primary" onclick="window.print()">Download / Save Keysheet PDF</button>
+      <button type="button" class="btn btn-whatsapp" onclick="window.shareWhatsAppNow()">Send Marks on WhatsApp</button>
+      <button type="button" class="btn btn-outline" onclick="window.location.reload()">Retake Test</button>
+    </div>
+
+    <h2>Detailed Answer Keysheet &amp; Explanations</h2>
+    <div id="keysheetContainer"></div>
+  </div>
+</div>
+
+<script>
+var questions = [{"section": "Aptitude", "q": "Q1. A sum of money invested at compound interest amounts to Rs. 4,840 in 2 years and to Rs. 5,324 in 3 years, interest being compounded annually. What is the rate of interest per annum?", "options": ["8%", "9%", "10%", "12%"], "answer": 2, "exp": "Interest earned during the 3rd year = 5,324 - 4,840 = Rs. 484 on the 2nd-year amount of Rs. 4,840. Rate = (484 / 4,840) * 100 = 10% per annum."}, {"section": "Aptitude", "q": "Q2. A loan of Rs. 21,000 is to be paid back in two equal annual installments. If the rate of interest is 10% per annum compounded annually, what is the value of each installment?", "options": ["Rs. 11,550", "Rs. 12,100", "Rs. 12,500", "Rs. 12,705"], "answer": 1, "exp": "Let each installment be x. Present value: x / 1.1 + x / (1.1)^2 = 21,000 => x * (10/11 + 100/121) = 21,000 => x * (210 / 121) = 21,000 => x = Rs. 12,100."}, {"section": "Aptitude", "q": "Q3. What annual installment will discharge a debt of Rs. 6,450 due in 4 years at 5% per annum simple interest?", "options": ["Rs. 1,400", "Rs. 1,450", "Rs. 1,500", "Rs. 1,550"], "answer": 2, "exp": "For n = 4 years at R = 5% SI, total discharge value of installment x = 4x + x * (5/100) * (3 + 2 + 1) = 4x + 0.30x = 4.30x. Setting 4.30x = 6,450 gives x = Rs. 1,500."}, {"section": "Aptitude", "q": "Q4. The ratio of the difference between compound interest and simple interest for 3 years to that for 2 years on the same principal and at the same rate (compounded annually) is 25 : 8. What is the rate of interest per annum?", "options": ["10%", "12%", "12.5%", "15%"], "answer": 2, "exp": "(CI_3 - SI_3) / (CI_2 - SI_2) = 3 + R / 100 = 25 / 8 = 3.125. Therefore, R / 100 = 0.125 => R = 12.5% per annum."}, {"section": "Aptitude", "q": "Q5. A sum of money amounts to Rs. 6,690 after 3 years and to Rs. 10,035 after 6 years on compound interest compounded annually. Find the principal sum.", "options": ["Rs. 4,360", "Rs. 4,460", "Rs. 4,560", "Rs. 4,660"], "answer": 1, "exp": "3-year growth factor = 10,035 / 6,690 = 3 / 2. Thus, P * (3 / 2) = 6,690 => P = 6,690 * (2 / 3) = Rs. 4,460."}, {"section": "Aptitude", "q": "Q6. The compound interest on a certain sum for 2 years at 10% per annum (compounded annually) is Rs. 525. What is the simple interest on the same sum for double the time at half the rate percent per annum?", "options": ["Rs. 400", "Rs. 450", "Rs. 500", "Rs. 520"], "answer": 2, "exp": "Effective 2-year CI rate at 10% = 21%. Since 21% of P = 525, P = Rs. 2,500. For T = 4 years and R = 5%, SI = (2,500 * 5 * 4) / 100 = Rs. 500."}, {"section": "Aptitude", "q": "Q7. A father divides Rs. 39,030 between his two sons A (aged 13 years) and B (aged 15 years) such that both receive equal amounts when each turns 18 years old, at 4% per annum compound interest. What is A's present share?", "options": ["Rs. 18,750", "Rs. 19,280", "Rs. 19,515", "Rs. 20,280"], "answer": 0, "exp": "A invests for 5 years and B for 3 years: A * (1.04)^5 = B * (1.04)^3 => B / A = (1.04)^2 = 676 / 625. Sum of ratio parts = 1,301. A = 39,030 * (625 / 1,301) = 30 * 625 = Rs. 18,750."}, {"section": "Aptitude", "q": "Q8. Find the compound interest on Rs. 8,000 at 15% per annum for 2 years 4 months, compounded annually.", "options": ["Rs. 2,980", "Rs. 3,091", "Rs. 3,109", "Rs. 3,150"], "answer": 2, "exp": "For 2 full years + 1/3 year (rate = 15% / 3 = 5%): Amount = 8,000 * (23/20)^2 * (21/20) = 8,000 * (529/400) * (21/20) = 529 * 21 = Rs. 11,109. CI = 11,109 - 8,000 = Rs. 3,109."}, {"section": "Aptitude", "q": "Q9. The simple interest on a sum of money is 4 / 9 of the principal. If the number of years is numerically equal to the rate percent per annum, what is the rate percent per annum?", "options": ["5 (1/3)%", "6%", "6 (2/3)%", "7 (1/2)%"], "answer": 2, "exp": "(P * R * R) / 100 = (4 / 9) * P => R^2 = 400 / 9 => R = 20 / 3 = 6 (2/3)% per annum."}, {"section": "Aptitude", "q": "Q10. A sum of Rs. 15,500 is lent out in two parts at simple interest: one at 8% per annum and the other at 6% per annum. If the total annual interest received is Rs. 1,060, how much money was lent at 8%?", "options": ["Rs. 6,000", "Rs. 6,500", "Rs. 7,200", "Rs. 9,000"], "answer": 1, "exp": "If all Rs. 15,500 were lent at 6%, interest would be Rs. 930. Extra interest = 1,060 - 930 = Rs. 130, caused by the extra 2% on the first part. Thus, 2% of P1 = 130 => P1 = Rs. 6,500."}, {"section": "Aptitude", "q": "Q11. What is the difference between compound interest compounded half-yearly and simple interest on Rs. 16,000 for 1 year at 10% per annum?", "options": ["Rs. 36", "Rs. 40", "Rs. 44", "Rs. 80"], "answer": 1, "exp": "SI for 1 year at 10% = Rs. 1,600. Half-yearly CI (2 periods at 5%) = 10.25% of 16,000 = Rs. 1,640. Difference = 1,640 - 1,600 = Rs. 40."}, {"section": "Aptitude", "q": "Q12. A sum of money triples itself in 5 years at compound interest compounded annually. In how many years will it become 27 times itself at the same rate?", "options": ["10 years", "12 years", "15 years", "20 years"], "answer": 2, "exp": "Money multiplies by 3 every 5 years. Since 27 = 3^3, it takes 3 * 5 = 15 years."}, {"section": "Aptitude", "q": "Q13. A sum of Rs. 20,000 is invested at compound interest payable annually. The rates of interest for the first, second, and third years are 10%, 15%, and 20% respectively. What is the total compound interest earned after 3 years?", "options": ["Rs. 9,860", "Rs. 10,160", "Rs. 10,360", "Rs. 10,560"], "answer": 2, "exp": "Amount = 20,000 * 1.10 * 1.15 * 1.20 = 20,000 * 1.518 = Rs. 30,360. CI = 30,360 - 20,000 = Rs. 10,360."}, {"section": "Aptitude", "q": "Q14. What sum of money will earn a difference of Rs. 93 between compound interest (compounded annually) and simple interest in 3 years at 10% per annum?", "options": ["Rs. 2,800", "Rs. 3,000", "Rs. 3,100", "Rs. 3,200"], "answer": 1, "exp": "For 3 years, CI - SI = P * (R/100)^2 * (3 + R/100) => 93 = P * 0.01 * 3.1 = 0.031P => P = 93 / 0.031 = Rs. 3,000."}, {"section": "Aptitude", "q": "Q15. A sum lent at simple interest yields Rs. 600 more in 2 years when the annual rate of interest is raised from 10% to 12.5%. What is the principal sum?", "options": ["Rs. 10,000", "Rs. 11,500", "Rs. 12,000", "Rs. 12,500"], "answer": 2, "exp": "Rate increase = 2.5% per year, or 5% over 2 years. Since 5% of P = 600, P = 600 * 20 = Rs. 12,000."}, {"section": "Aptitude", "q": "Q16. On a certain sum, the simple interest for 2 years is Rs. 400 and the compound interest (compounded annually) for 2 years at the same rate is Rs. 410. What is the principal sum?", "options": ["Rs. 3,600", "Rs. 3,800", "Rs. 4,000", "Rs. 4,200"], "answer": 2, "exp": "1-year SI = Rs. 200. Extra CI in 2nd year = 410 - 400 = Rs. 10, so Rate = (10 / 200) * 100 = 5%. Since 5% of P = 200, P = Rs. 4,000."}, {"section": "Aptitude", "q": "Q17. A sum of money becomes 7 / 6 of itself in 3 years at a certain rate of simple interest. What is the rate of interest per annum?", "options": ["4 (1/6)%", "5%", "5 (5/9)%", "6 (1/4)%"], "answer": 2, "exp": "SI = (7/6)P - P = P/6 in 3 years. Rate = ((P/6) * 100) / (P * 3) = 100 / 18 = 50 / 9 = 5 (5/9)% per annum."}, {"section": "Aptitude", "q": "Q18. A scooter priced at Rs. 50,000 cash is bought by paying Rs. 10,000 down and agreeing to pay the balance in 3 equal annual installments with compound interest at 10% per annum. Which expression equals each installment x (in Rs.)?", "options": ["40,000 * 1,331 / 3,310", "50,000 * 1,331 / 3,310", "40,000 * 1,000 / 3,310", "40,000 * 1,210 / 3,310"], "answer": 0, "exp": "Financed balance = 50,000 - 10,000 = Rs. 40,000. Present value factor = 10/11 + 100/121 + 1,000/1,331 = (1,210 + 1,100 + 1,000) / 1,331 = 3,310 / 1,331. Hence x = 40,000 * 1,331 / 3,310."}, {"section": "Aptitude", "q": "Q19. A sum of Rs. 25,600 is invested at 12.5% per annum compounded annually for 2 years. What is the compound interest earned?", "options": ["Rs. 6,400", "Rs. 6,600", "Rs. 6,800", "Rs. 7,000"], "answer": 2, "exp": "12.5% = 1 / 8. Amount = 25,600 * (9 / 8)^2 = 25,600 * (81 / 64) = 400 * 81 = Rs. 32,400. CI = 32,400 - 25,600 = Rs. 6,800."}, {"section": "Aptitude", "q": "Q20. If inflation rises at 8% per annum compound rate and the real value of an investor's deposit grows at 12% per annum nominal compound rate, what is the approximate net real annual return (Fisher equation)?", "options": ["3.5%", "3.7%", "4.0%", "4.2%"], "answer": 1, "exp": "1 + r_real = (1 + 0.12) / (1 + 0.08) = 1.12 / 1.08 = 1.037037, giving a real annual return of approximately 3.7%."}, {"section": "Aptitude", "q": "Q21. A sum placed at simple interest becomes 3 times itself in 16 years. In how many years will it become 5 times itself at the same rate of simple interest?", "options": ["24 years", "28 years", "32 years", "36 years"], "answer": 2, "exp": "Tripling adds 2P of interest in 16 years (1P every 8 years). Becoming 5 times requires 4P of interest, which takes 4 * 8 = 32 years."}, {"section": "Aptitude", "q": "Q22. Find the compound interest on Rs. 12,000 at 16% per annum for 9 months, compounded quarterly.", "options": ["Rs. 1,468.24", "Rs. 1,498.37", "Rs. 1,512.48", "Rs. 1,528.12"], "answer": 1, "exp": "Quarterly rate = 16% / 4 = 4%, and n = 3 quarters. Amount = 12,000 * (1.04)^3 = 12,000 * 1.124864 = Rs. 13,498.368. CI = Rs. 1,498.37."}, {"section": "Aptitude", "q": "Q23. A principal P earns Rs. 1,200 as compound interest in the 2nd year and Rs. 1,380 as compound interest in the 3rd year (compounded annually). What is the principal P?", "options": ["Rs. 6,400", "Rs. 6,956.52", "Rs. 7,200", "Rs. 8,000"], "answer": 1, "exp": "Rate R = ((1,380 - 1,200) / 1,200) * 100 = 15%. Since 2nd-year CI = P * 0.15 * 1.15 = 0.1725P = 1,200, P = 1,200 / 0.1725 = Rs. 6,956.52."}, {"section": "Aptitude", "q": "Q24. An investor splits Rs. 30,000 into Scheme X (10% p.a. simple interest) and Scheme Y (10% p.a. compound interest compounded annually) for 2 years. If total interest from both schemes combined is Rs. 6,180, how much was invested in Scheme Y?", "options": ["Rs. 12,000", "Rs. 15,000", "Rs. 18,000", "Rs. 20,000"], "answer": 2, "exp": "Scheme X yields 20% and Scheme Y yields 21%. If all Rs. 30,000 earned 20%, interest would be Rs. 6,000. The extra Rs. 180 equals 1% of Scheme Y, so Y = Rs. 18,000."}, {"section": "Aptitude", "q": "Q25. Under the Rule of 72, approximately how long does it take for a sum to quadruple at 9% per annum compound interest?", "options": ["12 years", "14 years", "16 years", "18 years"], "answer": 2, "exp": "Doubling time is approximately 72 / 9 = 8 years. Quadrupling (2^2) requires two doubling cycles, or roughly 16 years."}, {"section": "Current Affairs & GS", "q": "Q26. Consider the following statements regarding the Inter-State Council under Article 263 of the Constitution of India:\n1. The President may establish such a Council if at any time it appears that public interests would be served thereby.\n2. Its recommendations are legally binding on both the Union Government and the State Governments.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 0, "exp": "Statement 1 is correct: Article 263 empowers the President to establish an Inter-State Council (set up in 1990 following the Sarkaria Commission). Statement 2 is incorrect because its role is advisory, not binding."}, {"section": "Current Affairs & GS", "q": "Q27. Consider the following statements regarding the Goods and Services Tax (GST) Council under Article 279A:\n1. The Union Finance Minister is the Chairperson of the Council.\n2. The vote of the Central Government has a weightage of one-third of the total votes cast, while the votes of all State Governments taken together have a weightage of two-thirds.\n3. Every decision requires a majority of not less than three-fourths of the weighted votes of the members present and voting.\n\nWhich of the statements given above are correct?", "options": ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"], "answer": 3, "exp": "All three statements match Article 279A of the Constitution, giving neither the Union alone nor the States alone unilateral power to pass decisions without broad federal consensus."}, {"section": "Current Affairs & GS", "q": "Q28. With reference to the Delimitation Commission in India, consider the following statements:\n1. Its orders have the force of law and cannot be called in question before any court.\n2. Both Houses of Parliament can modify the boundaries proposed in a Delimitation Commission order by a simple majority before it takes effect.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 0, "exp": "Statement 1 is correct under Article 329(a) and the Delimitation Act, 2002. Statement 2 is incorrect: copies of the orders are laid before Parliament and State Assemblies, but no modifications are permissible."}, {"section": "Current Affairs & GS", "q": "Q29. Consider the following statements regarding the National Commission for Scheduled Tribes (NCST):\n1. It was established as a separate constitutional body under Article 338A by the 89th Constitutional Amendment Act, 2003.\n2. While investigating any matter or inquiring into a complaint, it possesses all the powers of a civil court trying a suit.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. The 89th Amendment bifurcated the erstwhile combined SC/ST Commission into NCSC (Article 338) and NCST (Article 338A)."}, {"section": "Current Affairs & GS", "q": "Q30. Under the Panchayats (Extension to the Scheduled Areas) Act, 1996 (PESA), which of the following powers are vested in the Gram Sabha in Fifth Schedule Areas?\n1. Ownership of minor forest produce.\n2. Mandatory consultation before making acquisition of land for development projects.\n3. Power to prevent alienation of land in Scheduled Areas and restore unlawfully alienated land.\n\nSelect the correct answer using the code given below:", "options": ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"], "answer": 3, "exp": "All three powers are expressly conferred on the Gram Sabha/Panchayats at the appropriate level under Section 4 of the PESA Act, 1996."}, {"section": "Current Affairs & GS", "q": "Q31. In the context of the Reserve Bank of India's monetary policy operations, what is the 'Marginal Standing Facility' (MSF)?", "options": ["A window through which scheduled commercial banks can borrow overnight funds from the RBI against approved government securities, including dipping into their Statutory Liquidity Ratio (SLR) portfolio up to a specified limit", "A facility allowing retail depositors to open zero-balance accounts directly with the RBI", "A long-term foreign exchange swap window exclusively for exporters", "An uncollateralized inter-bank lending rate set by commercial banks in Mumbai"], "answer": 0, "exp": "MSF acts as a penal overnight borrowing window above the repo rate (at the same level as the Bank Rate) to relieve acute liquidity stress in the banking system."}, {"section": "Current Affairs & GS", "q": "Q32. Consider the following statements regarding 'Sovereign Gold Bonds' (SGBs) issued by the RBI on behalf of the Government of India:\n1. They are denominated in grams of gold and pay a fixed annual interest rate on the initial investment value.\n2. Capital gains tax arising on redemption of an SGB to an individual at maturity is exempt under the Income-tax Act.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. SGBs carry a 2.5% p.a. coupon paid semi-annually on the nominal issue price and provide capital gains exemption on redemption at maturity for individuals."}, {"section": "Current Affairs & GS", "q": "Q33. In macroeconomic analysis, what does 'crowding out' refer to?", "options": ["A situation where heavy government borrowing raises market interest rates, thereby reducing private sector investment spending", "Rapid migration of rural agricultural workers into informal urban services", "Replacement of domestic manufacturing imports by duty-free regional trade partners", "Excessive retail subscription in initial public offerings of state-owned enterprises"], "answer": 0, "exp": "When a high fiscal deficit absorbs a large share of domestic savings, higher real interest rates can squeeze out interest-sensitive private capital formation."}, {"section": "Current Affairs & GS", "q": "Q34. Which of the following items are recorded under the Capital Account (rather than the Current Account) of India's Balance of Payments (BoP)?\n1. Foreign Direct Investment (FDI)\n2. External Commercial Borrowings (ECBs)\n3. Private remittances sent by overseas Indian workers\n4. Foreign Portfolio Investment (FPI)\n\nSelect the correct answer using the code given below:", "options": ["1, 2 and 3 only", "1, 2 and 4 only", "2, 3 and 4 only", "1, 3 and 4 only"], "answer": 1, "exp": "FDI, ECBs, and FPI alter external assets or liabilities and belong to the Capital Account. Private remittances are unilateral current transfers recorded in the Current Account."}, {"section": "Current Affairs & GS", "q": "Q35. Consider the following statements regarding the 'Commission for Agricultural Costs and Prices' (CACP):\n1. It is a statutory body constituted by an Act of Parliament to enforce Minimum Support Prices (MSP).\n2. While recommending MSPs, it considers cost concepts including A2, A2+FL, and C2.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 1, "exp": "Statement 1 is incorrect: CACP is an attached office (non-statutory advisory body) of the Ministry of Agriculture and Farmers Welfare, and final MSP approval rests with the Cabinet Committee on Economic Affairs (CCEA). Statement 2 is correct."}, {"section": "Current Affairs & GS", "q": "Q36. Consider the following statements regarding the 'Commission for Air Quality Management in National Capital Region and Adjoining Areas' (CAQM):\n1. It is a statutory body established under the CAQM Act, 2021.\n2. Its jurisdiction covers Delhi along with adjoining areas of Punjab, Haryana, Rajasthan, and Uttar Pradesh.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. CAQM replaced the earlier Environment Pollution (Prevention and Control) Authority (EPCA) and implements the Graded Response Action Plan (GRAP)."}, {"section": "Current Affairs & GS", "q": "Q37. Which of the following protected areas and States is correctly matched?", "options": ["Papikonda National Park - Andhra Pradesh", "Silent Valley National Park - Tamil Nadu", "Similipal Biosphere Reserve - Jharkhand", "Namdapha National Park - Assam"], "answer": 0, "exp": "Papikonda National Park lies in Andhra Pradesh along the Godavari basin. Silent Valley is in Kerala, Similipal is in Odisha, and Namdapha is in Arunachal Pradesh."}, {"section": "Current Affairs & GS", "q": "Q38. Under the Wildlife (Protection) Act, 1972 (as amended in 2022), how are the Schedules organized?", "options": ["Four Schedules: Schedule I and II for protected animals, Schedule III for protected plants, and Schedule IV for specimens listed in the Appendices of CITES", "Six Schedules with a separate Schedule V exclusively listing vermin species permanently", "Two Schedules separating marine species from terrestrial species", "Three Schedules aligned strictly with IUCN Red List threat categories"], "answer": 0, "exp": "The Wild Life (Protection) Amendment Act, 2022 rationalized the earlier six Schedules into four Schedules, including a dedicated Schedule IV for CITES-listed specimens."}, {"section": "Current Affairs & GS", "q": "Q39. Consider the following statements regarding the 'Basel Convention on the Control of Transboundary Movements of Hazardous Wastes and Their Disposal':\n1. It aims to reduce hazardous waste generation and restrict transboundary shipments, especially from developed to developing countries.\n2. Radioactive wastes regulated under other international control systems are excluded from the scope of the Basel Convention.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. Article 1(3) of the Basel Convention excludes radioactive wastes that are subject to other international control systems."}, {"section": "Current Affairs & GS", "q": "Q40. What is 'biochar' in climate-smart agriculture and carbon sequestration?", "options": ["A stable, carbon-rich charcoal-like solid produced by heating biomass in a low-oxygen environment (pyrolysis) that improves soil water retention and locks carbon for long periods", "A liquid biofuel distilled from fermented sugarcane molasses", "A synthetic nitrogen fertilizer coated with slow-release sulfur", "An aquatic alga cultivated in open ponds to absorb industrial sulfur dioxide"], "answer": 0, "exp": "Pyrolysis converts crop residues into recalcitrant biochar, reducing open stubble burning while creating a long-lived terrestrial carbon sink."}, {"section": "Current Affairs & GS", "q": "Q41. In satellite navigation and remote sensing, what distinguishes Synthetic Aperture Radar (SAR) from optical imaging satellites?", "options": ["SAR is an active microwave sensor that penetrates cloud cover and operates both day and night, whereas passive optical sensors rely on reflected sunlight and are blocked by clouds", "SAR operates only in geostationary orbit, whereas optical sensors operate only below 200 km altitude", "SAR measures only ocean salinity and cannot detect land deformation", "SAR requires clear daylight skies to capture surface elevation changes"], "answer": 0, "exp": "Because SAR transmits its own microwave pulses (used on missions such as RISAT and NISAR), it supports all-weather, day-and-night monitoring of floods, crops, glaciers, and crustal motion."}, {"section": "Current Affairs & GS", "q": "Q42. Consider the following statements regarding Small Modular Reactors (SMRs):\n1. They are advanced nuclear fission reactors typically designed with power capacity up to about 300 MW(e) per unit.\n2. Their modular components are intended to be factory-fabricated and transported to sites for assembly, supporting grid decarbonization and brownfield coal-plant repowering.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements reflect the IAEA definition and deployment model for SMRs, including India's Bharat Small Reactors initiative."}, {"section": "Current Affairs & GS", "q": "Q43. What is 'antimicrobial resistance' (AMR) in public health?", "options": ["The ability of microorganisms such as bacteria, viruses, fungi, and parasites to evolve so that medicines previously effective against them no longer inhibit or kill them", "An allergic skin reaction triggered by broad-spectrum antibiotics", "A congenital defect preventing white blood cells from maturing in bone marrow", "Loss of cold-chain potency in vaccines exposed to high ambient temperatures"], "answer": 0, "exp": "Misuse and overuse of antimicrobials in human medicine, livestock, and aquaculture accelerate selection of resistant pathogens, addressed through the One Health approach."}, {"section": "Current Affairs & GS", "q": "Q44. Consider the following statements regarding 'Project 17A' (Nilgiri-class) frigates of the Indian Navy:\n1. They are stealth guided-missile frigates built using integrated modular construction at Mazagon Dock Shipbuilders Limited and Garden Reach Shipbuilders & Engineers.\n2. They serve as follow-on vessels to the Shivalik-class (Project 17) frigates.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. Project 17A comprises seven stealth frigates (four built by MDL Mumbai and three by GRSE Kolkata) with enhanced radar-absorbing design and indigenous sensors."}, {"section": "Current Affairs & GS", "q": "Q45. What is 'quantum key distribution' (QKD) in cybersecurity?", "options": ["A cryptographic method that uses quantum states of photons to share secret encryption keys such that any eavesdropping disturbs the quantum state and becomes detectable", "A cloud password manager storing keys across multiple data centers", "A hardware firewall blocking distributed denial-of-service packets", "A biometric fingerprint hashing algorithm used in smartphones"], "answer": 0, "exp": "Grounded in the no-cloning theorem and measurement disturbance in quantum mechanics, QKD detects interception attempts on the key-exchange channel."}, {"section": "Current Affairs & GS", "q": "Q46. Consider the following statements regarding the International Solar Alliance (ISA):\n1. It was jointly launched by India and France at COP21 in Paris in 2015.\n2. Following amendments to its Framework Agreement, all member states of the United Nations are eligible to join the ISA.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. Headquartered in Gurugram, Haryana, ISA initially targeted sunshine-rich countries between the Tropics before opening membership to all UN member states."}, {"section": "Current Affairs & GS", "q": "Q47. Which strategic waterway connects the Red Sea to the Gulf of Aden and carries a major share of maritime trade transiting the Suez Canal?", "options": ["Bab el-Mandeb Strait", "Strait of Hormuz", "Strait of Malacca", "Bosphorus Strait"], "answer": 0, "exp": "The Bab el-Mandeb Strait lies between Yemen on the Arabian Peninsula and Djibouti and Eritrea in the Horn of Africa."}, {"section": "Current Affairs & GS", "q": "Q48. Consider the following statements regarding the United Nations Convention on the Law of the Sea (UNCLOS):\n1. A coastal State may establish the breadth of its territorial sea up to a limit not exceeding 12 nautical miles from its baselines.\n2. An Exclusive Economic Zone (EEZ) extends up to 200 nautical miles from the baselines, granting sovereign rights over living and non-living natural resources while preserving freedom of navigation for other States.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements accurately summarize Articles 3, 56, 57, and 58 of UNCLOS (1982)."}, {"section": "Current Affairs & GS", "q": "Q49. With reference to the 'Financial Action Task Force' (FATF), consider the following statements:\n1. It is an inter-governmental body that sets international standards to combat money laundering, terrorist financing, and proliferation financing.\n2. Jurisdictions placed on the FATF 'grey list' are formally called jurisdictions under increased monitoring that have committed to resolving strategic deficiencies within agreed timeframes.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. FATF's Mutual Evaluation Reports assess technical compliance and effectiveness across member and regional-body jurisdictions."}, {"section": "Current Affairs & GS", "q": "Q50. Which pair of regional connectivity corridors and key geographical endpoints is correctly matched?", "options": ["International North-South Transport Corridor (INSTC) - Connects India with Iran, Azerbaijan, and Russia via sea, rail, and road links", "Kaladan Multi-Modal Transit Transport Project - Connects Gujarat directly with Oman via an undersea rail tunnel", "India-Middle East-Europe Economic Corridor (IMEC) - Runs exclusively overland across Central Asia and Siberia", "Mekong-Ganga Cooperation Corridor - Links Sri Lanka directly with Madagascar"], "answer": 0, "exp": "INSTC links Indian western ports (such as Mumbai/Nhava Sheva) via Bandar Abbas in Iran across the Caspian region to Russia and Northern Europe."}];
+var timerInterval = null;
+var timeRemaining = 3000;
+var studentName = "";
+var finalScore = 0;
+var aptScore = 0;
+var caScore = 0;
+
+window.startExamNow = function() {
+  var nameEl = document.getElementById("studentName");
+  var errorMsg = document.getElementById("errorMsg");
+  var nameInput = nameEl ? nameEl.value.trim() : "";
+
+  if (!nameInput) {
+    if (errorMsg) errorMsg.classList.remove("hidden");
+    if (nameEl) {
+      nameEl.style.borderColor = "#e02424";
+      nameEl.focus();
+    }
+    alert("Please enter your full name first, then tap Start Test.");
+    return;
+  }
+
+  if (errorMsg) errorMsg.classList.add("hidden");
+  studentName = nameInput;
+  document.getElementById("displayStudentName").textContent = "Candidate: " + studentName;
+
+  var container = document.getElementById("questionsContainer");
+  container.innerHTML = "";
+  for (var i = 0; i < questions.length; i++) {
+    var item = questions[i];
+    var card = document.createElement("div");
+    card.className = "q-card";
+    var badgeClass = item.section === "Aptitude" ? "badge-apt" : "badge-ca";
+    var optionsHTML = "";
+    for (var j = 0; j < item.options.length; j++) {
+      optionsHTML += '<label class="option-label"><input type="radio" name="q_' + i + '" value="' + j + '" /><span>' + item.options[j] + '</span></label>';
+    }
+    card.innerHTML = '<span class="badge ' + badgeClass + '">' + item.section + '</span><div class="q-title">' + item.q + '</div><div>' + optionsHTML + '</div>';
+    container.appendChild(card);
+  }
+
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("examScreen").classList.remove("hidden");
+  window.scrollTo(0, 0);
+
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(function() {
+    timeRemaining--;
+    var mins = Math.floor(timeRemaining / 60);
+    var secs = timeRemaining % 60;
+    document.getElementById("timerDisplay").textContent = (mins < 10 ? "0" : "") + mins + ":" + (secs < 10 ? "0" : "") + secs;
+    if (timeRemaining <= 0) {
+      clearInterval(timerInterval);
+      alert("Time is up! Submitting your exam automatically.");
+      window.submitExamNow();
+    }
+  }, 1000);
+};
+
+window.submitExamNow = function() {
+  if (timerInterval) clearInterval(timerInterval);
+  finalScore = 0;
+  aptScore = 0;
+  caScore = 0;
+  var attempted = 0;
+  var wrong = 0;
+
+  var keysheetContainer = document.getElementById("keysheetContainer");
+  keysheetContainer.innerHTML = "";
+
+  for (var i = 0; i < questions.length; i++) {
+    var item = questions[i];
+    var selected = document.querySelector('input[name="q_' + i + '"]:checked');
+    var userVal = selected ? parseInt(selected.value, 10) : -1;
+    if (userVal !== -1) attempted++;
+
+    var isCorrect = userVal === item.answer;
+    if (isCorrect) {
+      finalScore++;
+      if (item.section === "Aptitude") aptScore++;
+      else caScore++;
+    } else if (userVal !== -1) {
+      wrong++;
+    }
+
+    var userText = userVal === -1 ? "Not Answered" : item.options[userVal];
+    var correctText = item.options[item.answer];
+
+    var reviewDiv = document.createElement("div");
+    reviewDiv.className = "review-item";
+    reviewDiv.innerHTML =
+      '<div style="font-weight: 600; margin-bottom: 6px; white-space: pre-line;">' + item.q + '</div>' +
+      '<div>Your Answer: <span class="' + (isCorrect ? 'correct-ans' : 'wrong-ans') + '">' + userText + '</span></div>' +
+      '<div>Correct Answer: <span class="correct-ans">' + correctText + '</span></div>' +
+      '<div class="explanation"><strong>Explanation:</strong> ' + item.exp + '</div>';
+    keysheetContainer.appendChild(reviewDiv);
+  }
+
+  var percentage = ((finalScore / questions.length) * 100).toFixed(1);
+  var unanswered = questions.length - attempted;
+
+  document.getElementById("scoreSummary").innerHTML =
+    '<p style="color:#111827; margin-bottom:6px; font-size:1.1rem;"><strong>Candidate:</strong> ' + studentName + '</p>' +
+    '<p style="color:#111827; margin-bottom:10px; font-size:1.15rem;"><strong>Total Score:</strong> ' + finalScore + ' / ' + questions.length + ' (' + percentage + '%)</p>' +
+    '<div class="score-grid">' +
+      '<div class="stat-card"><strong>Aptitude Score:</strong><br>' + aptScore + ' / 25</div>' +
+      '<div class="stat-card"><strong>Current Affairs &amp; GS:</strong><br>' + caScore + ' / 25</div>' +
+      '<div class="stat-card"><strong>Attempt Breakdown:</strong><br>Correct: ' + finalScore + ' | Wrong: ' + wrong + ' | Unanswered: ' + unanswered + '</div>' +
+    '</div>';
+
+  document.getElementById("examScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+  window.scrollTo(0, 0);
+};
+
+window.shareWhatsAppNow = function() {
+  var text = "*Day 18 Mock Test Result*\nCandidate: " + studentName + "\nTotal Score: " + finalScore + " / " + questions.length + "\nAptitude: " + aptScore + "/25 | Current Affairs & GS: " + caScore + "/25";
+  window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(text), "_blank");
+};
+</script>
+
+</body>
+</html>
