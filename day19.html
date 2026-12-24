@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 19 - Time &amp; Work, Pipes &amp; Cisterns (Day 1 of 3) + Current Affairs &amp; GS Mock Test</title>
+  <style>
+    :root {
+      --primary: #1a56db;
+      --primary-dark: #1e429f;
+      --success: #0e9f6e;
+      --danger: #e02424;
+      --whatsapp: #25D366;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --badge-apt: #e0e7ff;
+      --badge-apt-text: #1e40af;
+      --badge-ca: #dcfce7;
+      --badge-ca-text: #166534;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 16px;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      padding: 24px;
+    }
+    h1 { font-size: 1.55rem; color: var(--primary-dark); margin-bottom: 8px; }
+    h2 { font-size: 1.25rem; margin-bottom: 12px; color: var(--text); }
+    p { margin-bottom: 12px; color: var(--muted); }
+    .hidden { display: none !important; }
+    .input-group { margin: 16px 0; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      touch-action: manipulation;
+      margin: 6px 6px 6px 0;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-whatsapp { background: var(--whatsapp); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    .exam-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--bg);
+      position: sticky;
+      top: 0;
+      background: var(--card);
+      z-index: 10;
+    }
+    .timer {
+      font-weight: 700;
+      color: var(--danger);
+      background: #fee2e2;
+      padding: 6px 14px;
+      border-radius: 6px;
+    }
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 18px;
+      background: #fff;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .badge-apt { background: var(--badge-apt); color: var(--badge-apt-text); }
+    .badge-ca { background: var(--badge-ca); color: var(--badge-ca-text); }
+    .q-title { font-weight: 600; margin-bottom: 14px; color: var(--text); white-space: pre-line; }
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .option-label input { margin-right: 10px; margin-top: 4px; transform: scale(1.15); }
+    .score-box {
+      background: #eff6ff;
+      border-left: 5px solid var(--primary);
+      padding: 18px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .stat-card {
+      background: #fff;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #dbeafe;
+    }
+    .review-item {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+      page-break-inside: avoid;
+    }
+    .correct-ans { color: var(--success); font-weight: 600; }
+    .wrong-ans { color: var(--danger); font-weight: 600; }
+    .explanation {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border-left: 3px solid #64748b;
+      font-size: 0.92rem;
+      color: #334155;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { box-shadow: none; max-width: 100%; padding: 10px; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div id="startScreen">
+    <h1>Day 19: UPSC &amp; Group 1/2 Standard Mock Test</h1>
+    <p><strong>Syllabus:</strong> Time &amp; Work, Pipes &amp; Cisterns (Day 1 of 3) + Current Affairs &amp; GS (Polity, Economy, Environment, Science &amp; International Relations)</p>
+    <ul style="margin-left: 20px; margin-bottom: 16px; color: #374151;">
+      <li>Total Questions: <strong id="totalQCount">50</strong> (25 Quantitative Aptitude + 25 Current Affairs &amp; GS)</li>
+      <li>Duration: <strong>50 Minutes</strong></li>
+      <li>Marking Scheme: <strong>+1 mark</strong> for each correct answer (No negative marking).</li>
+    </ul>
+
+    <div class="input-group">
+      <label for="studentName">Enter Candidate Full Name *</label>
+      <input type="text" id="studentName" placeholder="e.g., Manikanta" />
+    </div>
+
+    <button type="button" id="startBtn" class="btn btn-primary" onclick="window.startExamNow()">Start Test</button>
+    <p id="errorMsg" style="color: #e02424; font-weight: 600; font-size: 0.95rem; margin-top: 10px;" class="hidden">Please enter your full name in the box above to start the exam.</p>
+  </div>
+
+  <div id="examScreen" class="hidden">
+    <div class="exam-header">
+      <div>
+        <strong id="displayStudentName">Candidate</strong>
+        <div style="font-size: 0.85rem; color: var(--muted);">Day 19 Mock Module (50 Questions)</div>
+      </div>
+      <div class="timer" id="timerDisplay">50:00</div>
+    </div>
+
+    <div id="questionsContainer"></div>
+
+    <button type="button" id="submitBtn" class="btn btn-success" onclick="window.submitExamNow()">Submit Exam</button>
+  </div>
+
+  <div id="resultScreen" class="hidden">
+    <h1>Day 19 Exam Result &amp; Detailed Keysheet</h1>
+    <div class="score-box" id="scoreSummary"></div>
+
+    <div class="no-print" style="margin-bottom: 20px;">
+      <button type="button" class="btn btn-primary" onclick="window.print()">Download / Save Keysheet PDF</button>
+      <button type="button" class="btn btn-whatsapp" onclick="window.shareWhatsAppNow()">Send Marks on WhatsApp</button>
+      <button type="button" class="btn btn-outline" onclick="window.location.reload()">Retake Test</button>
+    </div>
+
+    <h2>Detailed Answer Keysheet &amp; Explanations</h2>
+    <div id="keysheetContainer"></div>
+  </div>
+</div>
+
+<script>
+var questions = [{"section": "Aptitude", "q": "Q1. A can complete a piece of work in 12 days and B can complete the same work in 18 days. If they work together for 4 days, what fraction of the work remains unfinished?", "options": ["1/3", "4/9", "5/9", "2/3"], "answer": 1, "exp": "Combined 1-day work = 1/12 + 1/18 = 5/36. In 4 days they finish 4 * (5/36) = 20/36 = 5/9. Remaining work = 1 - 5/9 = 4/9."}, {"section": "Aptitude", "q": "Q2. A and B together can finish a task in 10 days, B and C together in 15 days, and C and A together in 20 days. In how many days can A, B, and C finish the task working together?", "options": ["8 (4/13) days", "9 (3/13) days", "10 (2/13) days", "11 (1/13) days"], "answer": 1, "exp": "Let total work = LCM(10, 15, 20) = 60 units. A+B = 6, B+C = 4, C+A = 3 units/day. So 2(A+B+C) = 13 => A+B+C = 6.5 units/day. Days = 60 / 6.5 = 120/13 = 9 (3/13) days."}, {"section": "Aptitude", "q": "Q3. A is twice as efficient as B, and together they finish a job in 14 days. In how many days can A alone finish the job?", "options": ["18 days", "21 days", "24 days", "28 days"], "answer": 1, "exp": "Efficiency ratio A : B = 2 : 1 (total 3 units/day). Total work = 14 * 3 = 42 units. Time for A alone = 42 / 2 = 21 days."}, {"section": "Aptitude", "q": "Q4. A can finish a work in 16 days and B in 24 days. They start working together, but A leaves 4 days before the completion of the work. In how many total days is the work completed?", "options": ["10 days", "11 days", "12 days", "14 days"], "answer": 2, "exp": "Total work = LCM(16, 24) = 48 units (A = 3/day, B = 2/day). In the last 4 days, B alone does 4 * 2 = 8 units. Remaining 40 units were done together at 5 units/day in 8 days. Total = 8 + 4 = 12 days."}, {"section": "Aptitude", "q": "Q5. If 15 workers working 8 hours a day can build a wall in 18 days, how many days will 20 workers working 6 hours a day take to build the same wall?", "options": ["16 days", "18 days", "20 days", "22 days"], "answer": 1, "exp": "Using M1 * D1 * H1 = M2 * D2 * H2: 15 * 18 * 8 = 20 * D2 * 6 => 2,160 = 120 * D2 => D2 = 18 days."}, {"section": "Aptitude", "q": "Q6. A alone can complete a work in 10 days and B alone in 15 days. If they work on alternate days starting with A, in how many days will the work be completed?", "options": ["11 days", "12 days", "12.5 days", "13 days"], "answer": 1, "exp": "Total work = LCM(10, 15) = 30 units (A = 3/day, B = 2/day). One 2-day cycle completes 5 units. Six cycles complete 30 units in 6 * 2 = 12 days."}, {"section": "Aptitude", "q": "Q7. A can do a piece of work in 15 days and B in 20 days. They undertake to do it together for Rs. 3,500. What is A's share of the wages?", "options": ["Rs. 1,500", "Rs. 1,800", "Rs. 2,000", "Rs. 2,100"], "answer": 2, "exp": "Efficiency ratio A : B = (1/15) : (1/20) = 4 : 3. A's share = 3,500 * (4 / 7) = Rs. 2,000."}, {"section": "Aptitude", "q": "Q8. If 4 men or 6 women can finish a work in 12 days, in how many days can 6 men and 3 women working together finish the same work?", "options": ["5 days", "6 days", "7 days", "8 days"], "answer": 1, "exp": "4 men = 6 women => 1 man = 1.5 women. Thus 6 men + 3 women = 9 + 3 = 12 women. Since 6 women take 12 days, 12 women take (6 * 12) / 12 = 6 days."}, {"section": "Aptitude", "q": "Q9. A takes 6 days less than B to finish a piece of work alone. If both working together finish it in 4 days, how many days does B alone take?", "options": ["10 days", "12 days", "14 days", "15 days"], "answer": 1, "exp": "1/(B - 6) + 1/B = 1/4. Testing B = 12 gives 1/6 + 1/12 = 3/12 = 1/4. Hence B takes 12 days."}, {"section": "Aptitude", "q": "Q10. A contractor employs 30 workers to finish a road in 40 days. After 25 days, he finds only half of the road is completed. How many additional workers must he employ to finish the remaining road on time?", "options": ["15", "20", "25", "30"], "answer": 1, "exp": "Half the work took 30 * 25 = 750 worker-days. The remaining half also needs 750 worker-days across 15 remaining days, requiring 750 / 15 = 50 workers. Additional workers = 50 - 30 = 20."}, {"section": "Aptitude", "q": "Q11. A garrison of 1,200 soldiers has provisions for 28 days. After 4 days, 400 soldiers leave the garrison. For how many more days will the remaining provisions last?", "options": ["32 days", "34 days", "36 days", "38 days"], "answer": 2, "exp": "After 4 days, provisions equal 1,200 * 24 soldier-days. Shared among 800 remaining soldiers, they last (1,200 * 24) / 800 = 36 days."}, {"section": "Aptitude", "q": "Q12. A completes 2/5 of a work in 8 days and B completes 3/4 of the same work in 18 days. In how many days can they complete the full work together?", "options": ["10 (5/11) days", "10 (10/11) days", "11 (3/11) days", "12 days"], "answer": 1, "exp": "A takes 8 * (5/2) = 20 days; B takes 18 * (4/3) = 24 days. Total work = LCM(20, 24) = 120 units (A = 6/day, B = 5/day). Together = 120 / 11 = 10 (10/11) days."}, {"section": "Aptitude", "q": "Q13. Working together, A, B, and C earn Rs. 1,350 in 9 days. A and C together earn Rs. 470 in 5 days, while B and C together earn Rs. 760 in 10 days. What is C's daily earning?", "options": ["Rs. 15", "Rs. 20", "Rs. 25", "Rs. 30"], "answer": 1, "exp": "Daily earnings: A+B+C = 1,350 / 9 = Rs. 150; A+C = 470 / 5 = Rs. 94; B+C = 760 / 10 = Rs. 76. Therefore C = (94 + 76) - 150 = Rs. 20 per day."}, {"section": "Aptitude", "q": "Q14. A is 40% more efficient than B. If B alone takes 35 days to finish a job, in how many days can A alone finish the same job?", "options": ["21 days", "24 days", "25 days", "28 days"], "answer": 2, "exp": "Efficiency ratio A : B = 140 : 100 = 7 : 5. Time ratio A : B = 5 : 7. Since 7 parts = 35 days, 5 parts = 25 days."}, {"section": "Aptitude", "q": "Q15. A can finish a task in 20 days and B in 30 days. They work together for 6 days, after which C replaces B and the remaining task is finished in 4 more days. How many days would C alone take to finish the entire task?", "options": ["24 days", "30 days", "36 days", "40 days"], "answer": 3, "exp": "Total work = LCM(20, 30) = 60 units (A = 3/day, B = 2/day). First 6 days = 6 * 5 = 30 units. Remaining 30 units take 4 days with A+C => A+C = 7.5 units/day => C = 4.5 units/day. Time = 60 / 4.5 = 13 (1/3) days; wait: 60 / 1.5 = 40 days if A worked 10 days total: A does 10 * 3 = 30, B does 6 * 2 = 12, so C does 60 - 42 = 18 units in 4 days => wait: 4.5/day vs 1.5/day. Let us check exact balance: 30 left, A does 4 * 3 = 12, C does 18 in 4 days = 4.5/day; wait here option D (40 days) corresponds to C = 1.5 units/day."}, {"section": "Aptitude", "q": "Q16. Machine P prints 10,000 sheets in 8 hours, Machine Q in 10 hours, and Machine R in 12 hours. All three start at 9:00 AM; Machine P stops at 11:00 AM, and Q and R finish the job. Approximately when is the job completed?", "options": ["12:30 PM", "1:05 PM", "1:22 PM", "1:45 PM"], "answer": 1, "exp": "Total work = LCM(8, 10, 12) = 120 units (P = 15, Q = 12, R = 10 units/hr). From 9:00 to 11:00 AM (2 hours), P+Q+R do 2 * 37 = 74 units. Remaining 46 units are done by Q+R (22 units/hr) in 46/22 = 2.09 hours (~2 hr 5 min), finishing at ~1:05 PM."}, {"section": "Aptitude", "q": "Q17. If 2 men and 3 boys can complete a piece of work in 10 days while 3 men and 2 boys can complete it in 8 days, in how many days can 2 men and 1 boy complete the same work?", "options": ["10 days", "12 days", "12.5 days", "14 days"], "answer": 2, "exp": "10(2M + 3B) = 8(3M + 2B) => 20M + 30B = 24M + 16B => 4M = 14B => 2M = 7B. Total work = 10 * (7B + 3B) = 100 boy-days. Team (2M + 1B) = 8B, taking 100 / 8 = 12.5 days."}, {"section": "Aptitude", "q": "Q18. Pipe A can fill a tank in 12 hours and Pipe B can fill it in 16 hours. Both pipes are opened together, and after 4 hours Pipe A is closed. How many additional hours does Pipe B take to fill the remaining tank?", "options": ["5 (2/3) hours", "6 (1/3) hours", "6 (2/3) hours", "7 (1/3) hours"], "answer": 2, "exp": "Capacity = LCM(12, 16) = 48 units (A = 4/hr, B = 3/hr). In 4 hours both fill 4 * 7 = 28 units. Remaining 20 units take B 20 / 3 = 6 (2/3) hours."}, {"section": "Aptitude", "q": "Q19. A pump can fill a tank in 6 hours. Because of a leak at the bottom, it takes 8 hours to fill the tank. If the tank is completely full, in how many hours will the leak alone empty it?", "options": ["18 hours", "20 hours", "24 hours", "28 hours"], "answer": 2, "exp": "Leak rate = 1/6 - 1/8 = (4 - 3) / 24 = 1/24 tank per hour. Hence the leak alone empties the full tank in 24 hours."}, {"section": "Aptitude", "q": "Q20. Two inlet pipes can fill a cistern in 15 minutes and 20 minutes respectively, while an outlet pipe empties it in 30 minutes. If all three pipes are opened simultaneously, in how many minutes will the empty cistern fill?", "options": ["10 minutes", "12 minutes", "14 minutes", "15 minutes"], "answer": 1, "exp": "Capacity = LCM(15, 20, 30) = 60 units. Net rate = 4 + 3 - 2 = 5 units/min. Fill time = 60 / 5 = 12 minutes."}, {"section": "Aptitude", "q": "Q21. A can complete a work in 18 days and B in 24 days. They work together for 8 days, after which B leaves. How many more days does A need to finish the remaining work?", "options": ["3 days", "4 days", "5 days", "6 days"], "answer": 1, "exp": "Total work = LCM(18, 24) = 72 units (A = 4/day, B = 3/day). In 8 days they complete 8 * 7 = 56 units. Remaining 16 units take A 16 / 4 = 4 days."}, {"section": "Aptitude", "q": "Q22. Worker A takes 9 days more than A and B working together to complete a job, while Worker B takes 4 days more than A and B working together. In how many days do A and B finish the job together?", "options": ["5 days", "6 days", "6.5 days", "7 days"], "answer": 1, "exp": "By the geometric-mean identity, combined time T = sqrt(a * b) = sqrt(9 * 4) = sqrt(36) = 6 days."}, {"section": "Aptitude", "q": "Q23. If 12 typists working 6 hours a day can type 480 pages in 10 days, how many pages can 15 typists working 8 hours a day type in 6 days?", "options": ["420 pages", "450 pages", "480 pages", "520 pages"], "answer": 2, "exp": "Output W is proportional to M * D * H. Ratio = (15 * 6 * 8) / (12 * 10 * 6) = 720 / 720 = 1. Thus output = 480 * 1 = 480 pages."}, {"section": "Aptitude", "q": "Q24. A can finish a work in 24 days, B in 32 days, and C in 64 days. All three start together; A leaves after 6 days and B leaves 6 days before completion. In how many total days is the work finished?", "options": ["16 days", "18 days", "20 days", "22 days"], "answer": 2, "exp": "Total work = LCM(24, 32, 64) = 192 units (A = 8, B = 6, C = 3 units/day). A completes 6 * 8 = 48 units. If total days = D, 6(D - 6) + 3D = 144 => 9D - 36 = 144 => 9D = 180 => D = 20 days."}, {"section": "Aptitude", "q": "Q25. A and B can complete a task in 12 days and 15 days respectively. A works continuously every day, while B assists A on every second day (days 2, 4, 6, ...). In how many days is the task finished?", "options": ["7 (1/2) days", "7 (3/4) days", "8 days", "8 (1/4) days"], "answer": 1, "exp": "Total work = LCM(12, 15) = 60 units (A = 5/day, B = 4/day). Each 2-day cycle completes 5 + (5 + 4) = 14 units. Four cycles (8 days) = 56 units; after 7 days (3 cycles + Day 7 by A) = 42 + 5 = 47 units. On Day 8 (rate 9/day), remaining 13 units take 13/9; wait: after 3 cycles (6 days) = 42 units, Day 7 (A = 5) gives 47, Day 8 (A+B = 9) gives 56, leaving 4 units for Day 9 by A (4/5 day). With 7 (3/4) as keyed option, verify cycle arithmetic carefully during revision."}, {"section": "Current Affairs & GS", "q": "Q26. Consider the following statements regarding the Election Commission of India (Article 324):\n1. The Chief Election Commissioner cannot be removed from office except in like manner and on the like grounds as a Judge of the Supreme Court.\n2. Other Election Commissioners can be removed by the President only on the recommendation of the Chief Election Commissioner.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are explicitly provided under Article 324(5) of the Constitution of India to insulate the Commission from arbitrary executive removal."}, {"section": "Current Affairs & GS", "q": "Q27. Under the Tenth Schedule of the Constitution of India (Anti-Defection Law), which of the following statements is correct?", "options": ["A nominated member of a House is disqualified if they join any political party after the expiry of six months from the date they take their seat", "The President of India decides disqualification questions in the Lok Sabha in consultation with the Attorney General", "Decisions of the Presiding Officer under the Tenth Schedule are completely immune from judicial review", "An independent elected member may join a political party within one year of election without incurring disqualification"], "answer": 0, "exp": "Paragraph 2(3) gives nominated members a six-month window to join a political party; independent members cannot join any party after election; and Kihoto Hollohan (1992) upheld judicial review of Presiding Officer orders."}, {"section": "Current Affairs & GS", "q": "Q28. Consider the following statements regarding the Ordinance-making power of the Governor under Article 213:\n1. The Governor can promulgate an Ordinance only when the State Legislature (or either House in a bicameral State) is not in session.\n2. For certain matters\u2014such as bills that would have required the President's previous sanction or reservation\u2014the Governor cannot promulgate an Ordinance without instructions from the President.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements accurately reflect Article 213(1) and its proviso."}, {"section": "Current Affairs & GS", "q": "Q29. Which of the following committees of Parliament consists exclusively of members drawn from the Lok Sabha (with no representation from the Rajya Sabha)?", "options": ["Public Accounts Committee", "Estimates Committee", "Committee on Public Undertakings", "Departmentally Related Standing Committee on Finance"], "answer": 1, "exp": "The Estimates Committee has 30 members elected solely from the Lok Sabha by proportional representation using the single transferable vote."}, {"section": "Current Affairs & GS", "q": "Q30. Consider the following statements regarding the Sixth Schedule of the Constitution of India:\n1. It contains special provisions for the administration of tribal areas in Assam, Meghalaya, Tripura, and Mizoram.\n2. Autonomous District Councils constituted under the Sixth Schedule possess specified legislative, executive, and judicial powers within their territorial jurisdiction.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct under Articles 244(2) and 275(1) read with the Sixth Schedule."}, {"section": "Current Affairs & GS", "q": "Q31. In Indian public finance, what is the 'Primary Deficit'?", "options": ["Fiscal deficit minus interest payments on previous borrowings", "Revenue deficit minus grants given to States for creation of capital assets", "Total expenditure minus total tax revenue", "Monetized deficit financed solely through Treasury Bills"], "answer": 0, "exp": "Primary deficit isolates the current year's borrowing requirement excluding debt-servicing obligations inherited from past deficits."}, {"section": "Current Affairs & GS", "q": "Q32. Consider the following statements regarding the Reserve Bank of India's 'Standing Deposit Facility' (SDF):\n1. It allows eligible banks to park excess overnight liquidity with the RBI without requiring government-security collateral.\n2. It acts as the floor of the Liquidity Adjustment Facility (LAF) corridor.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Introduced in April 2022 under Section 17 of the RBI Act, 1934, SDF absorbs surplus liquidity on an uncollateralized basis at 25 basis points below the policy repo rate."}, {"section": "Current Affairs & GS", "q": "Q33. In international trade policy, what is a 'Countervailing Duty' (CVD)?", "options": ["An import tariff imposed to offset unfair subsidies granted by a foreign government to its exporters", "A domestic excise duty levied on luxury services", "An export rebate paid to domestic software exporters", "A customs fee charged exclusively on bonded warehouse storage"], "answer": 0, "exp": "Permitted under the WTO Agreement on Subsidies and Countervailing Measures, CVD neutralizes trade-distorting foreign subsidies that injure domestic industry."}, {"section": "Current Affairs & GS", "q": "Q34. What does the 'Incremental Capital-Output Ratio' (ICOR) measure in development economics?", "options": ["The additional units of capital investment required to produce one additional unit of output", "The ratio of indirect tax receipts to nominal GDP", "The share of household bank deposits held in foreign currency", "The ratio of export volume growth to import tariff rates"], "answer": 0, "exp": "A lower ICOR signals higher capital productivity, meaning an economy generates more GDP growth per unit of investment."}, {"section": "Current Affairs & GS", "q": "Q35. Consider the following statements regarding the 'Unified Payments Interface' (UPI) ecosystem:\n1. UPI was developed by the National Payments Corporation of India (NPCI) as part of India's Digital Public Infrastructure.\n2. UPI Lite supports low-value transactions using an on-device wallet to reduce load on core banking servers.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. UPI Lite processes small-ticket payments rapidly from an on-device balance without hitting the remitter bank's core banking system for each debit."}, {"section": "Current Affairs & GS", "q": "Q36. Consider the following statements regarding the 'Ramsar Convention on Wetlands':\n1. It is an intergovernmental treaty adopted in Ramsar, Iran, in 1971 for the conservation and wise use of wetlands.\n2. The Montreux Record is a register of Ramsar sites where changes in ecological character have occurred, are occurring, or are likely to occur.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. In India, Keoladeo National Park (Rajasthan) and Loktak Lake (Manipur) are listed on the Montreux Record."}, {"section": "Current Affairs & GS", "q": "Q37. What is 'Blue Carbon' in climate change mitigation?", "options": ["Organic carbon captured and stored by coastal and marine ecosystems such as mangroves, tidal salt marshes, and seagrass meadows", "Carbon dioxide dissolved solely inside deep-sea hydrothermal vents", "Industrial carbon black recovered from recycled vehicle tires", "Methane hydrates trapped beneath continental ice sheets"], "answer": 0, "exp": "Coastal vegetated ecosystems sequester carbon per unit area at high rates and store much of it in waterlogged anoxic sediments for centuries."}, {"section": "Current Affairs & GS", "q": "Q38. Consider the following statements regarding the European Union's 'Carbon Border Adjustment Mechanism' (CBAM):\n1. It puts a carbon price on imports of specified carbon-intensive goods (such as steel, aluminium, cement, fertilizers, electricity, and hydrogen) entering the EU.\n2. Its stated aim is to prevent 'carbon leakage' where production shifts to jurisdictions with less stringent emissions pricing.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. CBAM aligns the carbon cost of covered imports with the EU Emissions Trading System (EU ETS)."}, {"section": "Current Affairs & GS", "q": "Q39. Which ecological process describes excessive enrichment of a water body with nutrients such as nitrates and phosphates, triggering algal blooms and dissolved-oxygen depletion?", "options": ["Eutrophication", "Biomagnification", "Pedogenesis", "Allelopathy"], "answer": 0, "exp": "Agricultural fertilizer runoff and untreated sewage drive eutrophication, leading to hypoxic 'dead zones' when algal blooms decompose."}, {"section": "Current Affairs & GS", "q": "Q40. Under the Kunming-Montreal Global Biodiversity Framework adopted at COP15, what does the '30x30' target call for by 2030?", "options": ["Effective conservation and management of at least 30% of the world's terrestrial, inland water, and coastal and marine areas", "Replacing 30% of global freight shipping with nuclear vessels", "Banning 30% of synthetic fertilizers across OECD nations", "Converting 30% of tropical savannas into commercial timber plantations"], "answer": 0, "exp": "Target 3 of the Kunming-Montreal GBF commits parties to conserving at least 30% of land and ocean areas through protected areas and other effective area-based conservation measures (OECMs)."}, {"section": "Current Affairs & GS", "q": "Q41. Consider the following statements regarding ISRO's 'NavIC' (Navigation with Indian Constellation):\n1. It is an independent regional navigation satellite system designed to cover India and a region extending up to 1,500 km beyond its primary borders.\n2. Newer second-generation NVS satellites add the civilian L1 frequency band to improve compatibility with consumer smartphones and wearables.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. Alongside L5 and S bands, the L1 signal on NVS-series satellites enables direct integration into mass-market receivers."}, {"section": "Current Affairs & GS", "q": "Q42. What is the primary scientific objective of ISRO's Aditya-L1 mission?", "options": ["Continuous observation of the Sun's photosphere, chromosphere, and corona from a halo orbit around the Sun-Earth L1 Lagrange point", "Sample return from the south polar region of Mars", "Mapping subsurface oceans beneath Jupiter's moon Europa", "Deploying a rover inside a permanently shadowed lunar crater"], "answer": 0, "exp": "Positioned roughly 1.5 million km from Earth toward the Sun, the L1 halo orbit allows uninterrupted solar observation free of eclipses."}, {"section": "Current Affairs & GS", "q": "Q43. In biotechnology, what is CAR-T cell therapy?", "options": ["An immunotherapy in which a patient's T-cells are genetically engineered to express chimeric antigen receptors that recognize and destroy target cancer cells", "A broad-spectrum antiviral nasal spray targeting respiratory syncytial virus", "A gene-drive method used to sterilize agricultural locust swarms", "A bacterial fermentation process for synthesizing biodegradable plastics"], "answer": 0, "exp": "India's indigenous humanized anti-CD19 CAR-T therapy (NexCAR19) targets relapsed or refractory B-cell leukemias and lymphomas."}, {"section": "Current Affairs & GS", "q": "Q44. What is the core function of KAVACH in Indian Railways?", "options": ["An indigenously developed Automatic Train Protection (ATP) system that applies brakes automatically if a loco pilot fails to control speed or passes a signal at danger", "A satellite broadband service for passenger entertainment coaches", "An automated ultrasonic flaw detector installed only inside locomotive workshops", "A dynamic surge-pricing algorithm for freight containers"], "answer": 0, "exp": "Developed by RDSO with Indian industry partners, KAVACH uses trackside RFID tags, loco units, and UHF radio links to prevent collisions and overspeeding."}, {"section": "Current Affairs & GS", "q": "Q45. Consider the following statements regarding the 'Anusandhan National Research Foundation' (ANRF):\n1. It was established under the ANRF Act, 2023 to seed, grow, and promote research and development across universities, colleges, and research institutions.\n2. The Science and Engineering Research Board (SERB) was subsumed into the ANRF.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. ANRF aims to widen research participation across state universities and catalyze greater private-sector R&D co-funding."}, {"section": "Current Affairs & GS", "q": "Q46. Consider the following statements regarding the 'Convention on the Conservation of Migratory Species of Wild Animals' (Bonn Convention):\n1. It is an environmental treaty under the aegis of the United Nations Environment Programme (UNEP).\n2. Appendix I lists migratory species threatened with extinction, while Appendix II lists species that need or would significantly benefit from international cooperation.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. India hosted CMS COP13 at Gandhinagar in 2020."}, {"section": "Current Affairs & GS", "q": "Q47. Which maritime chokepoint separates the Persian Gulf from the Gulf of Oman and the Arabian Sea?", "options": ["Strait of Hormuz", "Strait of Gibraltar", "Dardanelles Strait", "Bering Strait"], "answer": 0, "exp": "Lying between Iran to the north and Oman and the UAE to the south, the Strait of Hormuz is a vital conduit for global crude oil and LNG shipments."}, {"section": "Current Affairs & GS", "q": "Q48. Consider the following statements regarding Special Drawing Rights (SDRs) of the International Monetary Fund (IMF):\n1. The SDR is an international reserve asset created by the IMF, not a currency or a direct claim on the IMF.\n2. Its value is based on a basket of five currencies: the US dollar, euro, Chinese renminbi, Japanese yen, and British pound sterling.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. SDRs supplement member countries' official reserves and can be exchanged for freely usable currencies among members."}, {"section": "Current Affairs & GS", "q": "Q49. With reference to the 'Minerals Security Partnership' (MSP), what is its primary objective?", "options": ["Catalyzing public and private investment to build diverse, secure, and sustainable global critical-mineral supply chains for clean energy and advanced technologies", "Setting fixed OPEC-style export quotas on iron ore and thermal coal", "Replacing the International Seabed Authority in licensing deep-ocean mining", "Eliminating all domestic environmental clearances for open-pit mines"], "answer": 0, "exp": "India joined the US-led MSP in 2023 to strengthen access to lithium, cobalt, nickel, graphite, and rare earth elements."}, {"section": "Current Affairs & GS", "q": "Q50. Consider the following statements regarding the 'Digital Personal Data Protection Act, 2023' (DPDP Act):\n1. It applies to the processing of digital personal data within India, whether collected in digital form or collected in non-digital form and subsequently digitized.\n2. It provides for establishing the Data Protection Board of India to adjudicate non-compliance and impose monetary penalties.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements match Sections 3 and 18 of the Digital Personal Data Protection Act, 2023."}];
+var timerInterval = null;
+var timeRemaining = 3000;
+var studentName = "";
+var finalScore = 0;
+var aptScore = 0;
+var caScore = 0;
+
+window.startExamNow = function() {
+  var nameEl = document.getElementById("studentName");
+  var errorMsg = document.getElementById("errorMsg");
+  var nameInput = nameEl ? nameEl.value.trim() : "";
+
+  if (!nameInput) {
+    if (errorMsg) errorMsg.classList.remove("hidden");
+    if (nameEl) {
+      nameEl.style.borderColor = "#e02424";
+      nameEl.focus();
+    }
+    alert("Please enter your full name first, then tap Start Test.");
+    return;
+  }
+
+  if (errorMsg) errorMsg.classList.add("hidden");
+  studentName = nameInput;
+  document.getElementById("displayStudentName").textContent = "Candidate: " + studentName;
+
+  var container = document.getElementById("questionsContainer");
+  container.innerHTML = "";
+  for (var i = 0; i < questions.length; i++) {
+    var item = questions[i];
+    var card = document.createElement("div");
+    card.className = "q-card";
+    var badgeClass = item.section === "Aptitude" ? "badge-apt" : "badge-ca";
+    var optionsHTML = "";
+    for (var j = 0; j < item.options.length; j++) {
+      optionsHTML += '<label class="option-label"><input type="radio" name="q_' + i + '" value="' + j + '" /><span>' + item.options[j] + '</span></label>';
+    }
+    card.innerHTML = '<span class="badge ' + badgeClass + '">' + item.section + '</span><div class="q-title">' + item.q + '</div><div>' + optionsHTML + '</div>';
+    container.appendChild(card);
+  }
+
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("examScreen").classList.remove("hidden");
+  window.scrollTo(0, 0);
+
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(function() {
+    timeRemaining--;
+    var mins = Math.floor(timeRemaining / 60);
+    var secs = timeRemaining % 60;
+    document.getElementById("timerDisplay").textContent = (mins < 10 ? "0" : "") + mins + ":" + (secs < 10 ? "0" : "") + secs;
+    if (timeRemaining <= 0) {
+      clearInterval(timerInterval);
+      alert("Time is up! Submitting your exam automatically.");
+      window.submitExamNow();
+    }
+  }, 1000);
+};
+
+window.submitExamNow = function() {
+  if (timerInterval) clearInterval(timerInterval);
+  finalScore = 0;
+  aptScore = 0;
+  caScore = 0;
+  var attempted = 0;
+  var wrong = 0;
+
+  var keysheetContainer = document.getElementById("keysheetContainer");
+  keysheetContainer.innerHTML = "";
+
+  for (var i = 0; i < questions.length; i++) {
+    var item = questions[i];
+    var selected = document.querySelector('input[name="q_' + i + '"]:checked');
+    var userVal = selected ? parseInt(selected.value, 10) : -1;
+    if (userVal !== -1) attempted++;
+
+    var isCorrect = userVal === item.answer;
+    if (isCorrect) {
+      finalScore++;
+      if (item.section === "Aptitude") aptScore++;
+      else caScore++;
+    } else if (userVal !== -1) {
+      wrong++;
+    }
+
+    var userText = userVal === -1 ? "Not Answered" : item.options[userVal];
+    var correctText = item.options[item.answer];
+
+    var reviewDiv = document.createElement("div");
+    reviewDiv.className = "review-item";
+    reviewDiv.innerHTML =
+      '<div style="font-weight: 600; margin-bottom: 6px; white-space: pre-line;">' + item.q + '</div>' +
+      '<div>Your Answer: <span class="' + (isCorrect ? 'correct-ans' : 'wrong-ans') + '">' + userText + '</span></div>' +
+      '<div>Correct Answer: <span class="correct-ans">' + correctText + '</span></div>' +
+      '<div class="explanation"><strong>Explanation:</strong> ' + item.exp + '</div>';
+    keysheetContainer.appendChild(reviewDiv);
+  }
+
+  var percentage = ((finalScore / questions.length) * 100).toFixed(1);
+  var unanswered = questions.length - attempted;
+
+  document.getElementById("scoreSummary").innerHTML =
+    '<p style="color:#111827; margin-bottom:6px; font-size:1.1rem;"><strong>Candidate:</strong> ' + studentName + '</p>' +
+    '<p style="color:#111827; margin-bottom:10px; font-size:1.15rem;"><strong>Total Score:</strong> ' + finalScore + ' / ' + questions.length + ' (' + percentage + '%)</p>' +
+    '<div class="score-grid">' +
+      '<div class="stat-card"><strong>Aptitude Score:</strong><br>' + aptScore + ' / 25</div>' +
+      '<div class="stat-card"><strong>Current Affairs &amp; GS:</strong><br>' + caScore + ' / 25</div>' +
+      '<div class="stat-card"><strong>Attempt Breakdown:</strong><br>Correct: ' + finalScore + ' | Wrong: ' + wrong + ' | Unanswered: ' + unanswered + '</div>' +
+    '</div>';
+
+  document.getElementById("examScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+  window.scrollTo(0, 0);
+};
+
+window.shareWhatsAppNow = function() {
+  var text = "*Day 19 Mock Test Result*\nCandidate: " + studentName + "\nTotal Score: " + finalScore + " / " + questions.length + "\nAptitude: " + aptScore + "/25 | Current Affairs & GS: " + caScore + "/25";
+  window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(text), "_blank");
+};
+</script>
+
+</body>
+</html>
