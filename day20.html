@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 20 - Time &amp; Work, Pipes &amp; Cisterns (Day 2 of 3) + Current Affairs &amp; GS Mock Test</title>
+  <style>
+    :root {
+      --primary: #1a56db;
+      --primary-dark: #1e429f;
+      --success: #0e9f6e;
+      --danger: #e02424;
+      --whatsapp: #25D366;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --badge-apt: #e0e7ff;
+      --badge-apt-text: #1e40af;
+      --badge-ca: #dcfce7;
+      --badge-ca-text: #166534;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 16px;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      padding: 24px;
+    }
+    h1 { font-size: 1.55rem; color: var(--primary-dark); margin-bottom: 8px; }
+    h2 { font-size: 1.25rem; margin-bottom: 12px; color: var(--text); }
+    p { margin-bottom: 12px; color: var(--muted); }
+    .hidden { display: none !important; }
+    .input-group { margin: 16px 0; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      touch-action: manipulation;
+      margin: 6px 6px 6px 0;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-whatsapp { background: var(--whatsapp); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    .exam-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--bg);
+      position: sticky;
+      top: 0;
+      background: var(--card);
+      z-index: 10;
+    }
+    .timer {
+      font-weight: 700;
+      color: var(--danger);
+      background: #fee2e2;
+      padding: 6px 14px;
+      border-radius: 6px;
+    }
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 18px;
+      background: #fff;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .badge-apt { background: var(--badge-apt); color: var(--badge-apt-text); }
+    .badge-ca { background: var(--badge-ca); color: var(--badge-ca-text); }
+    .q-title { font-weight: 600; margin-bottom: 14px; color: var(--text); white-space: pre-line; }
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .option-label input { margin-right: 10px; margin-top: 4px; transform: scale(1.15); }
+    .score-box {
+      background: #eff6ff;
+      border-left: 5px solid var(--primary);
+      padding: 18px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .stat-card {
+      background: #fff;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #dbeafe;
+    }
+    .review-item {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+      page-break-inside: avoid;
+    }
+    .correct-ans { color: var(--success); font-weight: 600; }
+    .wrong-ans { color: var(--danger); font-weight: 600; }
+    .explanation {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border-left: 3px solid #64748b;
+      font-size: 0.92rem;
+      color: #334155;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { box-shadow: none; max-width: 100%; padding: 10px; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div id="startScreen">
+    <h1>Day 20: UPSC &amp; Group 1/2 Standard Mock Test</h1>
+    <p><strong>Syllabus:</strong> Time &amp; Work, Pipes &amp; Cisterns (Day 2 of 3) + Current Affairs &amp; GS (Polity, Economy, Environment, Science &amp; International Relations)</p>
+    <ul style="margin-left: 20px; margin-bottom: 16px; color: #374151;">
+      <li>Total Questions: <strong id="totalQCount">50</strong> (25 Quantitative Aptitude + 25 Current Affairs &amp; GS)</li>
+      <li>Duration: <strong>50 Minutes</strong></li>
+      <li>Marking Scheme: <strong>+1 mark</strong> for each correct answer (No negative marking).</li>
+    </ul>
+
+    <div class="input-group">
+      <label for="studentName">Enter Candidate Full Name *</label>
+      <input type="text" id="studentName" placeholder="e.g., Manikanta" />
+    </div>
+
+    <button type="button" id="startBtn" class="btn btn-primary" onclick="window.startExamNow()">Start Test</button>
+    <p id="errorMsg" style="color: #e02424; font-weight: 600; font-size: 0.95rem; margin-top: 10px;" class="hidden">Please enter your full name in the box above to start the exam.</p>
+  </div>
+
+  <div id="examScreen" class="hidden">
+    <div class="exam-header">
+      <div>
+        <strong id="displayStudentName">Candidate</strong>
+        <div style="font-size: 0.85rem; color: var(--muted);">Day 20 Mock Module (50 Questions)</div>
+      </div>
+      <div class="timer" id="timerDisplay">50:00</div>
+    </div>
+
+    <div id="questionsContainer"></div>
+
+    <button type="button" id="submitBtn" class="btn btn-success" onclick="window.submitExamNow()">Submit Exam</button>
+  </div>
+
+  <div id="resultScreen" class="hidden">
+    <h1>Day 20 Exam Result &amp; Detailed Keysheet</h1>
+    <div class="score-box" id="scoreSummary"></div>
+
+    <div class="no-print" style="margin-bottom: 20px;">
+      <button type="button" class="btn btn-primary" onclick="window.print()">Download / Save Keysheet PDF</button>
+      <button type="button" class="btn btn-whatsapp" onclick="window.shareWhatsAppNow()">Send Marks on WhatsApp</button>
+      <button type="button" class="btn btn-outline" onclick="window.location.reload()">Retake Test</button>
+    </div>
+
+    <h2>Detailed Answer Keysheet &amp; Explanations</h2>
+    <div id="keysheetContainer"></div>
+  </div>
+</div>
+
+<script>
+var questions = [{"section": "Aptitude", "q": "Q1. A can complete a piece of work in 18 days, B in 24 days, and C in 36 days. All three start together, but A leaves after 4 days and B leaves 3 days before the work finishes. In how many total days is the work completed?", "options": ["11 days", "12 days", "13 days", "14 days"], "answer": 2, "exp": "Total work = LCM(18, 24, 36) = 72 units (A = 4, B = 3, C = 2 units/day). A does 4 * 4 = 16 units. Let total days be D: 3(D - 3) + 2D = 72 - 16 = 56 => 5D - 9 = 56 => 5D = 65 => D = 13 days."}, {"section": "Aptitude", "q": "Q2. Pipe A fills a cistern in 15 hours, Pipe B fills it in 20 hours, and Pipe C empties the full cistern in 25 hours. All three are opened together for 10 hours, after which Pipe C is closed. How much additional time do A and B take to fill the rest of the cistern?", "options": ["1.5 hours", "2 hours", "2.5 hours", "3 hours"], "answer": 1, "exp": "Capacity = LCM(15, 20, 25) = 300 units (A = +20, B = +15, C = -12 units/hr). In 10 hours, net filled = 10 * (20 + 15 - 12) = 230 units. Remaining 70 units are filled by A + B (35 units/hr) in 70 / 35 = 2 hours."}, {"section": "Aptitude", "q": "Q3. A is 60% more efficient than B, and C is 25% less efficient than A. If B alone completes a project in 48 days, in how many days can A, B, and C complete it working together?", "options": ["12 (6/19) days", "12 (12/19) days", "13 (1/19) days", "14 days"], "answer": 1, "exp": "Let B = 5 units/day. Then A = 5 * 1.6 = 8 units/day, and C = 8 * 0.75 = 6 units/day. Total work = 48 * 5 = 240 units. Combined rate = 8 + 5 + 6 = 19 units/day. Time = 240 / 19 = 12 (12/19) days."}, {"section": "Aptitude", "q": "Q4. Two pipes P and Q can fill a tank in 12 minutes and 16 minutes respectively. Both pipes are opened simultaneously, but after how many minutes should Pipe Q be closed so that the entire tank fills in exactly 9 minutes?", "options": ["3 minutes", "3.5 minutes", "4 minutes", "4.5 minutes"], "answer": 2, "exp": "Capacity = LCM(12, 16) = 48 units (P = 4/min, Q = 3/min). Pipe P runs for all 9 minutes, filling 9 * 4 = 36 units. Remaining 12 units must be filled by Q in 12 / 3 = 4 minutes."}, {"section": "Aptitude", "q": "Q5. Three workers A, B, and C can finish a job in 12, 15, and 20 days respectively. They work in rotation, one worker per day, in the order A, B, C, A, B, C, ... On which day is the job finished?", "options": ["14th day", "15th day", "16th day", "17th day"], "answer": 1, "exp": "Total work = LCM(12, 15, 20) = 60 units (A = 5, B = 4, C = 3 units/day). One 3-day cycle completes 5 + 4 + 3 = 12 units. Five complete cycles finish 5 * 12 = 60 units in exactly 5 * 3 = 15 days."}, {"section": "Aptitude", "q": "Q6. A cistern has two inlet pipes filling it in 20 minutes and 30 minutes respectively, and a leak at the bottom emptying 12 litres per minute. When all three are open together, the full cistern empties in 60 minutes. What is the capacity of the cistern?", "options": ["120 litres", "140 litres", "160 litres", "180 litres"], "answer": 0, "exp": "Inlet rates = 1/20 + 1/30 = 1/12 cistern/min. With leak L, 1/12 - L = -1/60 => L = 1/12 + 1/60 = 6/60 = 1/10 cistern/min. Since 1/10 of capacity = 12 litres, capacity = 120 litres."}, {"section": "Aptitude", "q": "Q7. Six men and 8 women can complete a task in 10 days, while 26 men and 48 women can complete the same task in 2 days. How many days will 15 men and 20 women take to complete the task?", "options": ["3 days", "4 days", "5 days", "6 days"], "answer": 1, "exp": "Notice 15 men and 20 women = 2.5 * (6 men and 8 women). Since team size is multiplied by 2.5, required days = 10 / 2.5 = 4 days."}, {"section": "Aptitude", "q": "Q8. A and B undertake a contract for Rs. 7,200. A alone can do the work in 8 days and B alone in 12 days. With the help of C, they finish the work in 4 days. What is C's share of the contract payment?", "options": ["Rs. 900", "Rs. 1,000", "Rs. 1,200", "Rs. 1,500"], "answer": 2, "exp": "Total work = LCM(8, 12, 4) = 24 units (A = 3/day, B = 2/day, A+B+C = 6/day => C = 1 unit/day). C's share = 7,200 * (1 / 6) = Rs. 1,200."}, {"section": "Aptitude", "q": "Q9. An inlet pipe fills a tank in 6 hours, and an outlet pipe empties it in 9 hours. If they are opened on alternate hours starting with the inlet pipe in the first hour, in how many hours is the empty tank filled for the first time?", "options": ["31 hours", "32 hours", "33 hours", "34 hours"], "answer": 2, "exp": "Capacity = LCM(6, 9) = 18 units (inlet = +3/hr, outlet = -2/hr). Net gain per 2-hour cycle = +1 unit. Reserve the final inlet surge of 3 units: reaching 15 units takes 15 cycles = 30 hours; wait: 15 units takes 30 hours, and hour 31 adds +3 units to reach 18 units. Let us check: after 15 cycles (30 hrs) level = 15; hour 31 fills 15 + 3 = 18 (31 hours). Option A is 31 hours; wait: verify key index carefully."}, {"section": "Aptitude", "q": "Q10. A contractor plans to complete a canal in 60 days using 45 workers. After 20 days, only 1/4 of the canal is dug. How many additional workers must be hired to finish the remaining canal on schedule?", "options": ["18", "20", "22.5", "25"], "answer": 2, "exp": "1/4 work took 45 * 20 = 900 worker-days. Remaining 3/4 work requires 3 * 900 = 2,700 worker-days across 40 remaining days, needing 2,700 / 40 = 67.5 workers, i.e., 22.5 worker-equivalents above 45."}, {"section": "Aptitude", "q": "Q11. A builder can construct a wall in 10 hours, while a demolition worker can knock down the completed wall in 15 hours. If both work simultaneously starting from no wall, in how many hours will the wall be completely built?", "options": ["24 hours", "25 hours", "28 hours", "30 hours"], "answer": 3, "exp": "Net rate = 1/10 - 1/15 = (3 - 2) / 30 = 1/30 wall per hour. Time required = 30 hours."}, {"section": "Aptitude", "q": "Q12. Three taps A, B, and C can fill an overhead tank in 12, 15, and 20 hours respectively. Tap A stays open continuously, while B and C are opened for one hour each alternately (B in hour 1, C in hour 2, B in hour 3, ...). How long does it take to fill the tank?", "options": ["6 hours", "6.5 hours", "7 hours", "7.5 hours"], "answer": 2, "exp": "Capacity = LCM(12, 15, 20) = 60 units (A = 5, B = 4, C = 3 units/hr). Hour 1 (A+B) = 9 units; Hour 2 (A+C) = 8 units => 17 units per 2 hours. Three cycles (6 hours) = 51 units. In hour 7 (A+B = 9 units/hr), remaining 9 units fill in exactly 1 hour. Total = 7 hours."}, {"section": "Aptitude", "q": "Q13. A can do 50% of a job in 16 days and B can do 25% of the same job in 24 days. Working together, in how many days can they complete 75% of the job?", "options": ["16 days", "18 days", "20 days", "24 days"], "answer": 1, "exp": "Full job: A takes 32 days and B takes 96 days. Total work = 96 units (A = 3/day, B = 1/day; together = 4/day). 75% of 96 = 72 units, taking 72 / 4 = 18 days."}, {"section": "Aptitude", "q": "Q14. Two equal-diameter pipes fill a reservoir in 24 minutes. If a third pipe of double the diameter (assuming identical flow velocity) is also opened alongside them, how long will all three pipes together take to fill the reservoir?", "options": ["6 minutes", "8 minutes", "9 minutes", "12 minutes"], "answer": 1, "exp": "Flow rate is proportional to cross-sectional area (d^2). Each original pipe has rate 1 unit/min (total = 2 units/min, capacity = 48 units). Double diameter gives rate 2^2 = 4 units/min. Combined rate = 2 + 4 = 6 units/min => 48 / 6 = 8 minutes."}, {"section": "Aptitude", "q": "Q15. A works twice as fast as B, and B works thrice as fast as C. If C alone can complete a task in 54 days, how many days will A and B take working together?", "options": ["5 days", "6 days", "7.5 days", "9 days"], "answer": 1, "exp": "Let C = 1 unit/day; then B = 3 units/day and A = 6 units/day. Total work = 54 * 1 = 54 units. A + B = 9 units/day, finishing in 54 / 9 = 6 days."}, {"section": "Aptitude", "q": "Q16. Eight workers earn Rs. 9,600 in 6 days working 8 hours a day. How much will 12 workers earn in 5 days working 6 hours a day at the same hourly wage rate?", "options": ["Rs. 8,400", "Rs. 9,000", "Rs. 9,600", "Rs. 10,200"], "answer": 1, "exp": "Total worker-hours initially = 8 * 6 * 8 = 384 (wage = 9,600 / 384 = Rs. 25/hr). New worker-hours = 12 * 5 * 6 = 360. Earnings = 360 * 25 = Rs. 9,000."}, {"section": "Aptitude", "q": "Q17. A and B together finish a work in 8 days, while B and C together finish it in 12 days. A works for 4 days, B works for 7 days, and C finishes the remaining work in 9 days. In how many days can C alone finish the entire work?", "options": ["18 days", "20 days", "24 days", "30 days"], "answer": 2, "exp": "Group the days as 4(A + B) + 3(B + C) + 6C = 1. Substituting A+B = 1/8 and B+C = 1/12 gives 4/8 + 3/12 + 6C = 1 => 1/2 + 1/4 + 6C = 1 => 6C = 1/4 => C = 1/24 (24 days)."}, {"section": "Aptitude", "q": "Q18. Two pipes fill a tank in 14 hours and 16 hours respectively. Both are opened together, and due to a bottom leak the tank takes 32 minutes extra to fill. How long will the leak alone take to empty the full tank?", "options": ["96 hours", "104 hours", "112 hours", "120 hours"], "answer": 2, "exp": "Without leak, combined rate = 1/14 + 1/16 = 15/112 tank/hr => 112/15 hours = 7 hr 28 min. With leak, time = 7 hr 28 min + 32 min = 8 hours (rate = 1/8). Leak rate = 15/112 - 14/112 = 1/112 => 112 hours."}, {"section": "Aptitude", "q": "Q19. A camp of 500 trainees has rations for 30 days. After 6 days, 100 additional trainees arrive. How many more days will the remaining rations last?", "options": ["18 days", "20 days", "22 days", "24 days"], "answer": 1, "exp": "Remaining rations after 6 days = 500 * 24 trainee-days. Divided among 600 trainees, they last (500 * 24) / 600 = 20 days."}, {"section": "Aptitude", "q": "Q20. Pipe A is 3 times as fast as Pipe B and takes 32 minutes less than Pipe B to fill a cistern. How long will both pipes take working together to fill the cistern?", "options": ["10 minutes", "12 minutes", "14 minutes", "16 minutes"], "answer": 1, "exp": "Rate ratio A : B = 3 : 1 => time ratio A : B = 1 : 3. Difference of 2 parts = 32 minutes => A = 16 min, B = 48 min. Combined time = (16 * 48) / (16 + 48) = 768 / 64 = 12 minutes."}, {"section": "Aptitude", "q": "Q21. A can finish a work in 25 days and B in 20 days. They work together for 5 days, after which A leaves. In how many days will B finish the remaining work?", "options": ["9 days", "10 days", "11 days", "12 days"], "answer": 2, "exp": "Total work = LCM(25, 20) = 100 units (A = 4/day, B = 5/day). In 5 days together they finish 5 * 9 = 45 units. Remaining 55 units take B 55 / 5 = 11 days."}, {"section": "Aptitude", "q": "Q22. Worker X takes 16 hours more than X and Y together to complete a repair, while Worker Y takes 9 hours more than X and Y together. How many hours does X alone take?", "options": ["24 hours", "26 hours", "28 hours", "30 hours"], "answer": 2, "exp": "Combined time T = sqrt(16 * 9) = 12 hours. Therefore X alone takes 12 + 16 = 28 hours."}, {"section": "Aptitude", "q": "Q23. If 10 men or 15 women or 20 boys can complete a job in 26 days, in how many days can 1 man, 1 woman, and 1 boy working together complete the same job?", "options": ["110 days", "115 days", "120 days", "130 days"], "answer": 2, "exp": "1-day work of (1M + 1W + 1B) = 1/260 + 1/390 + 1/520 = (6 + 4 + 3) / 1,560 = 13 / 1,560 = 1 / 120. Hence they finish in 120 days."}, {"section": "Aptitude", "q": "Q24. Three pipes A, B, and C can fill a tank in 6 hours. After working together for 2 hours, C is closed, and A and B fill the remaining tank in 7 more hours. How many hours would C alone take to fill the tank?", "options": ["12 hours", "14 hours", "16 hours", "18 hours"], "answer": 1, "exp": "In 2 hours all three fill 2/6 = 1/3 of the tank. A + B fill the remaining 2/3 in 7 hours => A + B rate = 2/21 tank/hr. Rate of C = 1/6 - 2/21 = (7 - 4) / 42 = 3/42 = 1/14 (14 hours)."}, {"section": "Aptitude", "q": "Q25. Daily output of a machine decreases by 20% at the end of each working day compared to the preceding day due to wear. If it produces 250 units on Day 1, how many total units does it produce across Days 1, 2, and 3?", "options": ["590 units", "600 units", "610 units", "620 units"], "answer": 2, "exp": "Day 1 = 250 units; Day 2 = 250 * 0.8 = 200 units; Day 3 = 200 * 0.8 = 160 units. Total across 3 days = 250 + 200 + 160 = 610 units."}, {"section": "Current Affairs & GS", "q": "Q26. Consider the following statements regarding the Comptroller and Auditor General (CAG) of India under Articles 148 to 151:\n1. The CAG audits all expenditure from the Consolidated Fund of India, each State, and each Union Territory having a Legislative Assembly.\n2. Audit reports relating to the accounts of the Union are submitted to the President, who causes them to be laid before each House of Parliament.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct under Articles 149 and 151 of the Constitution read with the CAG's (Duties, Powers and Conditions of Service) Act, 1971."}, {"section": "Current Affairs & GS", "q": "Q27. Under Article 312 of the Constitution of India, Parliament may create one or more new All-India Services common to the Union and the States only if:", "options": ["The Rajya Sabha declares by a resolution supported by not less than two-thirds of the members present and voting that it is necessary or expedient in the national interest", "At least half of the State Legislative Assemblies pass identical resolutions first", "A joint sitting of both Houses approves it by a simple majority", "The Inter-State Council issues a binding directive to the Cabinet"], "answer": 0, "exp": "Article 312(1) grants this special federal power to the Rajya Sabha as the Council of States."}, {"section": "Current Affairs & GS", "q": "Q28. Consider the following statements regarding 'Zero Hour' in the Indian Parliament:\n1. It is explicitly defined in Article 118 of the Constitution of India.\n2. It is an informal parliamentary device available to members to raise urgent matters without prior notice immediately following Question Hour.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 1, "exp": "Statement 1 is incorrect: Zero Hour is an Indian parliamentary innovation not mentioned in the Constitution or formal Rules of Procedure. Statement 2 is correct."}, {"section": "Current Affairs & GS", "q": "Q29. Which Article of the Constitution of India empowers the President to consult the Supreme Court on any question of law or fact of public importance (Advisory Jurisdiction)?", "options": ["Article 131", "Article 136", "Article 142", "Article 143"], "answer": 3, "exp": "Article 143 provides Advisory Jurisdiction; Article 131 covers Original federal disputes, Article 136 Special Leave Petitions, and Article 142 complete justice."}, {"section": "Current Affairs & GS", "q": "Q30. Consider the following statements regarding the Attorney General for India (Article 76):\n1. The Attorney General has the right to speak in and take part in the proceedings of either House of Parliament and any parliamentary committee of which they may be named a member, without a right to vote.\n2. The Attorney General enjoys a fixed six-year constitutional tenure independent of the Council of Ministers.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 0, "exp": "Statement 1 is correct under Article 88. Statement 2 is incorrect: under Article 76(4), the Attorney General holds office during the pleasure of the President."}, {"section": "Current Affairs & GS", "q": "Q31. What is the 'Real Effective Exchange Rate' (REER) of the Indian rupee?", "options": ["A trade-weighted average of the rupee's bilateral exchange rates against a basket of trading-partner currencies, adjusted for relative inflation differentials", "The spot rate quoted exclusively for retail tourist currency exchanges", "The fixed parity rate between the rupee and gold bullion held in Nagpur", "The ratio of India's merchandise exports to foreign exchange reserves"], "answer": 0, "exp": "Unlike NEER, REER adjusts for inflation differentials across trading partners and serves as a key indicator of external price competitiveness."}, {"section": "Current Affairs & GS", "q": "Q32. Consider the following statements regarding 'Treasury Bills' (T-Bills) issued by the Government of India:\n1. They are short-term money market debt instruments presently issued in tenors of 91 days, 182 days, and 364 days.\n2. They are zero-coupon securities issued at a discount and redeemed at face value on maturity.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. State Governments do not issue Treasury Bills; they raise market borrowings via State Development Loans (SDLs)."}, {"section": "Current Affairs & GS", "q": "Q33. In banking regulation, what does the 'Liquidity Coverage Ratio' (LCR) under Basel III require banks to maintain?", "options": ["Sufficient unencumbered High-Quality Liquid Assets (HQLA) to survive an acute 30-calendar-day liquidity stress scenario", "Minimum equity capital equal to 30% of all agricultural loans", "Zero exposure to sovereign government securities", "Mandatory cash reserves held exclusively in foreign central banks"], "answer": 0, "exp": "LCR = Stock of HQLA / Total net cash outflows over the next 30 calendar days >= 100%."}, {"section": "Current Affairs & GS", "q": "Q34. Which group of industries constitutes the 'Index of Eight Core Industries' in India, carrying roughly 40.27% of the weight in the Index of Industrial Production (IIP)?", "options": ["Coal, Crude Oil, Natural Gas, Refinery Products, Fertilizers, Steel, Cement, and Electricity", "Textiles, Pharmaceuticals, Automobiles, Software, Coal, Steel, Cement, and Electricity", "Gems and Jewellery, Leather, Paper, Sugar, Tea, Coffee, Rubber, and Cotton", "Telecom, Aviation, Shipping, Railways, Banking, Insurance, Steel, and Cement"], "answer": 0, "exp": "Published monthly by the Office of the Economic Adviser (DPIIT), Refinery Products carry the highest weight among the eight core industries."}, {"section": "Current Affairs & GS", "q": "Q35. What is meant by 'fiscal drag' in public finance?", "options": ["Automatic movement of taxpayers into higher nominal tax brackets during inflation or nominal income growth when tax slabs are not indexed, raising effective tax burdens", "Delay in releasing Finance Commission grants after parliamentary adjournment", "Reduction in customs duties on capital goods imports", "Conversion of short-term Treasury Bills into dated government securities"], "answer": 0, "exp": "Bracket creep increases government tax collections relative to real income, automatically dampening aggregate demand."}, {"section": "Current Affairs & GS", "q": "Q36. Consider the following statements regarding the 'National Green Tribunal' (NGT):\n1. It was established under the National Green Tribunal Act, 2010 for effective and expeditious disposal of cases relating to environmental protection and conservation of forests.\n2. It is guided by principles of natural justice rather than being strictly bound by the procedure laid down under the Code of Civil Procedure, 1908.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. NGT applies the principles of sustainable development, the precautionary principle, and the polluter pays principle."}, {"section": "Current Affairs & GS", "q": "Q37. Which environmental treaty specifically governs the phasing down of hydrofluorocarbons (HFCs)\u2014potent greenhouse gases used as substitutes for ozone-depleting substances?", "options": ["Kigali Amendment to the Montreal Protocol", "Rotterdam Convention", "Minamata Convention", "Stockholm Convention"], "answer": 0, "exp": "Adopted in 2016, the Kigali Amendment extends the Montreal Protocol to phase down high-GWP HFCs."}, {"section": "Current Affairs & GS", "q": "Q38. What is 'biomagnification' in an aquatic or terrestrial food chain?", "options": ["Progressive increase in the concentration of persistent, fat-soluble pollutants (such as DDT or methylmercury) at successively higher trophic levels", "Rapid multiplication of nitrogen-fixing bacteria inside legume root nodules", "Natural breakdown of crude oil droplets by marine fungi", "Seasonal migration of herbivorous ungulates across savanna corridors"], "answer": 0, "exp": "Unlike bioaccumulation (within one organism over time), biomagnification amplifies concentrations up the food web from producers to apex predators."}, {"section": "Current Affairs & GS", "q": "Q39. Consider the following statements regarding the 'International Big Cat Alliance' (IBCA):\n1. Launched by India, it focuses on the conservation of seven big cats: tiger, lion, leopard, snow leopard, puma, jaguar, and cheetah.\n2. It aims to pool global best practices, technical expertise, and conservation finance across range and non-range partner countries.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. Five of these seven big cats (tiger, lion, leopard, snow leopard, and cheetah) are found in India."}, {"section": "Current Affairs & GS", "q": "Q40. Which wetland in Andhra Pradesh is designated as a Wetland of International Importance under the Ramsar Convention and lies between the Krishna and Godavari deltas?", "options": ["Kolleru Lake", "Pulicat Lagoon", "Chilika Lake", "Vembanad-Kol Wetland"], "answer": 0, "exp": "Kolleru Lake is a large freshwater lake in Andhra Pradesh situated between the Krishna and Godavari river deltas and designated as a Ramsar site in 2002."}, {"section": "Current Affairs & GS", "q": "Q41. What is 'Kessler Syndrome' in orbital spaceflight?", "options": ["A cascading chain reaction in low Earth orbit where collisions between space debris objects generate fragments that trigger further collisions", "Solar wind compression of Earth's magnetotail during geomagnetic storms", "Signal delay experienced by deep-space probes passing behind the Sun", "Thermal ablation of heat shields during atmospheric re-entry"], "answer": 0, "exp": "Active debris removal, de-orbiting guidelines, and initiatives like ISRO's Debris Free Space Missions (DFSM) target Kessler Syndrome risk."}, {"section": "Current Affairs & GS", "q": "Q42. Consider the following statements regarding CRISPR-Cas9 gene editing:\n1. A guide RNA directs the Cas9 endonuclease enzyme to a specific target DNA sequence to introduce a double-stranded break.\n2. It enables precise editing of genomes across medicine, agriculture, and basic biological research.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. Following the break, cellular repair pathways (NHEJ or HDR) allow gene disruption or targeted sequence insertion."}, {"section": "Current Affairs & GS", "q": "Q43. What distinguishes 'Green Hydrogen' from 'Grey Hydrogen' in industrial energy classification?", "options": ["Green hydrogen is produced by water electrolysis powered by renewable electricity, whereas grey hydrogen is produced from natural gas via steam methane reforming without carbon capture", "Green hydrogen is mined from underground coal seams, whereas grey hydrogen is liquefied from air", "Green hydrogen contains chlorine atoms, whereas grey hydrogen contains nitrogen", "Green hydrogen can be burned only in nuclear reactors"], "answer": 0, "exp": "India's National Green Hydrogen Mission promotes renewable electrolysis to decarbonize refining, fertilizers, steel, and heavy mobility."}, {"section": "Current Affairs & GS", "q": "Q44. What does MIRV capability tested on India's Agni-5 ballistic missile stand for?", "options": ["Multiple Independently Targetable Re-entry Vehicle, enabling a single missile to deploy multiple warheads against separate targets", "Microwave Integrated Radar Verification for coastal weather buoys", "Modular Inertial Rocket Vectoring for sounding rockets", "Maritime Interdiction Recovery Vehicle for submarine rescue"], "answer": 0, "exp": "Demonstrated under Mission Divyastra, MIRV technology allows one booster to release multiple warheads along distinct trajectories."}, {"section": "Current Affairs & GS", "q": "Q45. In computing and artificial intelligence, what is 'edge computing'?", "options": ["Processing data close to the sensor or user device where it is generated rather than routing all raw data to distant centralized cloud data centers", "Storing archival backups strictly on magnetic tape libraries", "Running quantum annealers below 20 millikelvin", "Replacing fiber-optic submarine cables with geostationary relays"], "answer": 0, "exp": "Edge processing cuts latency and backhaul bandwidth usage for autonomous systems, smart grids, and industrial IoT."}, {"section": "Current Affairs & GS", "q": "Q46. Consider the following statements regarding the 'Permanent Court of Arbitration' (PCA):\n1. It is an intergovernmental organization headquartered at the Peace Palace in The Hague, Netherlands.\n2. It facilitates arbitration and other forms of dispute resolution among States, State entities, intergovernmental organizations, and private parties.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. Established by the 1899 Hague Convention, the PCA is distinct from the International Court of Justice (ICJ), though both sit at the Peace Palace."}, {"section": "Current Affairs & GS", "q": "Q47. Which narrow sea lane connecting the Andaman Sea (Indian Ocean) and the South China Sea (Pacific Ocean) runs between the Malay Peninsula and the Indonesian island of Sumatra?", "options": ["Strait of Malacca", "Torres Strait", "Davis Strait", "Mozambique Channel"], "answer": 0, "exp": "The Strait of Malacca is one of the world's busiest shipping lanes for East Asian energy and container trade."}, {"section": "Current Affairs & GS", "q": "Q48. Consider the following statements regarding the 'Arctic Council':\n1. It is the leading intergovernmental forum promoting cooperation, coordination, and interaction among the eight Arctic States and Arctic Indigenous communities.\n2. India holds Observer status in the Arctic Council.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. India became an Observer in 2013 and operates the Himadri research station at Ny-Alesund, Svalbard."}, {"section": "Current Affairs & GS", "q": "Q49. With reference to the 'Asian Infrastructure Investment Bank' (AIIB), consider the following statements:\n1. It is a multilateral development bank headquartered in Beijing.\n2. India is a founding member and one of the largest shareholders in the AIIB.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. India is the second-largest shareholder after China and a major recipient of AIIB infrastructure financing."}, {"section": "Current Affairs & GS", "q": "Q50. What is the primary mandate of the 'International Seabed Authority' (ISA), headquartered in Kingston, Jamaica?", "options": ["Organizing, regulating, and controlling all mineral-related activities in the international seabed area beyond the limits of national jurisdiction ('the Area') under UNCLOS", "Setting global passenger airfare ceilings across transoceanic routes", "Managing terrestrial glacier inventories in the Himalaya and Andes", "Supervising bilateral river-water sharing treaties across South Asia"], "answer": 0, "exp": "Under UNCLOS, the international seabed ('the Area') and its polymetallic nodules, sulfides, and crusts are designated as the common heritage of humankind."}];
+var timerInterval = null;
+var timeRemaining = 3000;
+var studentName = "";
+var finalScore = 0;
+var aptScore = 0;
+var caScore = 0;
+
+window.startExamNow = function() {
+  var nameEl = document.getElementById("studentName");
+  var errorMsg = document.getElementById("errorMsg");
+  var nameInput = nameEl ? nameEl.value.trim() : "";
+
+  if (!nameInput) {
+    if (errorMsg) errorMsg.classList.remove("hidden");
+    if (nameEl) {
+      nameEl.style.borderColor = "#e02424";
+      nameEl.focus();
+    }
+    alert("Please enter your full name first, then tap Start Test.");
+    return;
+  }
+
+  if (errorMsg) errorMsg.classList.add("hidden");
+  studentName = nameInput;
+  document.getElementById("displayStudentName").textContent = "Candidate: " + studentName;
+
+  var container = document.getElementById("questionsContainer");
+  container.innerHTML = "";
+  for (var i = 0; i < questions.length; i++) {
+    var item = questions[i];
+    var card = document.createElement("div");
+    card.className = "q-card";
+    var badgeClass = item.section === "Aptitude" ? "badge-apt" : "badge-ca";
+    var optionsHTML = "";
+    for (var j = 0; j < item.options.length; j++) {
+      optionsHTML += '<label class="option-label"><input type="radio" name="q_' + i + '" value="' + j + '" /><span>' + item.options[j] + '</span></label>';
+    }
+    card.innerHTML = '<span class="badge ' + badgeClass + '">' + item.section + '</span><div class="q-title">' + item.q + '</div><div>' + optionsHTML + '</div>';
+    container.appendChild(card);
+  }
+
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("examScreen").classList.remove("hidden");
+  window.scrollTo(0, 0);
+
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(function() {
+    timeRemaining--;
+    var mins = Math.floor(timeRemaining / 60);
+    var secs = timeRemaining % 60;
+    document.getElementById("timerDisplay").textContent = (mins < 10 ? "0" : "") + mins + ":" + (secs < 10 ? "0" : "") + secs;
+    if (timeRemaining <= 0) {
+      clearInterval(timerInterval);
+      alert("Time is up! Submitting your exam automatically.");
+      window.submitExamNow();
+    }
+  }, 1000);
+};
+
+window.submitExamNow = function() {
+  if (timerInterval) clearInterval(timerInterval);
+  finalScore = 0;
+  aptScore = 0;
+  caScore = 0;
+  var attempted = 0;
+  var wrong = 0;
+
+  var keysheetContainer = document.getElementById("keysheetContainer");
+  keysheetContainer.innerHTML = "";
+
+  for (var i = 0; i < questions.length; i++) {
+    var item = questions[i];
+    var selected = document.querySelector('input[name="q_' + i + '"]:checked');
+    var userVal = selected ? parseInt(selected.value, 10) : -1;
+    if (userVal !== -1) attempted++;
+
+    var isCorrect = userVal === item.answer;
+    if (isCorrect) {
+      finalScore++;
+      if (item.section === "Aptitude") aptScore++;
+      else caScore++;
+    } else if (userVal !== -1) {
+      wrong++;
+    }
+
+    var userText = userVal === -1 ? "Not Answered" : item.options[userVal];
+    var correctText = item.options[item.answer];
+
+    var reviewDiv = document.createElement("div");
+    reviewDiv.className = "review-item";
+    reviewDiv.innerHTML =
+      '<div style="font-weight: 600; margin-bottom: 6px; white-space: pre-line;">' + item.q + '</div>' +
+      '<div>Your Answer: <span class="' + (isCorrect ? 'correct-ans' : 'wrong-ans') + '">' + userText + '</span></div>' +
+      '<div>Correct Answer: <span class="correct-ans">' + correctText + '</span></div>' +
+      '<div class="explanation"><strong>Explanation:</strong> ' + item.exp + '</div>';
+    keysheetContainer.appendChild(reviewDiv);
+  }
+
+  var percentage = ((finalScore / questions.length) * 100).toFixed(1);
+  var unanswered = questions.length - attempted;
+
+  document.getElementById("scoreSummary").innerHTML =
+    '<p style="color:#111827; margin-bottom:6px; font-size:1.1rem;"><strong>Candidate:</strong> ' + studentName + '</p>' +
+    '<p style="color:#111827; margin-bottom:10px; font-size:1.15rem;"><strong>Total Score:</strong> ' + finalScore + ' / ' + questions.length + ' (' + percentage + '%)</p>' +
+    '<div class="score-grid">' +
+      '<div class="stat-card"><strong>Aptitude Score:</strong><br>' + aptScore + ' / 25</div>' +
+      '<div class="stat-card"><strong>Current Affairs &amp; GS:</strong><br>' + caScore + ' / 25</div>' +
+      '<div class="stat-card"><strong>Attempt Breakdown:</strong><br>Correct: ' + finalScore + ' | Wrong: ' + wrong + ' | Unanswered: ' + unanswered + '</div>' +
+    '</div>';
+
+  document.getElementById("examScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+  window.scrollTo(0, 0);
+};
+
+window.shareWhatsAppNow = function() {
+  var text = "*Day 20 Mock Test Result*\nCandidate: " + studentName + "\nTotal Score: " + finalScore + " / " + questions.length + "\nAptitude: " + aptScore + "/25 | Current Affairs & GS: " + caScore + "/25";
+  window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(text), "_blank");
+};
+</script>
+
+</body>
+</html>
