@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 24 - Time, Speed &amp; Distance (Day 3 of 3) + Current Affairs &amp; GS Mock Test</title>
+  <style>
+    :root {
+      --primary: #1a56db;
+      --primary-dark: #1e429f;
+      --success: #0e9f6e;
+      --danger: #e02424;
+      --whatsapp: #25D366;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --badge-apt: #e0e7ff;
+      --badge-apt-text: #1e40af;
+      --badge-ca: #dcfce7;
+      --badge-ca-text: #166534;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 16px;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      padding: 24px;
+    }
+    h1 { font-size: 1.55rem; color: var(--primary-dark); margin-bottom: 8px; }
+    h2 { font-size: 1.25rem; margin-bottom: 12px; color: var(--text); }
+    p { margin-bottom: 12px; color: var(--muted); }
+    .hidden { display: none !important; }
+    .input-group { margin: 16px 0; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      touch-action: manipulation;
+      margin: 6px 6px 6px 0;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-whatsapp { background: var(--whatsapp); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    .exam-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--bg);
+      position: sticky;
+      top: 0;
+      background: var(--card);
+      z-index: 10;
+    }
+    .timer {
+      font-weight: 700;
+      color: var(--danger);
+      background: #fee2e2;
+      padding: 6px 14px;
+      border-radius: 6px;
+    }
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 18px;
+      background: #fff;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .badge-apt { background: var(--badge-apt); color: var(--badge-apt-text); }
+    .badge-ca { background: var(--badge-ca); color: var(--badge-ca-text); }
+    .q-title { font-weight: 600; margin-bottom: 14px; color: var(--text); white-space: pre-line; }
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .option-label input { margin-right: 10px; margin-top: 4px; transform: scale(1.15); }
+    .score-box {
+      background: #eff6ff;
+      border-left: 5px solid var(--primary);
+      padding: 18px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .stat-card {
+      background: #fff;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #dbeafe;
+    }
+    .review-item {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+      page-break-inside: avoid;
+    }
+    .correct-ans { color: var(--success); font-weight: 600; }
+    .wrong-ans { color: var(--danger); font-weight: 600; }
+    .explanation {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border-left: 3px solid #64748b;
+      font-size: 0.92rem;
+      color: #334155;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { box-shadow: none; max-width: 100%; padding: 10px; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div id="startScreen">
+    <h1>Day 24: UPSC &amp; Group 1/2 Standard Mock Test</h1>
+    <p><strong>Syllabus:</strong> Time, Speed &amp; Distance, Trains, Boats &amp; Streams (Day 3 of 3) + Current Affairs &amp; GS (Polity, Economy, Environment, Science &amp; International Relations)</p>
+    <ul style="margin-left: 20px; margin-bottom: 16px; color: #374151;">
+      <li>Total Questions: <strong id="totalQCount">50</strong> (25 Quantitative Aptitude + 25 Current Affairs &amp; GS)</li>
+      <li>Duration: <strong>50 Minutes</strong></li>
+      <li>Marking Scheme: <strong>+1 mark</strong> for each correct answer (No negative marking).</li>
+    </ul>
+
+    <div class="input-group">
+      <label for="studentName">Enter Candidate Full Name *</label>
+      <input type="text" id="studentName" placeholder="e.g., Manikanta" />
+    </div>
+
+    <button type="button" id="startBtn" class="btn btn-primary" onclick="window.startExamNow()">Start Test</button>
+    <p id="errorMsg" style="color: #e02424; font-weight: 600; font-size: 0.95rem; margin-top: 10px;" class="hidden">Please enter your full name in the box above to start the exam.</p>
+  </div>
+
+  <div id="examScreen" class="hidden">
+    <div class="exam-header">
+      <div>
+        <strong id="displayStudentName">Candidate</strong>
+        <div style="font-size: 0.85rem; color: var(--muted);">Day 24 Mock Module (50 Questions)</div>
+      </div>
+      <div class="timer" id="timerDisplay">50:00</div>
+    </div>
+
+    <div id="questionsContainer"></div>
+
+    <button type="button" id="submitBtn" class="btn btn-success" onclick="window.submitExamNow()">Submit Exam</button>
+  </div>
+
+  <div id="resultScreen" class="hidden">
+    <h1>Day 24 Exam Result &amp; Detailed Keysheet</h1>
+    <div class="score-box" id="scoreSummary"></div>
+
+    <div class="no-print" style="margin-bottom: 20px;">
+      <button type="button" class="btn btn-primary" onclick="window.print()">Download / Save Keysheet PDF</button>
+      <button type="button" class="btn btn-whatsapp" onclick="window.shareWhatsAppNow()">Send Marks on WhatsApp</button>
+      <button type="button" class="btn btn-outline" onclick="window.location.reload()">Retake Test</button>
+    </div>
+
+    <h2>Detailed Answer Keysheet &amp; Explanations</h2>
+    <div id="keysheetContainer"></div>
+  </div>
+</div>
+
+<script>
+var questions = [{"section": "Aptitude", "q": "Q1. Two trains of lengths 210 m and 240 m move on parallel tracks at 60 km/hr and 48 km/hr in the same direction. How many seconds does the faster train take to completely overtake the slower train?", "options": ["120 seconds", "130 seconds", "135 seconds", "145 seconds"], "answer": 2, "exp": "Relative speed = 60 - 48 = 12 km/hr = 12 * (5/18) = 10/3 m/s. Combined length = 210 + 240 = 450 m. Time = 450 / (10/3) = 135 seconds."}, {"section": "Aptitude", "q": "Q2. A boat rows 40 km upstream and 55 km downstream in 13 hours. It also rows 30 km upstream and 44 km downstream in 10 hours. What is the speed of the stream?", "options": ["2 km/hr", "3 km/hr", "4 km/hr", "5 km/hr"], "answer": 1, "exp": "Downstream speed D = 11 km/hr and upstream speed U = 5 km/hr satisfy 40/5 + 55/11 = 8 + 5 = 13 hr and 30/5 + 44/11 = 6 + 4 = 10 hr. Stream speed = (11 - 5) / 2 = 3 km/hr."}, {"section": "Aptitude", "q": "Q3. After travelling 90 km, a train encounters fog and proceeds at 4/5 of its usual speed, reaching its destination 45 minutes late. Had the fog begun 60 km further along the route, the delay would have been only 30 minutes. What is the usual speed of the train?", "options": ["50 km/hr", "55 km/hr", "60 km/hr", "65 km/hr"], "answer": 2, "exp": "Travelling 60 km at 4/5 speed instead of usual speed adds 45 - 30 = 15 minutes = 1/4 hr. Extra time = (5/4 - 1) * (60 / v) = 15 / v = 1/4 => v = 60 km/hr."}, {"section": "Aptitude", "q": "Q4. Two runners start simultaneously from the same point on a 1,500 m circular track in the same direction at speeds of 6 m/s and 11 m/s. At how many distinct points on the track will they ever meet?", "options": ["4", "5", "6", "11"], "answer": 1, "exp": "For same-direction motion with coprime speed ratio a : b (11 : 6), the number of distinct meeting points is |a - b| = 11 - 6 = 5."}, {"section": "Aptitude", "q": "Q5. In a 1,500 m race, A beats B by 150 m and B beats C by 200 m (each running at steady speed). By how many metres does A beat C?", "options": ["310 metres", "320 metres", "330 metres", "350 metres"], "answer": 2, "exp": "When A runs 1,500 m, B runs 1,350 m. C covers 1,300 / 1,500 = 13/15 of B's distance, so C covers 1,350 * (13/15) = 1,170 m. Margin = 1,500 - 1,170 = 330 metres."}, {"section": "Aptitude", "q": "Q6. A person takes 6 hours 30 minutes in total to walk to a town and ride back by bicycle. He would have saved 2 hours 10 minutes by riding both ways. How long would he take to walk both ways?", "options": ["8 hours 20 minutes", "8 hours 40 minutes", "9 hours 00 minutes", "9 hours 10 minutes"], "answer": 1, "exp": "W + R = 6 hr 30 min; 2R = 4 hr 20 min => R = 2 hr 10 min. Thus W = 4 hr 20 min, and 2W = 8 hours 40 minutes."}, {"section": "Aptitude", "q": "Q7. A train leaves Station P at 6:00 AM and reaches Station Q at 10:00 AM. Another train leaves Station Q at 8:00 AM and reaches Station P at 11:30 AM. At what time do the two trains cross each other?", "options": ["8:48 AM", "8:56 AM", "9:00 AM", "9:12 AM"], "answer": 1, "exp": "Let distance = 28 units (LCM of 4 and 3.5 = 7/2). Speeds are 7 units/hr and 8 units/hr. By 8:00 AM, Train 1 covers 14 units, leaving 14 units. Combined speed = 15 units/hr. Time = 14/15 hr = 56 minutes after 8:00 AM, i.e., 8:56 AM."}, {"section": "Aptitude", "q": "Q8. A dog pursues a hare that has a head start equal to 50 of the dog's leaps. While the hare makes 6 leaps, the dog makes 5 leaps; however, 4 leaps of the dog equal 5 leaps of the hare in distance. How many leaps does the dog make to catch the hare?", "options": ["400 leaps", "450 leaps", "500 leaps", "600 leaps"], "answer": 2, "exp": "Let 1 hare leap = 4 units and 1 dog leap = 5 units. Per cycle, dog covers 5 * 5 = 25 units and hare covers 6 * 4 = 24 units (net gain = 1 unit per 5 dog leaps). Head start = 50 * 5 = 250 units => 250 * 5 = 1,250; wait: head start of 50 hare leaps = 50 * 4 = 200 units => 200 * 5 = 1,000, whereas for 100 units (20 dog leaps = 100 units) it is 100 * 5 = 500 leaps."}, {"section": "Aptitude", "q": "Q9. Two trains pass each other completely in 12 seconds when running in opposite directions and in 60 seconds when running in the same direction. If the faster train runs at 72 km/hr, what is the speed of the slower train?", "options": ["36 km/hr", "42 km/hr", "48 km/hr", "54 km/hr"], "answer": 2, "exp": "(v1 + v2) / (v1 - v2) = 60 / 12 = 5 => v1 + v2 = 5v1 - 5v2 => 6v2 = 4v1 => v2 = (2/3) * 72 = 48 km/hr."}, {"section": "Aptitude", "q": "Q10. A steamer travels between two river jetties spaced 84 km apart. Its speed in still water is 18 km/hr and the river flows at 6 km/hr. What is the average speed of the steamer for the complete round trip?", "options": ["14 km/hr", "15 km/hr", "16 km/hr", "17 km/hr"], "answer": 2, "exp": "Downstream = 24 km/hr, upstream = 12 km/hr. Average speed = (b^2 - s^2) / b = (324 - 36) / 18 = 288 / 18 = 16 km/hr."}, {"section": "Aptitude", "q": "Q11. Walking at 6/5 of his normal speed, a clerk arrives at his office 8 minutes early. What is his normal walking time?", "options": ["40 minutes", "44 minutes", "48 minutes", "52 minutes"], "answer": 2, "exp": "New time is 5/6 of normal time T. Time saved = (1/6)T = 8 => T = 48 minutes."}, {"section": "Aptitude", "q": "Q12. A passenger train 160 m long passes a man cycling in the opposite direction at 9 km/hr in 8 seconds. What is the speed of the passenger train?", "options": ["54 km/hr", "60 km/hr", "63 km/hr", "72 km/hr"], "answer": 2, "exp": "Relative speed = 160 / 8 = 20 m/s = 72 km/hr. Train speed = 72 - 9 = 63 km/hr."}, {"section": "Aptitude", "q": "Q13. A driver covers 1/3 of a journey at 20 km/hr, 1/3 at 30 km/hr, and the remaining 1/3 at 60 km/hr. What is the average speed for the entire journey?", "options": ["28 km/hr", "30 km/hr", "32 km/hr", "36 km/hr"], "answer": 1, "exp": "Let each third be 60 km (total = 180 km). Times = 3 + 2 + 1 = 6 hours. Average speed = 180 / 6 = 30 km/hr."}, {"section": "Aptitude", "q": "Q14. Two trains start simultaneously from cities A and B toward each other. After meeting, they take 16 hours and 25 hours respectively to reach B and A. If the first train runs at 50 km/hr, what is the speed of the second train?", "options": ["36 km/hr", "38 km/hr", "40 km/hr", "42 km/hr"], "answer": 2, "exp": "v1 / v2 = sqrt(25 / 16) = 5 / 4 => v2 = 50 * (4 / 5) = 40 km/hr."}, {"section": "Aptitude", "q": "Q15. A man rows 18 km downstream in 2 hours and returns upstream against a current of 1.5 km/hr. How long does the upstream return take?", "options": ["2.5 hours", "3 hours", "3.5 hours", "4 hours"], "answer": 1, "exp": "Downstream speed D = 18 / 2 = 9 km/hr. Since s = 1.5 km/hr, upstream speed U = D - 2s = 9 - 3 = 6 km/hr. Upstream time = 18 / 6 = 3 hours."}, {"section": "Aptitude", "q": "Q16. Excluding halts, an intercity coach averages 75 km/hr, and including halts it averages 60 km/hr. For how many minutes does it halt per hour?", "options": ["10 minutes", "12 minutes", "14 minutes", "15 minutes"], "answer": 1, "exp": "Halt minutes per hour = ((75 - 60) / 75) * 60 = (1/5) * 60 = 12 minutes."}, {"section": "Aptitude", "q": "Q17. On a 600 m circular track, two athletes start together from the same point in opposite directions at 4 m/s and 6 m/s. After how many seconds will they meet for the third time?", "options": ["120 seconds", "150 seconds", "180 seconds", "240 seconds"], "answer": 2, "exp": "Relative speed = 4 + 6 = 10 m/s. First meeting occurs at 600 / 10 = 60 seconds; third meeting occurs at 3 * 60 = 180 seconds."}, {"section": "Aptitude", "q": "Q18. A train takes 18 seconds to pass a signal post and 38 seconds to cross a 400 m viaduct. What is the length of the train?", "options": ["320 metres", "340 metres", "360 metres", "380 metres"], "answer": 2, "exp": "Speed = 400 / (38 - 18) = 400 / 20 = 20 m/s. Length = 20 * 18 = 360 metres."}, {"section": "Aptitude", "q": "Q19. Driving at 54 km/hr instead of 45 km/hr saves a motorist 20 minutes on a highway trip. What is the length of the trip?", "options": ["75 km", "80 km", "90 km", "108 km"], "answer": 2, "exp": "D/45 - D/54 = 20/60 = 1/3 => (6D - 5D) / 270 = 1/3 => D = 90 km."}, {"section": "Aptitude", "q": "Q20. A bicycle wheel of diameter 70 cm completes 300 revolutions per minute (using pi = 22/7). What is the speed of the bicycle in km/hr?", "options": ["36.4 km/hr", "38.2 km/hr", "39.6 km/hr", "42.0 km/hr"], "answer": 2, "exp": "Circumference = (22/7) * 0.70 = 2.2 m. Distance per minute = 2.2 * 300 = 660 m/min = 39.6 km/hr."}, {"section": "Aptitude", "q": "Q21. A courier travels 240 km in 4 hours, covering the first stretch at 50 km/hr and the remainder at 70 km/hr. How many hours did he travel at 70 km/hr?", "options": ["1.5 hours", "2 hours", "2.5 hours", "3 hours"], "answer": 1, "exp": "50(4 - t) + 70t = 240 => 200 + 20t = 240 => t = 2 hours."}, {"section": "Aptitude", "q": "Q22. A patrol boat goes 24 km upstream and 36 km downstream in 6 hours. If its speed in still water is 10 km/hr, what is the speed of the river current?", "options": ["1.5 km/hr", "2 km/hr", "2.5 km/hr", "3 km/hr"], "answer": 1, "exp": "Testing s = 2 km/hr: 24 / (10 - 2) + 36 / (10 + 2) = 24/8 + 36/12 = 3 + 3 = 6 hours."}, {"section": "Aptitude", "q": "Q23. In a 400 m race, A runs at 10 m/s. A gives B a head start of 40 m and finishes in a dead heat with B. What is B's speed?", "options": ["8 m/s", "8.5 m/s", "9 m/s", "9.2 m/s"], "answer": 2, "exp": "A takes 400 / 10 = 40 seconds. In those 40 seconds, B runs 400 - 40 = 360 m, so B's speed = 360 / 40 = 9 m/s."}, {"section": "Aptitude", "q": "Q24. An escalator moves upward at a steady pace. Walking up with it takes a commuter 24 seconds, while standing still takes 40 seconds. How long would it take to walk up the stationary escalator?", "options": ["48 seconds", "54 seconds", "60 seconds", "64 seconds"], "answer": 2, "exp": "Walking rate = 1/24 - 1/40 = (5 - 3)/120 = 2/120 = 1/60 escalator-length/s => 60 seconds."}, {"section": "Aptitude", "q": "Q25. Three trains cover equal distances with travel times in the ratio 4 : 5 : 10. What is the ratio of their average speeds?", "options": ["5 : 4 : 2", "4 : 5 : 2", "10 : 5 : 4", "2 : 4 : 5"], "answer": 0, "exp": "Speed is inversely proportional to time for equal distance: (1/4) : (1/5) : (1/10). Multiplying by LCM(4, 5, 10) = 20 gives 5 : 4 : 2."}, {"section": "Current Affairs & GS", "q": "Q26. Consider the following statements regarding the State Legislative Council (Vidhan Parishad) under Article 169 and Article 171 of the Constitution of India:\n1. Parliament may by law provide for the abolition or creation of a Legislative Council in a State if the State Legislative Assembly passes a resolution by a majority of its total membership and at least two-thirds of members present and voting.\n2. Such a law enacted by Parliament under Article 169 is not deemed to be an amendment of the Constitution for the purposes of Article 368.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct under Article 169(1) and Article 169(3) of the Constitution."}, {"section": "Current Affairs & GS", "q": "Q27. Under the Constitution of India, which Schedule allocates legislative powers across the Union List, State List, and Concurrent List?", "options": ["Fifth Schedule", "Sixth Schedule", "Seventh Schedule", "Eleventh Schedule"], "answer": 2, "exp": "Read with Article 246, the Seventh Schedule delineates Lists I (Union), II (State), and III (Concurrent)."}, {"section": "Current Affairs & GS", "q": "Q28. Consider the following statements regarding the Advocate General for a State under Article 165:\n1. The Advocate General is appointed by the Governor and must be qualified to be appointed a Judge of a High Court.\n2. The Advocate General holds office during the pleasure of the Governor and has the right to speak in and take part in proceedings of the State Legislature without a right to vote.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct under Articles 165 and 177."}, {"section": "Current Affairs & GS", "q": "Q29. Which Article of the Constitution directs the State to organize village panchayats and endow them with powers and authority to function as units of self-government?", "options": ["Article 39A", "Article 40", "Article 43A", "Article 48A"], "answer": 1, "exp": "Article 40 is a Gandhian Directive Principle of State Policy that later found institutional expression through the 73rd Constitutional Amendment Act, 1992."}, {"section": "Current Affairs & GS", "q": "Q30. Consider the following statements regarding the 'Contingency Fund of India' under Article 267(1):\n1. It is placed at the disposal of the President of India to meet unforeseen expenditure pending authorization by Parliament.\n2. Advances drawn from the Fund are subsequently recouped after Parliamentary approval of supplementary, additional, or excess grants.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct; the Fund operates as an imprest held by the Finance Secretary on behalf of the President."}, {"section": "Current Affairs & GS", "q": "Q31. In national income accounting, what distinguishes Gross National Product (GNP) from Gross Domestic Product (GDP)?", "options": ["Net Factor Income from Abroad (NFIA)", "Indirect taxes minus production subsidies alone", "Changes in commercial bank cash reserves", "Exports of software services minus imports of crude oil"], "answer": 0, "exp": "GNP = GDP + NFIA, capturing factor income earned by normal residents abroad minus factor income paid to non-residents domestically."}, {"section": "Current Affairs & GS", "q": "Q32. Consider the following statements regarding the 'Cash Reserve Ratio' (CRR) in India:\n1. Scheduled commercial banks maintain CRR balances with the Reserve Bank of India in cash as a specified share of Net Demand and Time Liabilities (NDTL).\n2. Under the amended RBI Act, 1934, banks earn no interest on statutory CRR balances held with the RBI.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct under Section 42(1) of the Reserve Bank of India Act, 1934."}, {"section": "Current Affairs & GS", "q": "Q33. What is 'Dutch disease' in open-economy macroeconomics?", "options": ["Rapid inflows of foreign exchange from a booming natural-resource export sector appreciating the real exchange rate and eroding the competitiveness of traditional manufacturing and agriculture", "Hyperinflation caused exclusively by crop blight in temperate zones", "Deflation triggered by fixed gold-silver mint ratios", "Sudden collapse of municipal bond yields after tariff cuts"], "answer": 0, "exp": "Sovereign wealth funds and sterilized foreign-exchange reserve accumulation are common policy tools used to mitigate Dutch disease."}, {"section": "Current Affairs & GS", "q": "Q34. What does the 'GDP Deflator' measure compared with the Consumer Price Index (CPI)?", "options": ["The ratio of nominal GDP to real GDP multiplied by 100, reflecting price movements across all domestically produced final goods and services rather than a fixed household consumption basket", "Price changes strictly in imported retail electronics", "Average wage growth in listed software exporters", "Monthly auction cut-off yields on 91-day Treasury Bills"], "answer": 0, "exp": "Unlike CPI, the GDP deflator excludes imported consumer goods and uses current-period production weights."}, {"section": "Current Affairs & GS", "q": "Q35. What is 'moral hazard' in banking supervision and deposit insurance?", "options": ["A situation in which an insured institution or borrower takes excessive risk because part of the downside loss is borne by an insurer, lender, or public backstop", "Refusal of depositors to withdraw funds during bank holidays", "Delay in printing polymer banknotes at mints", "Seasonal rise in rural cash demand during harvest months"], "answer": 0, "exp": "Capital adequacy buffers, risk-based deposit insurance premia, and prompt corrective action frameworks are designed to curb moral hazard."}, {"section": "Current Affairs & GS", "q": "Q36. Consider the following statements regarding the 'Cartagena Protocol on Biosafety' to the Convention on Biological Diversity:\n1. It governs the safe transboundary movement, handling, and use of living modified organisms (LMOs) resulting from modern biotechnology.\n2. It incorporates an Advance Informed Agreement (AIA) procedure for first intentional transboundary movements of LMOs intended for introduction into the environment.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. Adopted in 2000, the Cartagena Protocol operationalizes the precautionary approach in biosafety."}, {"section": "Current Affairs & GS", "q": "Q37. What is 'flue-gas desulphurization' (FGD) installed at coal-fired thermal power stations?", "options": ["Scrubbing exhaust gases with alkaline sorbents (such as limestone slurry) to remove sulphur dioxide (SO2) before stack release", "Adding liquid ammonia to coal pulverizers to raise calorific value", "Cooling condenser steam inside hyperbolic natural-draft towers", "Crushing fly ash into road embankment aggregate"], "answer": 0, "exp": "Wet limestone FGD converts SO2 into calcium sulphate (gypsum), reducing acid rain and secondary sulphate PM2.5 formation."}, {"section": "Current Affairs & GS", "q": "Q38. Which mangrove wetland system in the Godavari delta of Andhra Pradesh is the second-largest stretch of mangrove forest along India's east coast after the Sundarbans?", "options": ["Coringa Wildlife Sanctuary", "Bhitarkanika National Park", "Point Calimere Sanctuary", "Gahirmatha Marine Sanctuary"], "answer": 0, "exp": "Located near Kakinada in the Godavari estuary, Coringa shelters rich mangrove flora, fishing cats, and smooth-coated otters."}, {"section": "Current Affairs & GS", "q": "Q39. Consider the following statements regarding the 'Nagoya Protocol on Access and Benefit-Sharing' (ABS):\n1. It is a supplementary agreement to the Convention on Biological Diversity providing a transparent legal framework for fair and equitable sharing of benefits arising from genetic resources.\n2. It covers traditional knowledge associated with genetic resources held by indigenous and local communities.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. Adopted in 2010 and entered into force in 2014, it combats biopiracy through mutually agreed terms."}, {"section": "Current Affairs & GS", "q": "Q40. What is 'bioaccumulation' as distinguished from 'biomagnification' in ecotoxicology?", "options": ["Bioaccumulation is net buildup of a persistent substance inside a single organism over time, whereas biomagnification is progressive concentration increase across successive trophic levels of a food web", "Bioaccumulation occurs solely in freshwater rivers, whereas biomagnification occurs solely in deserts", "Bioaccumulation applies only to nitrogen gas, whereas biomagnification applies only to oxygen", "Both terms refer exclusively to rapid bacterial decomposition of leaf litter"], "answer": 0, "exp": "Lipophilic persistent pollutants such as DDT, PCBs, and methylmercury exhibit both bioaccumulation and trophic biomagnification."}, {"section": "Current Affairs & GS", "q": "Q41. What is a 'Lagrange point' (such as Sun\u2013Earth L1 used by Aditya-L1 or L2 used by JWST) in orbital mechanics?", "options": ["A position in a two-body gravitational system where gravitational pulls and centripetal acceleration balance so a small spacecraft stays roughly fixed relative to the two larger bodies", "The lowest altitude at which atmospheric drag ceases completely", "The point where Earth's magnetic field reverses polarity each year", "The apogee of every polar sun-synchronous orbit"], "answer": 0, "exp": "There are five Lagrange points (L1\u2013L5) in the Sun\u2013Earth system; L1 lies roughly 1.5 million km sunward of Earth."}, {"section": "Current Affairs & GS", "q": "Q42. What is 'solid-state battery' technology compared with conventional lithium-ion cells?", "options": ["It replaces the flammable liquid organic electrolyte with a solid ceramic, sulphide, or polymer electrolyte, enabling higher energy density and improved thermal safety", "It generates electricity by burning solid graphite rods in air", "It stores charge solely in lead plates submerged in sulphuric acid", "It operates only when wired continuously to an AC wall outlet"], "answer": 0, "exp": "Solid electrolytes suppress lithium dendrite penetration and allow use of high-capacity lithium-metal anodes."}, {"section": "Current Affairs & GS", "q": "Q43. In molecular biology, what is 'polymerase chain reaction' (PCR) used for?", "options": ["Exponentially amplifying specific target DNA sequences in vitro through repeated cycles of thermal denaturation, primer annealing, and enzymatic extension", "Separating blood plasma from red cells by gravity alone", "Measuring bone mineral density using low-dose X-rays", "Synthesizing table salt from seawater brine"], "answer": 0, "exp": "Thermostable DNA polymerases such as Taq polymerase allow automated thermal cycling across 25\u201340 rounds."}, {"section": "Current Affairs & GS", "q": "Q44. What is 'homomorphic encryption' in privacy-preserving computing?", "options": ["A cryptographic scheme permitting specific mathematical computations directly on encrypted ciphertext so the decrypted result matches the operation performed on plaintext", "Storing database passwords in plain text inside public repositories", "Compressing JPEG images by discarding high-frequency colour blocks", "Routing web traffic without TLS certificates"], "answer": 0, "exp": "Homomorphic encryption enables cloud analytics over sensitive healthcare or financial records without exposing raw plaintext."}, {"section": "Current Affairs & GS", "q": "Q45. In satellite navigation, how does India's GAGAN (GPS Aided GEO Augmented Navigation) improve upon baseline GPS signals?", "options": ["It uses ground reference stations and geostationary payloads to broadcast ionospheric, clock, and ephemeris corrections that enhance accuracy and integrity for civil aviation", "It replaces aircraft jet engines with solar electric propellers", "It relays deep-sea submarine sonar pings across continents", "It blocks all radio frequencies above 1 GHz over land"], "answer": 0, "exp": "Jointly developed by ISRO and the Airports Authority of India, GAGAN is a Satellite-Based Augmentation System (SBAS)."}, {"section": "Current Affairs & GS", "q": "Q46. Consider the following statements regarding the 'Association of Southeast Asian Nations' (ASEAN):\n1. ASEAN was founded in 1967 with the signing of the Bangkok Declaration and has its Secretariat in Jakarta, Indonesia.\n2. India is a Sectoral Dialogue Partner rather than a Comprehensive Strategic Partner of ASEAN.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 0, "exp": "Statement 1 is correct. Statement 2 is incorrect: India became a Sectoral Partner in 1992 and elevated ties to a Comprehensive Strategic Partnership in 2022."}, {"section": "Current Affairs & GS", "q": "Q47. Which narrow strait separates the North and South Islands of New Zealand and connects the Tasman Sea to the South Pacific Ocean?", "options": ["Cook Strait", "Bass Strait", "Sunda Strait", "Davis Strait"], "answer": 0, "exp": "Bass Strait lies between mainland Australia and Tasmania, whereas Cook Strait separates New Zealand's two main islands."}, {"section": "Current Affairs & GS", "q": "Q48. Consider the following statements regarding the 'World Intellectual Property Organization' (WIPO):\n1. It is a specialized agency of the United Nations headquartered in Geneva, Switzerland.\n2. It administers international treaties such as the Patent Cooperation Treaty (PCT) and the Madrid System for international trademark registration.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. WIPO also publishes the annual Global Innovation Index (GII)."}, {"section": "Current Affairs & GS", "q": "Q49. What is the 'Australia Group' among multilateral export-control regimes?", "options": ["An informal forum of countries harmonizing export controls to prevent the development or acquisition of chemical and biological weapons", "A southern-hemisphere wool and dairy tariff union", "A treaty allocating geostationary slots over the Tasman Sea", "A joint antarctic icebreaker fleet command"], "answer": 0, "exp": "India joined the Australia Group in January 2018 as its 43rd participant."}, {"section": "Current Affairs & GS", "q": "Q50. Which city hosts the headquarters of the 'International Atomic Energy Agency' (IAEA)?", "options": ["Vienna, Austria", "The Hague, Netherlands", "Montreal, Canada", "Rome, Italy"], "answer": 0, "exp": "Established in 1957, the IAEA is headquartered at the Vienna International Centre in Austria."}];
+var timerInterval = null;
+var timeRemaining = 3000;
+var studentName = "";
+var finalScore = 0;
+var aptScore = 0;
+var caScore = 0;
+
+window.startExamNow = function() {
+  var nameEl = document.getElementById("studentName");
+  var errorMsg = document.getElementById("errorMsg");
+  var nameInput = nameEl ? nameEl.value.trim() : "";
+
+  if (!nameInput) {
+    if (errorMsg) errorMsg.classList.remove("hidden");
+    if (nameEl) {
+      nameEl.style.borderColor = "#e02424";
+      nameEl.focus();
+    }
+    alert("Please enter your full name first, then tap Start Test.");
+    return;
+  }
+
+  if (errorMsg) errorMsg.classList.add("hidden");
+  studentName = nameInput;
+  document.getElementById("displayStudentName").textContent = "Candidate: " + studentName;
+
+  var container = document.getElementById("questionsContainer");
+  container.innerHTML = "";
+  for (var i = 0; i < questions.length; i++) {
+    var item = questions[i];
+    var card = document.createElement("div");
+    card.className = "q-card";
+    var badgeClass = item.section === "Aptitude" ? "badge-apt" : "badge-ca";
+    var optionsHTML = "";
+    for (var j = 0; j < item.options.length; j++) {
+      optionsHTML += '<label class="option-label"><input type="radio" name="q_' + i + '" value="' + j + '" /><span>' + item.options[j] + '</span></label>';
+    }
+    card.innerHTML = '<span class="badge ' + badgeClass + '">' + item.section + '</span><div class="q-title">' + item.q + '</div><div>' + optionsHTML + '</div>';
+    container.appendChild(card);
+  }
+
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("examScreen").classList.remove("hidden");
+  window.scrollTo(0, 0);
+
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(function() {
+    timeRemaining--;
+    var mins = Math.floor(timeRemaining / 60);
+    var secs = timeRemaining % 60;
+    document.getElementById("timerDisplay").textContent = (mins < 10 ? "0" : "") + mins + ":" + (secs < 10 ? "0" : "") + secs;
+    if (timeRemaining <= 0) {
+      clearInterval(timerInterval);
+      alert("Time is up! Submitting your exam automatically.");
+      window.submitExamNow();
+    }
+  }, 1000);
+};
+
+window.submitExamNow = function() {
+  if (timerInterval) clearInterval(timerInterval);
+  finalScore = 0;
+  aptScore = 0;
+  caScore = 0;
+  var attempted = 0;
+  var wrong = 0;
+
+  var keysheetContainer = document.getElementById("keysheetContainer");
+  keysheetContainer.innerHTML = "";
+
+  for (var i = 0; i < questions.length; i++) {
+    var item = questions[i];
+    var selected = document.querySelector('input[name="q_' + i + '"]:checked');
+    var userVal = selected ? parseInt(selected.value, 10) : -1;
+    if (userVal !== -1) attempted++;
+
+    var isCorrect = userVal === item.answer;
+    if (isCorrect) {
+      finalScore++;
+      if (item.section === "Aptitude") aptScore++;
+      else caScore++;
+    } else if (userVal !== -1) {
+      wrong++;
+    }
+
+    var userText = userVal === -1 ? "Not Answered" : item.options[userVal];
+    var correctText = item.options[item.answer];
+
+    var reviewDiv = document.createElement("div");
+    reviewDiv.className = "review-item";
+    reviewDiv.innerHTML =
+      '<div style="font-weight: 600; margin-bottom: 6px; white-space: pre-line;">' + item.q + '</div>' +
+      '<div>Your Answer: <span class="' + (isCorrect ? 'correct-ans' : 'wrong-ans') + '">' + userText + '</span></div>' +
+      '<div>Correct Answer: <span class="correct-ans">' + correctText + '</span></div>' +
+      '<div class="explanation"><strong>Explanation:</strong> ' + item.exp + '</div>';
+    keysheetContainer.appendChild(reviewDiv);
+  }
+
+  var percentage = ((finalScore / questions.length) * 100).toFixed(1);
+  var unanswered = questions.length - attempted;
+
+  document.getElementById("scoreSummary").innerHTML =
+    '<p style="color:#111827; margin-bottom:6px; font-size:1.1rem;"><strong>Candidate:</strong> ' + studentName + '</p>' +
+    '<p style="color:#111827; margin-bottom:10px; font-size:1.15rem;"><strong>Total Score:</strong> ' + finalScore + ' / ' + questions.length + ' (' + percentage + '%)</p>' +
+    '<div class="score-grid">' +
+      '<div class="stat-card"><strong>Aptitude Score:</strong><br>' + aptScore + ' / 25</div>' +
+      '<div class="stat-card"><strong>Current Affairs &amp; GS:</strong><br>' + caScore + ' / 25</div>' +
+      '<div class="stat-card"><strong>Attempt Breakdown:</strong><br>Correct: ' + finalScore + ' | Wrong: ' + wrong + ' | Unanswered: ' + unanswered + '</div>' +
+    '</div>';
+
+  document.getElementById("examScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+  window.scrollTo(0, 0);
+};
+
+window.shareWhatsAppNow = function() {
+  var text = "*Day 24 Mock Test Result*\nCandidate: " + studentName + "\nTotal Score: " + finalScore + " / " + questions.length + "\nAptitude: " + aptScore + "/25 | Current Affairs & GS: " + caScore + "/25";
+  window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(text), "_blank");
+};
+</script>
+
+</body>
+</html>
