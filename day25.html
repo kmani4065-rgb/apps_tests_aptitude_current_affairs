@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 25 - Permutations, Combinations &amp; Probability (Day 1 of 3) + Current Affairs &amp; GS Mock Test</title>
+  <style>
+    :root {
+      --primary: #1a56db;
+      --primary-dark: #1e429f;
+      --success: #0e9f6e;
+      --danger: #e02424;
+      --whatsapp: #25D366;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --badge-apt: #e0e7ff;
+      --badge-apt-text: #1e40af;
+      --badge-ca: #dcfce7;
+      --badge-ca-text: #166534;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 16px;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      padding: 24px;
+    }
+    h1 { font-size: 1.55rem; color: var(--primary-dark); margin-bottom: 8px; }
+    h2 { font-size: 1.25rem; margin-bottom: 12px; color: var(--text); }
+    p { margin-bottom: 12px; color: var(--muted); }
+    .hidden { display: none !important; }
+    .input-group { margin: 16px 0; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      touch-action: manipulation;
+      margin: 6px 6px 6px 0;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-whatsapp { background: var(--whatsapp); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    .exam-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--bg);
+      position: sticky;
+      top: 0;
+      background: var(--card);
+      z-index: 10;
+    }
+    .timer {
+      font-weight: 700;
+      color: var(--danger);
+      background: #fee2e2;
+      padding: 6px 14px;
+      border-radius: 6px;
+    }
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 18px;
+      background: #fff;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .badge-apt { background: var(--badge-apt); color: var(--badge-apt-text); }
+    .badge-ca { background: var(--badge-ca); color: var(--badge-ca-text); }
+    .q-title { font-weight: 600; margin-bottom: 14px; color: var(--text); white-space: pre-line; }
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .option-label input { margin-right: 10px; margin-top: 4px; transform: scale(1.15); }
+    .score-box {
+      background: #eff6ff;
+      border-left: 5px solid var(--primary);
+      padding: 18px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .stat-card {
+      background: #fff;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #dbeafe;
+    }
+    .review-item {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+      page-break-inside: avoid;
+    }
+    .correct-ans { color: var(--success); font-weight: 600; }
+    .wrong-ans { color: var(--danger); font-weight: 600; }
+    .explanation {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border-left: 3px solid #64748b;
+      font-size: 0.92rem;
+      color: #334155;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { box-shadow: none; max-width: 100%; padding: 10px; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div id="startScreen">
+    <h1>Day 25: UPSC &amp; Group 1/2 Standard Mock Test</h1>
+    <p><strong>Syllabus:</strong> Permutations, Combinations &amp; Probability (Day 1 of 3) + Current Affairs &amp; GS (Polity, Economy, Environment, Science &amp; International Relations)</p>
+    <ul style="margin-left: 20px; margin-bottom: 16px; color: #374151;">
+      <li>Total Questions: <strong id="totalQCount">50</strong> (25 Quantitative Aptitude + 25 Current Affairs &amp; GS)</li>
+      <li>Duration: <strong>50 Minutes</strong></li>
+      <li>Marking Scheme: <strong>+1 mark</strong> for each correct answer (No negative marking).</li>
+    </ul>
+
+    <div class="input-group">
+      <label for="studentName">Enter Candidate Full Name *</label>
+      <input type="text" id="studentName" placeholder="e.g., Manikanta" />
+    </div>
+
+    <button type="button" id="startBtn" class="btn btn-primary" onclick="window.startExamNow()">Start Test</button>
+    <p id="errorMsg" style="color: #e02424; font-weight: 600; font-size: 0.95rem; margin-top: 10px;" class="hidden">Please enter your full name in the box above to start the exam.</p>
+  </div>
+
+  <div id="examScreen" class="hidden">
+    <div class="exam-header">
+      <div>
+        <strong id="displayStudentName">Candidate</strong>
+        <div style="font-size: 0.85rem; color: var(--muted);">Day 25 Mock Module (50 Questions)</div>
+      </div>
+      <div class="timer" id="timerDisplay">50:00</div>
+    </div>
+
+    <div id="questionsContainer"></div>
+
+    <button type="button" id="submitBtn" class="btn btn-success" onclick="window.submitExamNow()">Submit Exam</button>
+  </div>
+
+  <div id="resultScreen" class="hidden">
+    <h1>Day 25 Exam Result &amp; Detailed Keysheet</h1>
+    <div class="score-box" id="scoreSummary"></div>
+
+    <div class="no-print" style="margin-bottom: 20px;">
+      <button type="button" class="btn btn-primary" onclick="window.print()">Download / Save Keysheet PDF</button>
+      <button type="button" class="btn btn-whatsapp" onclick="window.shareWhatsAppNow()">Send Marks on WhatsApp</button>
+      <button type="button" class="btn btn-outline" onclick="window.location.reload()">Retake Test</button>
+    </div>
+
+    <h2>Detailed Answer Keysheet &amp; Explanations</h2>
+    <div id="keysheetContainer"></div>
+  </div>
+</div>
+
+<script>
+var questions = [{"section": "Aptitude", "q": "Q1. In how many distinct ways can all the letters of the word 'RESERVE' be arranged?", "options": ["420", "630", "840", "1,260"], "answer": 0, "exp": "'RESERVE' has 7 letters: R appears 2 times, E appears 3 times, S and V once each. Total arrangements = 7! / (2! * 3!) = 5,040 / 12 = 420."}, {"section": "Aptitude", "q": "Q2. A committee of 5 members is to be formed from 6 economists and 4 statisticians so that at least 2 statisticians are always included. In how many ways can this be done?", "options": ["166", "180", "186", "196"], "answer": 2, "exp": "Cases: (2S, 3E) = C(4,2)*C(6,3) = 6*20 = 120; (3S, 2E) = C(4,3)*C(6,2) = 4*15 = 60; (4S, 1E) = C(4,4)*C(6,1) = 1*6 = 6. Total = 120 + 60 + 6 = 186."}, {"section": "Aptitude", "q": "Q3. How many 4-digit even numbers greater than 4,000 can be formed using the digits 1, 2, 3, 4, 5, and 6 without repetition?", "options": ["72", "84", "96", "108"], "answer": 1, "exp": "Thousands digit in {4, 5, 6}. If thousands digit is 4 or 6 (2 choices), units digit has 2 remaining choices from {2, 4, 6}, and middle 2 digits have 4*3 = 12 ways -> 2 * 2 * 12 = 48. If thousands digit is 5 (1 choice), units digit has 3 choices from {2, 4, 6}, and middle 2 digits have 4*3 = 12 ways -> 1 * 3 * 12 = 36. Total = 48 + 36 = 84."}, {"section": "Aptitude", "q": "Q4. Two fair six-sided dice are rolled simultaneously. What is the probability that the sum of the two numbers shown is a prime number?", "options": ["1/3", "5/12", "7/18", "1/2"], "answer": 1, "exp": "Prime sums from 2 to 12 are 2 (1 way), 3 (2 ways), 5 (4 ways), 7 (6 ways), and 11 (2 ways). Total favourable outcomes = 1 + 2 + 4 + 6 + 2 = 15 out of 36 = 5/12."}, {"section": "Aptitude", "q": "Q5. An urn contains 5 red, 4 blue, and 3 green balls. Three balls are drawn at random without replacement. What is the probability that all three balls are of different colours?", "options": ["2/11", "3/11", "4/11", "5/11"], "answer": 1, "exp": "Favourable = 5 * 4 * 3 = 60. Total = C(12, 3) = (12 * 11 * 10) / 6 = 220. Probability = 60 / 220 = 3/11."}, {"section": "Aptitude", "q": "Q6. In how many ways can 5 boys and 4 girls sit in a row so that no two girls sit adjacent to each other?", "options": ["14,400", "28,800", "43,200", "86,400"], "answer": 2, "exp": "Arrange the 5 boys in 5! = 120 ways, creating 6 gaps. Place the 4 girls into 4 of those 6 gaps in P(6, 4) = 6 * 5 * 4 * 3 = 360 ways. Total = 120 * 360 = 43,200."}, {"section": "Aptitude", "q": "Q7. In how many distinct ways can 6 delegates be seated around a circular conference table if two specified delegates insist on sitting next to each other?", "options": ["24", "36", "48", "72"], "answer": 2, "exp": "Treat the 2 delegates as one block, giving 5 units around a circle: (5 - 1)! = 4! = 24 ways. Within the block they can swap in 2! = 2 ways. Total = 24 * 2 = 48."}, {"section": "Aptitude", "q": "Q8. Two cards are drawn successively without replacement from a standard 52-card deck. What is the probability that both cards are kings?", "options": ["1/169", "1/221", "1/265", "2/221"], "answer": 1, "exp": "Probability = (4/52) * (3/51) = (1/13) * (1/17) = 1/221."}, {"section": "Aptitude", "q": "Q9. How many diagonals does a convex decagon (10-sided polygon) possess?", "options": ["30", "35", "40", "45"], "answer": 1, "exp": "Number of diagonals = n(n - 3) / 2 = 10 * 7 / 2 = 35."}, {"section": "Aptitude", "q": "Q10. There are 10 points in a plane, of which exactly 4 are collinear and no other three are collinear. How many distinct triangles can be formed using these points as vertices?", "options": ["112", "114", "116", "120"], "answer": 2, "exp": "Total triples = C(10, 3) = 120. Subtract collinear triples from the 4 points: C(4, 3) = 4. Distinct triangles = 120 - 4 = 116."}, {"section": "Aptitude", "q": "Q11. A box contains 6 working bulbs and 4 defective bulbs. Two bulbs are picked at random without replacement. What is the probability that at least one bulb is defective?", "options": ["1/3", "7/15", "2/3", "8/15"], "answer": 2, "exp": "Complement (both working) = C(6, 2) / C(10, 2) = 15 / 45 = 1/3. Probability of at least one defective = 1 - 1/3 = 2/3."}, {"section": "Aptitude", "q": "Q12. Candidate A solves a problem with probability 3/4 and Candidate B independently solves it with probability 2/3. What is the probability that the problem is solved by at least one of them?", "options": ["5/6", "7/8", "11/12", "1/2"], "answer": 2, "exp": "P(neither solves) = (1 - 3/4) * (1 - 2/3) = (1/4) * (1/3) = 1/12. Therefore P(at least one solves) = 1 - 1/12 = 11/12."}, {"section": "Aptitude", "q": "Q13. In how many ways can all the letters of the word 'ARTICLE' be arranged so that all vowels always stay together as a single block?", "options": ["360", "480", "600", "720"], "answer": 3, "exp": "Vowels: A, I, E (3 letters). Consonants: R, T, C, L (4 letters). Treat {A, I, E} as 1 block -> 5! = 120 arrangements. Internal vowel arrangements = 3! = 6. Total = 120 * 6 = 720."}, {"section": "Aptitude", "q": "Q14. Four fair coins are tossed simultaneously. What is the probability of obtaining strictly more heads than tails?", "options": ["1/4", "5/16", "3/8", "7/16"], "answer": 1, "exp": "Strictly more heads than tails means 3 heads (C(4,3) = 4) or 4 heads (C(4,4) = 1). Total = 5 out of 2^4 = 16, i.e., 5/16."}, {"section": "Aptitude", "q": "Q15. A single card is drawn from a well-shuffled 52-card pack. What is the probability that it is either a spade or a queen?", "options": ["15/52", "4/13", "17/52", "9/26"], "answer": 1, "exp": "P(spade or queen) = (13 + 4 - 1) / 52 = 16 / 52 = 4/13."}, {"section": "Aptitude", "q": "Q16. In how many ways can 3 identical balls be distributed among 4 distinct boxes if any box may remain empty?", "options": ["12", "16", "20", "24"], "answer": 2, "exp": "By stars and bars: C(n + r - 1, r) = C(4 + 3 - 1, 3) = C(6, 3) = 20."}, {"section": "Aptitude", "q": "Q17. If C(n, 5) = C(n, 7), what is the value of C(n, 2)?", "options": ["55", "66", "72", "78"], "answer": 1, "exp": "Since 5 != 7 and C(n, 5) = C(n, 7), we have n = 5 + 7 = 12. Thus C(12, 2) = (12 * 11) / 2 = 66."}, {"section": "Aptitude", "q": "Q18. Bag I holds 3 white and 2 black balls; Bag II holds 2 white and 4 black balls. One bag is chosen at random and one ball drawn from it turns out to be white. What is the probability that Bag I was chosen?", "options": ["3/5", "7/12", "9/14", "5/9"], "answer": 2, "exp": "By Bayes' theorem: P(W|I) = 3/5, P(W|II) = 2/6 = 1/3. P(I|W) = (3/5) / (3/5 + 1/3) = (9/15) / (14/15) = 9/14."}, {"section": "Aptitude", "q": "Q19. A number is picked at random from the integers 1 to 100 inclusive. What is the probability that it is divisible by either 4 or 6?", "options": ["31/100", "33/100", "7/20", "9/25"], "answer": 1, "exp": "Multiples of 4: floor(100/4) = 25. Multiples of 6: floor(100/6) = 16. Multiples of LCM(4,6)=12: floor(100/12) = 8. Count = 25 + 16 - 8 = 33 => 33/100."}, {"section": "Aptitude", "q": "Q20. In how many ways can 4 letters be placed into 4 corresponding addressed envelopes so that no letter goes into its own correct envelope (derangement D4)?", "options": ["6", "8", "9", "12"], "answer": 2, "exp": "D4 = 4! * (1 - 1/1! + 1/2! - 1/3! + 1/4!) = 24 * (12 - 4 + 1) / 24 = 9."}, {"section": "Aptitude", "q": "Q21. Every delegate at a summit shakes hands exactly once with every other delegate. If 66 handshakes take place in total, how many delegates attended?", "options": ["10", "11", "12", "13"], "answer": 2, "exp": "n(n - 1) / 2 = 66 => n(n - 1) = 132 = 12 * 11 => n = 12."}, {"section": "Aptitude", "q": "Q22. A fair coin is tossed 5 times. What is the probability of getting exactly 2 heads?", "options": ["1/4", "5/16", "3/8", "7/16"], "answer": 1, "exp": "P(X = 2) = C(5, 2) / 2^5 = 10 / 32 = 5/16."}, {"section": "Aptitude", "q": "Q23. How many positive divisors (factors) does the integer 360 have?", "options": ["18", "20", "24", "30"], "answer": 2, "exp": "Prime factorization: 360 = 2^3 * 3^2 * 5^1. Number of positive divisors = (3 + 1)(2 + 1)(1 + 1) = 4 * 3 * 2 = 24."}, {"section": "Aptitude", "q": "Q24. From 7 officers, a Chairperson, a Vice-Chairperson, and a Treasurer are to be appointed, with no person holding more than one office. In how many ways can this be done?", "options": ["35", "105", "210", "343"], "answer": 2, "exp": "Because the three offices are distinct, the count is P(7, 3) = 7 * 6 * 5 = 210."}, {"section": "Aptitude", "q": "Q25. What is the probability that a leap year chosen at random contains 53 Sundays?", "options": ["1/7", "2/7", "3/7", "4/7"], "answer": 1, "exp": "A leap year has 366 days = 52 full weeks + 2 consecutive extra days. Out of 7 equally likely pairs, 2 contain Sunday ({Sat, Sun} and {Sun, Mon}), giving probability 2/7."}, {"section": "Current Affairs & GS", "q": "Q26. Consider the following statements regarding the National Human Rights Commission (NHRC) of India:\n1. It is a statutory body established under the Protection of Human Rights Act, 1993.\n2. Its recommendations to governments are legally binding decrees enforceable directly as Supreme Court judgments.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 0, "exp": "Statement 1 is correct. Statement 2 is incorrect: NHRC recommendations are recommendatory in nature, though authorities must report action taken."}, {"section": "Current Affairs & GS", "q": "Q27. Under Article 359 of the Constitution of India, enforcement of which Fundamental Rights can never be suspended by a Presidential Order even during a Proclamation of Emergency?", "options": ["Articles 20 and 21", "Articles 19 and 22", "Articles 14 and 15", "Articles 25 and 26"], "answer": 0, "exp": "Added by the 44th Constitutional Amendment Act, 1978, Articles 20 and 21 cannot be suspended under Article 359."}, {"section": "Current Affairs & GS", "q": "Q28. Consider the following statements regarding the Central Vigilance Commission (CVC):\n1. It was originally set up in 1964 on the recommendation of the Santhanam Committee on Prevention of Corruption and later accorded statutory status in 2003.\n2. It consists of a Central Vigilance Commissioner and not more than two Vigilance Commissioners.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct under the Central Vigilance Commission Act, 2003."}, {"section": "Current Affairs & GS", "q": "Q29. Which Article of the Constitution of India establishes the Consolidated Fund of India and the Public Account of India?", "options": ["Article 265", "Article 266", "Article 267", "Article 280"], "answer": 1, "exp": "Article 266 deals with the Consolidated Funds and Public Accounts of India and of the States; Article 267 covers Contingency Funds."}, {"section": "Current Affairs & GS", "q": "Q30. Consider the following statements regarding the Committee on Public Undertakings (COPU) of Parliament:\n1. It comprises 22 members: 15 elected from the Lok Sabha and 7 from the Rajya Sabha by proportional representation via single transferable vote.\n2. A Union Minister cannot be elected as a member of the Committee.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct, matching the composition rule of the Public Accounts Committee."}, {"section": "Current Affairs & GS", "q": "Q31. In central banking, what is the 'Bank Rate' under Section 49 of the Reserve Bank of India Act, 1934?", "options": ["The standard rate at which the Reserve Bank is prepared to buy or rediscount bills of exchange or other eligible commercial paper, aligned in practice with the Marginal Standing Facility rate", "The average interest rate paid by households on savings deposits", "The stamp duty rate on equity share transfers", "The tariff rate applied on gold bullion imports"], "answer": 0, "exp": "The Bank Rate is a penal/long-term rediscount rate without collateralized repo repurchase obligations and serves as the anchor for certain statutory penalties."}, {"section": "Current Affairs & GS", "q": "Q32. Consider the following statements regarding the 'Gini Coefficient':\n1. It measures inequality in income or wealth distribution on a scale from 0 (perfect equality) to 1 (maximal inequality).\n2. Geometrically, it equals the ratio of the area between the line of equality and the Lorenz curve to the total area under the line of equality.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are exact definitions of the Gini coefficient."}, {"section": "Current Affairs & GS", "q": "Q33. What is 'seigniorage' in monetary economics?", "options": ["Net fiscal revenue accruing to the government or central bank from the difference between the face value of currency issued and the cost of producing and distributing it", "An import quota applied to passenger vehicles", "A tax rebate paid to first-time homebuyers", "Interest charged on overdue municipal property tax"], "answer": 0, "exp": "In modern fiat systems, seigniorage largely reflects central bank profits earned on interest-bearing assets backing non-interest-bearing currency liabilities."}, {"section": "Current Affairs & GS", "q": "Q34. What is a 'Pigouvian tax' in environmental and public economics?", "options": ["A corrective tax levied on market activities generating negative externalities (such as carbon emissions) so private marginal cost reflects social marginal cost", "A flat poll tax levied equally on every resident regardless of income", "An export subsidy granted to dairy cooperatives", "A stamp duty exemption for family gift deeds"], "answer": 0, "exp": "Named after Arthur Pigou, carbon taxes and effluent charges internalize external pollution damages."}, {"section": "Current Affairs & GS", "q": "Q35. What is 'quantitative tightening' (QT) by a major central bank?", "options": ["Reducing the central bank's balance sheet by letting maturing bonds roll off without reinvestment or actively selling securities, thereby draining banking-system liquidity", "Printing extra banknotes to finance fiscal deficits", "Fixing commercial bank deposit rates by executive order", "Abolishing reserve requirements on demand deposits"], "answer": 0, "exp": "QT reverses quantitative easing (QE) and tightens financial conditions alongside policy rate hikes."}, {"section": "Current Affairs & GS", "q": "Q36. Consider the following statements regarding the 'Montreal Protocol on Substances that Deplete the Ozone Layer' (1987):\n1. It phased out production and consumption of chlorofluorocarbons (CFCs) and halons on differentiated schedules for developed and developing countries.\n2. Its 2016 Kigali Amendment extended phase-down commitments to hydrofluorocarbons (HFCs) because of their high global warming potential.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. Although HFCs do not deplete stratospheric ozone, they are potent greenhouse gases."}, {"section": "Current Affairs & GS", "q": "Q37. What is 'ocean thermal energy conversion' (OTEC)?", "options": ["Generating electricity using the temperature difference between warm surface tropical seawater and cold deep-ocean water via a heat engine", "Harvesting kelp forests to ferment ethanol fuel", "Burning offshore natural gas flares on floating platforms", "Desalinating river silt using solar mirrors"], "answer": 0, "exp": "OTEC typically requires a vertical temperature gradient of roughly 20 degrees Celsius between surface water and depths near 1,000 metres."}, {"section": "Current Affairs & GS", "q": "Q38. Which national park in Andhra Pradesh spans the Nallamala hill ranges across Kurnool, Prakasam, and Palnadu districts and forms part of India's largest tiger reserve by area?", "options": ["Nagarjunasagar\u2013Srisailam Tiger Reserve", "Kasu Brahmananda Reddy National Park", "Mahavir Harina Vanasthali National Park", "Mrugavani National Park"], "answer": 0, "exp": "Nagarjunasagar\u2013Srisailam Tiger Reserve (NSTR) in the Nallamala hills along the Krishna River is India's largest tiger reserve by notified area."}, {"section": "Current Affairs & GS", "q": "Q39. Consider the following statements regarding 'Ramsar Sites' in India:\n1. Wetlands are designated under the 1971 Convention on Wetlands signed in Ramsar, Iran, based on ecological, botanical, zoological, limnological, or hydrological criteria.\n2. The Montreux Record is a register of Ramsar Sites where changes in ecological character have occurred, are occurring, or are likely to occur.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. Keoladeo National Park and Loktak Lake are listed on the Montreux Record."}, {"section": "Current Affairs & GS", "q": "Q40. What is an 'ecotone' in landscape ecology?", "options": ["A transitional zone between two adjacent biological communities (such as mangroves between terrestrial land and marine water) that often exhibits elevated species richness known as the edge effect", "A barren volcanic crater devoid of moisture", "The deepest abyssal trench beneath tectonic subduction zones", "A monoculture plantation of a single exotic conifer"], "answer": 0, "exp": "Estuaries, marshes, mangroves, and forest-grassland boundaries are classic ecotones."}, {"section": "Current Affairs & GS", "q": "Q41. What is 'gravitational lensing' predicted by Einstein's General Theory of Relativity and exploited by space telescopes?", "options": ["Bending of light from a distant background galaxy or quasar by the curved spacetime of an intervening massive galaxy or cluster, magnifying and distorting the background image", "Refraction of radio waves inside Earth's troposphere during monsoons", "Scattering of blue sunlight by nitrogen molecules in daylight", "Reflection of laser beams off lunar corner-cube mirrors"], "answer": 0, "exp": "Strong and weak gravitational lensing allow astronomers to map dark matter distributions and observe faint early-universe galaxies."}, {"section": "Current Affairs & GS", "q": "Q42. What is a 'proton-exchange membrane (PEM) fuel cell' used in zero-emission transport?", "options": ["An electrochemical device that combines hydrogen fuel and oxygen across a polymer membrane to produce electricity, heat, and liquid water without combustion", "A miniature uranium boiler mounted under a bus chassis", "A diesel engine burning blended palm oil", "A flywheel spinning inside a steel drum"], "answer": 0, "exp": "PEM fuel cells operate at relatively low temperatures (around 60\u201380 degrees Celsius) and allow rapid refuelling."}, {"section": "Current Affairs & GS", "q": "Q43. In immunology and biotechnology, what are 'monoclonal antibodies'?", "options": ["Identical antibodies derived from a single cloned B-cell lineage engineered to bind specifically to one target epitope on an antigen", "Digestive enzymes secreted inside the stomach lumen", "Lipid droplets stored inside adipose tissue", "Structural keratin fibres forming human fingernails"], "answer": 0, "exp": "Monoclonal antibodies are widely used in targeted oncology therapies, autoimmune disorders, and rapid diagnostic assays."}, {"section": "Current Affairs & GS", "q": "Q44. What is 'zero-knowledge proof' (ZKP) in modern cryptography?", "options": ["A protocol enabling a prover to convince a verifier that a mathematical statement is true without revealing any underlying secret information beyond the statement's validity", "Deleting server backup tapes after thirty days", "Disabling passwords on public Wi-Fi hotspots", "Sending unencrypted spreadsheets over email"], "answer": 0, "exp": "ZKPs support privacy-preserving identity verification (such as proving age above 18 without disclosing exact birth date) and scalable blockchain rollups."}, {"section": "Current Affairs & GS", "q": "Q45. In satellite Earth observation, what distinguishes a 'geostationary orbit' (GEO) from a 'sun-synchronous polar orbit' (SSO)?", "options": ["A GEO satellite orbits above the equator matching Earth's rotation period (~24 hours) to stay fixed over one longitude, whereas an SSO satellite passes over any given latitude at roughly the same local solar time", "GEO satellites fly at 200 km altitude while SSO satellites fly beyond Mars", "SSO satellites remain stationary above the South Pole year-round", "Neither orbit obeys Kepler's laws of planetary motion"], "answer": 0, "exp": "Meteorological imagers like INSAT-3DS use GEO (~35,786 km), while high-resolution optical mapping satellites like Cartosat use SSO (~500\u2013800 km)."}, {"section": "Current Affairs & GS", "q": "Q46. Consider the following statements regarding the 'Bay of Bengal Initiative for Multi-Sectoral Technical and Economic Cooperation' (BIMSTEC):\n1. Its seven member states are Bangladesh, Bhutan, India, Myanmar, Nepal, Sri Lanka, and Thailand.\n2. Its Permanent Secretariat is located in Dhaka, Bangladesh.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct. BIMSTEC bridges South Asia and Southeast Asia across the Bay of Bengal littoral."}, {"section": "Current Affairs & GS", "q": "Q47. Which strategic strait separates Sumatra and Java in Indonesia and connects the Java Sea to the Indian Ocean?", "options": ["Sunda Strait", "Strait of Hormuz", "Strait of Dover", "Magellan Strait"], "answer": 0, "exp": "The volcanic island of Krakatoa lies inside the Sunda Strait between Java and Sumatra."}, {"section": "Current Affairs & GS", "q": "Q48. Consider the following statements regarding the 'Food and Agriculture Organization' (FAO):\n1. It is a specialized agency of the United Nations headquartered in Rome, Italy.\n2. Together with the World Health Organization (WHO), it established the Codex Alimentarius Commission to set international food safety standards.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct."}, {"section": "Current Affairs & GS", "q": "Q49. What is the 'Missile Technology Control Regime' (MTCR)?", "options": ["An informal political understanding among partner states limiting the proliferation of missiles and unmanned aerial vehicles capable of delivering a payload of at least 500 kg to a range of at least 300 km", "A commercial airliner leasing pool in Europe", "A maritime treaty governing submarine fibre-optic cables", "A treaty fixing railway track gauges across Eurasia"], "answer": 0, "exp": "India joined the MTCR in June 2016 as its 35th member."}, {"section": "Current Affairs & GS", "q": "Q50. Which city hosts the headquarters of the 'Organisation for the Prohibition of Chemical Weapons' (OPCW)?", "options": ["The Hague, Netherlands", "Geneva, Switzerland", "Paris, France", "Brussels, Belgium"], "answer": 0, "exp": "OPCW is the implementing body for the Chemical Weapons Convention (CWC) and is headquartered in The Hague."}];
+var timerInterval = null;
+var timeRemaining = 3000;
+var studentName = "";
+var finalScore = 0;
+var aptScore = 0;
+var caScore = 0;
+
+window.startExamNow = function() {
+  var nameEl = document.getElementById("studentName");
+  var errorMsg = document.getElementById("errorMsg");
+  var nameInput = nameEl ? nameEl.value.trim() : "";
+
+  if (!nameInput) {
+    if (errorMsg) errorMsg.classList.remove("hidden");
+    if (nameEl) {
+      nameEl.style.borderColor = "#e02424";
+      nameEl.focus();
+    }
+    alert("Please enter your full name first, then tap Start Test.");
+    return;
+  }
+
+  if (errorMsg) errorMsg.classList.add("hidden");
+  studentName = nameInput;
+  document.getElementById("displayStudentName").textContent = "Candidate: " + studentName;
+
+  var container = document.getElementById("questionsContainer");
+  container.innerHTML = "";
+  for (var i = 0; i < questions.length; i++) {
+    var item = questions[i];
+    var card = document.createElement("div");
+    card.className = "q-card";
+    var badgeClass = item.section === "Aptitude" ? "badge-apt" : "badge-ca";
+    var optionsHTML = "";
+    for (var j = 0; j < item.options.length; j++) {
+      optionsHTML += '<label class="option-label"><input type="radio" name="q_' + i + '" value="' + j + '" /><span>' + item.options[j] + '</span></label>';
+    }
+    card.innerHTML = '<span class="badge ' + badgeClass + '">' + item.section + '</span><div class="q-title">' + item.q + '</div><div>' + optionsHTML + '</div>';
+    container.appendChild(card);
+  }
+
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("examScreen").classList.remove("hidden");
+  window.scrollTo(0, 0);
+
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(function() {
+    timeRemaining--;
+    var mins = Math.floor(timeRemaining / 60);
+    var secs = timeRemaining % 60;
+    document.getElementById("timerDisplay").textContent = (mins < 10 ? "0" : "") + mins + ":" + (secs < 10 ? "0" : "") + secs;
+    if (timeRemaining <= 0) {
+      clearInterval(timerInterval);
+      alert("Time is up! Submitting your exam automatically.");
+      window.submitExamNow();
+    }
+  }, 1000);
+};
+
+window.submitExamNow = function() {
+  if (timerInterval) clearInterval(timerInterval);
+  finalScore = 0;
+  aptScore = 0;
+  caScore = 0;
+  var attempted = 0;
+  var wrong = 0;
+
+  var keysheetContainer = document.getElementById("keysheetContainer");
+  keysheetContainer.innerHTML = "";
+
+  for (var i = 0; i < questions.length; i++) {
+    var item = questions[i];
+    var selected = document.querySelector('input[name="q_' + i + '"]:checked');
+    var userVal = selected ? parseInt(selected.value, 10) : -1;
+    if (userVal !== -1) attempted++;
+
+    var isCorrect = userVal === item.answer;
+    if (isCorrect) {
+      finalScore++;
+      if (item.section === "Aptitude") aptScore++;
+      else caScore++;
+    } else if (userVal !== -1) {
+      wrong++;
+    }
+
+    var userText = userVal === -1 ? "Not Answered" : item.options[userVal];
+    var correctText = item.options[item.answer];
+
+    var reviewDiv = document.createElement("div");
+    reviewDiv.className = "review-item";
+    reviewDiv.innerHTML =
+      '<div style="font-weight: 600; margin-bottom: 6px; white-space: pre-line;">' + item.q + '</div>' +
+      '<div>Your Answer: <span class="' + (isCorrect ? 'correct-ans' : 'wrong-ans') + '">' + userText + '</span></div>' +
+      '<div>Correct Answer: <span class="correct-ans">' + correctText + '</span></div>' +
+      '<div class="explanation"><strong>Explanation:</strong> ' + item.exp + '</div>';
+    keysheetContainer.appendChild(reviewDiv);
+  }
+
+  var percentage = ((finalScore / questions.length) * 100).toFixed(1);
+  var unanswered = questions.length - attempted;
+
+  document.getElementById("scoreSummary").innerHTML =
+    '<p style="color:#111827; margin-bottom:6px; font-size:1.1rem;"><strong>Candidate:</strong> ' + studentName + '</p>' +
+    '<p style="color:#111827; margin-bottom:10px; font-size:1.15rem;"><strong>Total Score:</strong> ' + finalScore + ' / ' + questions.length + ' (' + percentage + '%)</p>' +
+    '<div class="score-grid">' +
+      '<div class="stat-card"><strong>Aptitude Score:</strong><br>' + aptScore + ' / 25</div>' +
+      '<div class="stat-card"><strong>Current Affairs &amp; GS:</strong><br>' + caScore + ' / 25</div>' +
+      '<div class="stat-card"><strong>Attempt Breakdown:</strong><br>Correct: ' + finalScore + ' | Wrong: ' + wrong + ' | Unanswered: ' + unanswered + '</div>' +
+    '</div>';
+
+  document.getElementById("examScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+  window.scrollTo(0, 0);
+};
+
+window.shareWhatsAppNow = function() {
+  var text = "*Day 25 Mock Test Result*\nCandidate: " + studentName + "\nTotal Score: " + finalScore + " / " + questions.length + "\nAptitude: " + aptScore + "/25 | Current Affairs & GS: " + caScore + "/25";
+  window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(text), "_blank");
+};
+</script>
+
+</body>
+</html>
