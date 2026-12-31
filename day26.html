@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 26 - Permutations, Combinations &amp; Probability (Day 2 of 3) + Current Affairs &amp; GS Mock Test</title>
+  <style>
+    :root {
+      --primary: #1a56db;
+      --primary-dark: #1e429f;
+      --success: #0e9f6e;
+      --danger: #e02424;
+      --whatsapp: #25D366;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --badge-apt: #e0e7ff;
+      --badge-apt-text: #1e40af;
+      --badge-ca: #dcfce7;
+      --badge-ca-text: #166534;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 16px;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      padding: 24px;
+    }
+    h1 { font-size: 1.55rem; color: var(--primary-dark); margin-bottom: 8px; }
+    h2 { font-size: 1.25rem; margin-bottom: 12px; color: var(--text); }
+    p { margin-bottom: 12px; color: var(--muted); }
+    .hidden { display: none !important; }
+    .input-group { margin: 16px 0; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      touch-action: manipulation;
+      margin: 6px 6px 6px 0;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-whatsapp { background: var(--whatsapp); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    .exam-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--bg);
+      position: sticky;
+      top: 0;
+      background: var(--card);
+      z-index: 10;
+    }
+    .timer {
+      font-weight: 700;
+      color: var(--danger);
+      background: #fee2e2;
+      padding: 6px 14px;
+      border-radius: 6px;
+    }
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 18px;
+      background: #fff;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .badge-apt { background: var(--badge-apt); color: var(--badge-apt-text); }
+    .badge-ca { background: var(--badge-ca); color: var(--badge-ca-text); }
+    .q-title { font-weight: 600; margin-bottom: 14px; color: var(--text); white-space: pre-line; }
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .option-label input { margin-right: 10px; margin-top: 4px; transform: scale(1.15); }
+    .score-box {
+      background: #eff6ff;
+      border-left: 5px solid var(--primary);
+      padding: 18px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .stat-card {
+      background: #fff;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #dbeafe;
+    }
+    .review-item {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+      page-break-inside: avoid;
+    }
+    .correct-ans { color: var(--success); font-weight: 600; }
+    .wrong-ans { color: var(--danger); font-weight: 600; }
+    .explanation {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border-left: 3px solid #64748b;
+      font-size: 0.92rem;
+      color: #334155;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { box-shadow: none; max-width: 100%; padding: 10px; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div id="startScreen">
+    <h1>Day 26: UPSC &amp; Group 1/2 Standard Mock Test</h1>
+    <p><strong>Syllabus:</strong> Permutations, Combinations &amp; Probability (Day 2 of 3) + Current Affairs &amp; GS (Polity, Economy, Environment, Science &amp; International Relations)</p>
+    <ul style="margin-left: 20px; margin-bottom: 16px; color: #374151;">
+      <li>Total Questions: <strong id="totalQCount">50</strong> (25 Quantitative Aptitude + 25 Current Affairs &amp; GS)</li>
+      <li>Duration: <strong>50 Minutes</strong></li>
+      <li>Marking Scheme: <strong>+1 mark</strong> for each correct answer (No negative marking).</li>
+    </ul>
+
+    <div class="input-group">
+      <label for="studentName">Enter Candidate Full Name *</label>
+      <input type="text" id="studentName" placeholder="e.g., Manikanta" />
+    </div>
+
+    <button type="button" id="startBtn" class="btn btn-primary" onclick="window.startExamNow()">Start Test</button>
+    <p id="errorMsg" style="color: #e02424; font-weight: 600; font-size: 0.95rem; margin-top: 10px;" class="hidden">Please enter your full name in the box above to start the exam.</p>
+  </div>
+
+  <div id="examScreen" class="hidden">
+    <div class="exam-header">
+      <div>
+        <strong id="displayStudentName">Candidate</strong>
+        <div style="font-size: 0.85rem; color: var(--muted);">Day 26 Mock Module (50 Questions)</div>
+      </div>
+      <div class="timer" id="timerDisplay">50:00</div>
+    </div>
+
+    <div id="questionsContainer"></div>
+
+    <button type="button" id="submitBtn" class="btn btn-success" onclick="window.submitExamNow()">Submit Exam</button>
+  </div>
+
+  <div id="resultScreen" class="hidden">
+    <h1>Day 26 Exam Result &amp; Detailed Keysheet</h1>
+    <div class="score-box" id="scoreSummary"></div>
+
+    <div class="no-print" style="margin-bottom: 20px;">
+      <button type="button" class="btn btn-primary" onclick="window.print()">Download / Save Keysheet PDF</button>
+      <button type="button" class="btn btn-whatsapp" onclick="window.shareWhatsAppNow()">Send Marks on WhatsApp</button>
+      <button type="button" class="btn btn-outline" onclick="window.location.reload()">Retake Test</button>
+    </div>
+
+    <h2>Detailed Answer Keysheet &amp; Explanations</h2>
+    <div id="keysheetContainer"></div>
+  </div>
+</div>
+
+<script>
+var questions = [{"section": "Aptitude", "q": "Q1. In how many distinct ways can all the letters of the word 'ASSASSIN' be arranged so that all four S's stay together as a single block?", "options": ["48", "60", "72", "120"], "answer": 1, "exp": "Treat 'SSSS' as 1 unit. Remaining letters are A, A, I, N (4 letters). Total units = 5, with A repeated twice. Arrangements = 5! / 2! = 120 / 2 = 60."}, {"section": "Aptitude", "q": "Q2. From 7 economists and 5 legal experts, a task force of 6 members is to be formed containing at least 4 economists. In how many ways can this be done?", "options": ["420", "462", "490", "512"], "answer": 1, "exp": "Cases: (4E, 2L) = C(7,4)*C(5,2) = 35*10 = 350; (5E, 1L) = C(7,5)*C(5,1) = 21*5 = 105; (6E, 0L) = C(7,6)*C(5,0) = 7*1 = 7. Total = 350 + 105 + 7 = 462."}, {"section": "Aptitude", "q": "Q3. How many 4-digit numbers divisible by 5 can be formed using the digits 0, 1, 2, 3, 4, and 5 without repetition?", "options": ["96", "108", "120", "132"], "answer": 1, "exp": "Case 1 (units digit = 0): remaining 3 places chosen from 5 digits in P(5, 3) = 5*4*3 = 60 ways. Case 2 (units digit = 5): thousands digit has 4 choices (1 to 4), remaining 2 places have 4*3 = 12 choices -> 4*12 = 48 ways. Total = 60 + 48 = 108."}, {"section": "Aptitude", "q": "Q4. Two fair six-sided dice are rolled simultaneously. What is the probability that the product of the two numbers obtained is even?", "options": ["1/2", "2/3", "3/4", "5/6"], "answer": 2, "exp": "The product is odd only when both dice show odd numbers ({1, 3, 5}), which has 3 * 3 = 9 outcomes out of 36. Thus P(even product) = 1 - 9/36 = 27/36 = 3/4."}, {"section": "Aptitude", "q": "Q5. An urn holds 4 white, 5 red, and 6 black balls. Three balls are drawn at random without replacement. What is the probability that all three balls are black?", "options": ["2/91", "3/91", "4/91", "5/91"], "answer": 2, "exp": "Favourable = C(6, 3) = 20. Total = C(15, 3) = (15 * 14 * 13) / 6 = 455. Probability = 20 / 455 = 4/91."}, {"section": "Aptitude", "q": "Q6. What is the dictionary (alphabetical) rank of the word 'SMART' among all 5-letter permutations formed using its letters?", "options": ["77", "78", "79", "80"], "answer": 2, "exp": "Alphabetical order: A, M, R, S, T. Before S: A, M, R -> 3 * 4! = 72. Prefix SA: 3! = 6 (total 78). Next word in alphabetical order is SMART (rank 79)."}, {"section": "Aptitude", "q": "Q7. In how many distinct ways can 8 beads of different colours be strung onto a circular necklace (where clockwise and anticlockwise orders are identical)?", "options": ["2,520", "5,040", "10,080", "40,320"], "answer": 0, "exp": "For a flippable necklace of n distinct beads, distinct arrangements = (n - 1)! / 2 = 7! / 2 = 5,040 / 2 = 2,520."}, {"section": "Aptitude", "q": "Q8. Three cards are drawn successively without replacement from a standard 52-card pack. What is the probability that all three cards are aces?", "options": ["1/5,525", "1/2,704", "1/1,326", "4/5,525"], "answer": 0, "exp": "Probability = (4/52) * (3/51) * (2/50) = (1/13) * (1/17) * (1/25) = 1/5,525."}, {"section": "Aptitude", "q": "Q9. How many distinct rectangles (including squares) can be formed on a standard 8 x 8 chessboard?", "options": ["204", "784", "1,024", "1,296"], "answer": 3, "exp": "Choosing 2 of 9 horizontal lines and 2 of 9 vertical lines gives C(9, 2) * C(9, 2) = 36 * 36 = 1,296."}, {"section": "Aptitude", "q": "Q10. There are 12 points in a plane, of which 5 are collinear and no other three are collinear. How many distinct straight lines can be drawn through pairs of these points?", "options": ["56", "57", "58", "66"], "answer": 1, "exp": "Total pairs = C(12, 2) = 66. Subtract C(5, 2) = 10 pairs on the collinear line, then add back that 1 line itself: 66 - 10 + 1 = 57."}, {"section": "Aptitude", "q": "Q11. A box contains 5 defective and 7 non-defective sensors. Two sensors are picked at random without replacement. What is the probability that exactly one is defective?", "options": ["31/66", "35/66", "17/33", "7/12"], "answer": 1, "exp": "Favourable = C(5, 1) * C(7, 1) = 35. Total = C(12, 2) = 66. Probability = 35/66."}, {"section": "Aptitude", "q": "Q12. Player A and Player B alternately toss a fair coin, with A tossing first. The first player to obtain a head wins. What is the probability that A wins?", "options": ["1/2", "3/5", "2/3", "3/4"], "answer": 2, "exp": "P(A wins) = 1/2 + (1/2)^3 + (1/2)^5 + ... = (1/2) / (1 - 1/4) = 2/3."}, {"section": "Aptitude", "q": "Q13. How many positive integer solutions (x, y, z) exist for the equation x + y + z = 10 where x >= 1, y >= 1, and z >= 1?", "options": ["30", "36", "45", "66"], "answer": 1, "exp": "By positive stars and bars: C(n - 1, k - 1) = C(10 - 1, 3 - 1) = C(9, 2) = 36."}, {"section": "Aptitude", "q": "Q14. Two cards are drawn simultaneously from a standard 52-card deck. What is the probability that one is a red card and the other is a black card?", "options": ["1/2", "13/26", "26/51", "25/51"], "answer": 2, "exp": "Favourable = 26 * 26 = 676. Total = C(52, 2) = 1,326. Probability = 676 / 1,326 = 26/51."}, {"section": "Aptitude", "q": "Q15. A multiple-choice quiz has 4 questions, each with 3 options and only 1 correct option. If a candidate guesses randomly on every question, what is the probability of getting at least 1 answer right?", "options": ["16/81", "49/81", "65/81", "80/81"], "answer": 2, "exp": "P(all 4 wrong) = (2/3)^4 = 16/81. Therefore P(at least 1 correct) = 1 - 16/81 = 65/81."}, {"section": "Aptitude", "q": "Q16. In how many ways can 9 distinct books be divided equally among 3 labelled shelves (Shelf A, Shelf B, Shelf C)?", "options": ["280", "840", "1,680", "3,360"], "answer": 2, "exp": "For labelled groups of size 3, 3, and 3: 9! / (3! * 3! * 3!) = 362,880 / 216 = 1,680."}, {"section": "Aptitude", "q": "Q17. If P(n, 4) = 12 * P(n, 2) with n >= 4, what is the value of n?", "options": ["5", "6", "7", "8"], "answer": 1, "exp": "n(n-1)(n-2)(n-3) = 12 * n(n-1) => (n-2)(n-3) = 12 = 4 * 3 => n - 2 = 4 => n = 6."}, {"section": "Aptitude", "q": "Q18. A diagnostic screening test detects a condition with 90% sensitivity (true positive rate) and has a 5% false positive rate among healthy people. If 10% of the screened population has the condition, what is the probability that a person testing positive actually has the condition?", "options": ["2/3", "9/14", "18/27", "9/13"], "answer": 0, "exp": "P(D and +) = 0.10 * 0.90 = 0.09. P(H and +) = 0.90 * 0.05 = 0.045. Total P(+) = 0.135. By Bayes' theorem, P(D|+) = 0.09 / 0.135 = 2/3."}, {"section": "Aptitude", "q": "Q19. A number is drawn at random from 1 to 120 inclusive. What is the probability that it is divisible by both 3 and 5, but NOT by 2?", "options": ["1/30", "1/24", "1/20", "1/15"], "answer": 0, "exp": "Divisible by 3 and 5 means divisible by 15: {15, 30, 45, 60, 75, 90, 105, 120} (8 numbers). Excluding even multiples leaves 4 odd multiples ({15, 45, 75, 105}). Probability = 4 / 120 = 1/30."}, {"section": "Aptitude", "q": "Q20. How many proper non-empty subsets does a set containing 6 distinct elements have?", "options": ["30", "62", "63", "64"], "answer": 1, "exp": "Total subsets = 2^6 = 64. Subtract the empty set and the full set itself: 64 - 2 = 62."}, {"section": "Aptitude", "q": "Q21. In a round-robin chess tournament, every player plays every other player twice (once with white, once with black). If 132 games are played in total, how many players participated?", "options": ["10", "11", "12", "13"], "answer": 2, "exp": "Ordered pairs n(n - 1) = 132 = 12 * 11 => n = 12."}, {"section": "Aptitude", "q": "Q22. A fair six-sided die is rolled 3 times. What is the probability of rolling a '6' on at least one roll?", "options": ["91/216", "105/216", "125/216", "1/2"], "answer": 0, "exp": "P(no 6 in 3 rolls) = (5/6)^3 = 125/216. Therefore P(at least one 6) = 1 - 125/216 = 91/216."}, {"section": "Aptitude", "q": "Q23. What is the sum of all positive divisors of the integer 72?", "options": ["180", "192", "195", "210"], "answer": 2, "exp": "72 = 2^3 * 3^2. Sum of divisors = (1 + 2 + 4 + 8) * (1 + 3 + 9) = 15 * 13 = 195."}, {"section": "Aptitude", "q": "Q24. In how many ways can 4 distinct prizes be distributed among 3 students if each student may receive any number of prizes (including zero)?", "options": ["12", "24", "64", "81"], "answer": 3, "exp": "Each of the 4 distinct prizes independently goes to any of 3 students: 3^4 = 81 ways."}, {"section": "Aptitude", "q": "Q25. An unbiased die is tossed once. If an even number turns up, the player wins Rs. 60; if an odd number turns up, the player loses Rs. 40. What is the expected monetary gain per toss?", "options": ["Rs. 0", "Rs. 5", "Rs. 10", "Rs. 15"], "answer": 2, "exp": "E[X] = (1/2) * 60 + (1/2) * (-40) = 30 - 20 = Rs. 10."}, {"section": "Current Affairs & GS", "q": "Q26. Consider the following statements regarding the Central Information Commission (CIC):\n1. It was constituted under the Right to Information Act, 2005 and consists of a Chief Information Commissioner and not more than ten Information Commissioners.\n2. Its jurisdiction extends over all Central Public Authorities.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct under Section 12 of the Right to Information Act, 2005."}, {"section": "Current Affairs & GS", "q": "Q27. Under which Article of the Constitution of India may the Governor reserve a Bill passed by the State Legislature for the consideration of the President?", "options": ["Article 199", "Article 200", "Article 207", "Article 213"], "answer": 1, "exp": "Article 200 empowers the Governor to assent, withhold assent, return a non-Money Bill for reconsideration, or reserve a Bill for the President's consideration (governed further by Article 201)."}, {"section": "Current Affairs & GS", "q": "Q28. Consider the following statements regarding the 'Ninth Schedule' of the Constitution of India:\n1. It was inserted by the First Constitutional Amendment Act, 1951 to protect agrarian reform and zamindari-abolition laws.\n2. In I.R. Coelho v. State of Tamil Nadu (2007), the Supreme Court held that laws placed in the Ninth Schedule on or after 24 April 1973 are open to judicial review if they violate the Basic Structure.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct; 24 April 1973 is the date of the Kesavananda Bharati judgment."}, {"section": "Current Affairs & GS", "q": "Q29. Which Article of the Constitution directs the State to promote international peace and security and foster respect for international law and treaty obligations?", "options": ["Article 48", "Article 49", "Article 50", "Article 51"], "answer": 3, "exp": "Article 51 is the concluding Directive Principle of State Policy (Part IV)."}, {"section": "Current Affairs & GS", "q": "Q30. Consider the following statements regarding the 'Privilege Motion' in Parliament:\n1. It can be moved by a member when a Minister or member is alleged to have breached parliamentary privileges or withheld/distorted facts before the House.\n2. It is restricted exclusively to the Lok Sabha and cannot be raised in the Rajya Sabha.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 0, "exp": "Statement 1 is correct. Statement 2 is incorrect: questions of privilege can be raised in both Houses of Parliament."}, {"section": "Current Affairs & GS", "q": "Q31. In monetary economics, what is 'high-powered money' (Reserve Money / M0)?", "options": ["Currency in circulation plus bankers' deposits with the Reserve Bank of India plus 'other' deposits with the RBI", "Total market capitalization of listed equities", "Outstanding external commercial borrowings of private firms", "Cumulative customs duty collected in a fiscal year"], "answer": 0, "exp": "M0 forms the monetary base on which commercial bank credit creation expands broad money (M3) via the money multiplier."}, {"section": "Current Affairs & GS", "q": "Q32. Consider the following statements regarding 'Liquidity Trap' in Keynesian macroeconomics:\n1. It occurs when nominal interest rates are near zero and households or banks prefer holding cash rather than purchasing bonds because bond prices are expected to fall.\n2. In a deep liquidity trap, conventional expansionary monetary policy loses traction in lowering interest rates further, raising the relative effectiveness of fiscal stimulus.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements accurately describe the liquidity trap mechanism."}, {"section": "Current Affairs & GS", "q": "Q33. What is 'transfer pricing' in international taxation?", "options": ["Pricing of cross-border transactions in goods, services, or intangibles between related entities within the same multinational enterprise group, regulated under the arm's-length principle", "Fee charged by automated teller machines for inter-bank cash withdrawals", "Freight surcharge levied on coastal shipping containers", "Stamp duty on residential lease renewals"], "answer": 0, "exp": "Arm's-length transfer pricing rules prevent artificial profit shifting from higher-tax to lower-tax jurisdictions."}, {"section": "Current Affairs & GS", "q": "Q34. What is 'Phillips Curve' trade-off analysis in short-run macroeconomics?", "options": ["An empirical inverse relationship between the rate of unemployment and the rate of nominal wage or price inflation when inflation expectations are anchored", "A direct identity equating tariff rates with rainfall totals", "A formula linking gold mine depth to bank reserve ratios", "A curve plotting port berth length against container weight"], "answer": 0, "exp": "In the long run, expectations-augmented Phillips curve models become vertical at the natural rate of unemployment (NAIRU)."}, {"section": "Current Affairs & GS", "q": "Q35. What is 'participatory note' (P-Note) in Indian capital markets?", "options": ["An offshore derivative instrument issued by SEBI-registered Foreign Portfolio Investors (FPIs) to overseas investors seeking exposure to Indian securities without direct registration", "A promissory note issued by village panchayats for irrigation tanks", "A bearer cheque restricted to agricultural mandis", "A retail savings certificate sold only at post offices"], "answer": 0, "exp": "SEBI requires strict KYC/AML compliance and beneficial-ownership reporting on offshore derivative instruments."}, {"section": "Current Affairs & GS", "q": "Q36. Consider the following statements regarding the 'Convention on International Trade in Endangered Species of Wild Fauna and Flora' (CITES):\n1. Appendix I lists species threatened with extinction, for which international commercial trade is generally prohibited except in exceptional circumstances.\n2. Appendix II lists species not necessarily now threatened with extinction, but whose trade must be controlled to avoid utilization incompatible with survival.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct under the 1973 Washington Convention (CITES)."}, {"section": "Current Affairs & GS", "q": "Q37. What is 'enhanced rock weathering' (ERW) among carbon dioxide removal (CDR) pathways?", "options": ["Spreading finely ground silicate minerals (such as basalt) on agricultural soils to accelerate natural chemical reactions that convert atmospheric CO2 into stable bicarbonates and carbonates", "Injecting liquid chlorine into limestone caves", "Burning crushed granite inside rotary cement kilns", "Dumping untreated mine tailings into coral lagoons"], "answer": 0, "exp": "ERW mimics geological silicate weathering on human timescales while often supplying micronutrients and buffering soil acidity."}, {"section": "Current Affairs & GS", "q": "Q38. Which national park in Chittoor and Annamayya districts of Andhra Pradesh lies in the Seshachalam hill ranges and is known for red sanders (Pterocarpus santalinus) and slender loris habitat?", "options": ["Sri Venkateswara National Park", "Silent Valley National Park", "Guindy National Park", "Eravikulam National Park"], "answer": 0, "exp": "Sri Venkateswara National Park forms the core of the Seshachalam Biosphere Reserve in the Eastern Ghats of Andhra Pradesh."}, {"section": "Current Affairs & GS", "q": "Q39. Consider the following statements regarding the 'National Green Tribunal' (NGT) of India:\n1. It was established in 2010 under the National Green Tribunal Act, 2010 for expeditious disposal of cases relating to environmental protection and conservation of forests.\n2. It is bound strictly by the technical procedure laid down in the Code of Civil Procedure, 1908 rather than principles of natural justice.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 0, "exp": "Statement 1 is correct. Statement 2 is incorrect: under Section 19 of the NGT Act, the Tribunal is guided by principles of natural justice rather than bound by CPC procedure."}, {"section": "Current Affairs & GS", "q": "Q40. What is 'ocean deoxygenation' driven by climate warming and coastal nutrient runoff?", "options": ["Declining dissolved oxygen concentrations in seawater caused by reduced gas solubility in warmer water, stronger thermal stratification limiting vertical mixing, and microbial respiration of algal blooms", "Excessive oxygen bubbles produced by deep-sea hydrothermal vents", "Freezing of equatorial surface waters during El Nino", "Rapid evaporation of the entire Pacific Ocean basin"], "answer": 0, "exp": "Expanding oxygen minimum zones (OMZs) compress habitable vertical ranges for pelagic fish and benthic fauna."}, {"section": "Current Affairs & GS", "q": "Q41. What is 'interferometry' as used by radio telescope arrays such as the Event Horizon Telescope (EHT) or India's Giant Metrewave Radio Telescope (GMRT)?", "options": ["Combining synchronized signals from multiple separated antennas to synthesize an effective angular resolution comparable to a single dish spanning the maximum baseline between them", "Painting optical mirrors black to block starlight", "Launching balloons to measure stratospheric wind speed", "Heating quartz crystals to generate X-rays"], "answer": 0, "exp": "Very-long-baseline interferometry (VLBI) enabled Earth-sized aperture synthesis to image black-hole event-horizon shadows."}, {"section": "Current Affairs & GS", "q": "Q42. What is 'sodium-ion battery' chemistry attracting attention for stationary grid storage and entry-level electric vehicles?", "options": ["A rechargeable battery that shuttles abundant sodium ions (Na+) between cathode and anode instead of lithium ions, eliminating reliance on lithium and cobalt", "A primary cell that burns metallic sodium in open air", "A gravity storage tower lifting concrete blocks", "A thermal boiler filled with pressurized steam"], "answer": 0, "exp": "Sodium-ion cells offer lower raw-material cost, strong cold-temperature performance, and safe zero-volt transportability."}, {"section": "Current Affairs & GS", "q": "Q43. In molecular genetics, what is 'RNA interference' (RNAi)?", "options": ["A conserved biological mechanism in which small double-stranded RNA molecules (such as siRNA or miRNA) guide sequence-specific degradation or translational repression of target messenger RNA", "Permanent replacement of mitochondrial chromosomes with bacterial plasmids", "Mechanical shearing of DNA inside kitchen blenders", "Coagulation of blood platelets at wound sites"], "answer": 0, "exp": "RNAi underpins both targeted gene-silencing therapeutics and pest-resistant crop protection traits."}, {"section": "Current Affairs & GS", "q": "Q44. What is 'confidential computing' in cloud infrastructure security?", "options": ["Protecting data while actively in use inside memory by executing workloads within hardware-based Trusted Execution Environments (TEEs / secure enclaves)", "Encrypting hard drives only after powering off servers", "Replacing fibre-optic links with coaxial cables", "Sharing administrator keys across public forums"], "answer": 0, "exp": "Confidential computing complements encryption at rest and encryption in transit by isolating runtime memory from host hypervisors."}, {"section": "Current Affairs & GS", "q": "Q45. In launch vehicle engineering, why do orbital rockets use multi-stage staging rather than a single tank structure?", "options": ["Jettisoning depleted propellant tanks and engines mid-ascent sheds dead structural mass, allowing subsequent stages to achieve orbital velocity (~7.8 km/s in LEO) under the Tsiolkovsky rocket equation", "Air resistance disappears only after three paint coats peel off", "Liquid oxygen freezes unless tanks are dropped over deserts", "Single-stage rockets cannot ignite at sea level"], "answer": 0, "exp": "Staging dramatically raises effective mass ratio and payload fraction to Low Earth Orbit and Geostationary Transfer Orbit."}, {"section": "Current Affairs & GS", "q": "Q46. Consider the following statements regarding the 'Mercosur' trade bloc:\n1. Its founding full members are Argentina, Brazil, Paraguay, and Uruguay.\n2. It is a regional customs union in South America.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct; India maintains a Preferential Trade Agreement (PTA) with Mercosur."}, {"section": "Current Affairs & GS", "q": "Q47. Which strait separates mainland Australia from the island state of Tasmania?", "options": ["Bass Strait", "Torres Strait", "Palk Strait", "Taiwan Strait"], "answer": 0, "exp": "Torres Strait lies to the north between Australia and Papua New Guinea, while Bass Strait separates mainland Australia from Tasmania to the south."}, {"section": "Current Affairs & GS", "q": "Q48. Consider the following statements regarding the 'International Labour Organization' (ILO):\n1. Founded in 1919 and headquartered in Geneva, it is the only tripartite UN agency bringing together governments, employers, and workers.\n2. Its core Fundamental Conventions include freedom of association, abolition of forced labour, elimination of child labour, non-discrimination, and a safe and healthy working environment.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct."}, {"section": "Current Affairs & GS", "q": "Q49. What is the 'Nuclear Suppliers Group' (NSG)?", "options": ["A group of nuclear supplier countries seeking to prevent nuclear proliferation by controlling exports of nuclear materials, equipment, and dual-use technology", "A commercial electricity pool operating hydro dams in the Alps", "A UN peacekeeping brigade stationed in Antarctica", "A maritime salvage guild in the North Sea"], "answer": 0, "exp": "Formed in 1974, the NSG operates by consensus among its participating governments."}, {"section": "Current Affairs & GS", "q": "Q50. Which city hosts the headquarters of the 'International Civil Aviation Organization' (ICAO)?", "options": ["Montreal, Canada", "Vienna, Austria", "Nairobi, Kenya", "Geneva, Switzerland"], "answer": 0, "exp": "Established under the 1944 Chicago Convention, ICAO is headquartered in Montreal."}];
+var timerInterval = null;
+var timeRemaining = 3000;
+var studentName = "";
+var finalScore = 0;
+var aptScore = 0;
+var caScore = 0;
+
+window.startExamNow = function() {
+  var nameEl = document.getElementById("studentName");
+  var errorMsg = document.getElementById("errorMsg");
+  var nameInput = nameEl ? nameEl.value.trim() : "";
+
+  if (!nameInput) {
+    if (errorMsg) errorMsg.classList.remove("hidden");
+    if (nameEl) {
+      nameEl.style.borderColor = "#e02424";
+      nameEl.focus();
+    }
+    alert("Please enter your full name first, then tap Start Test.");
+    return;
+  }
+
+  if (errorMsg) errorMsg.classList.add("hidden");
+  studentName = nameInput;
+  document.getElementById("displayStudentName").textContent = "Candidate: " + studentName;
+
+  var container = document.getElementById("questionsContainer");
+  container.innerHTML = "";
+  for (var i = 0; i < questions.length; i++) {
+    var item = questions[i];
+    var card = document.createElement("div");
+    card.className = "q-card";
+    var badgeClass = item.section === "Aptitude" ? "badge-apt" : "badge-ca";
+    var optionsHTML = "";
+    for (var j = 0; j < item.options.length; j++) {
+      optionsHTML += '<label class="option-label"><input type="radio" name="q_' + i + '" value="' + j + '" /><span>' + item.options[j] + '</span></label>';
+    }
+    card.innerHTML = '<span class="badge ' + badgeClass + '">' + item.section + '</span><div class="q-title">' + item.q + '</div><div>' + optionsHTML + '</div>';
+    container.appendChild(card);
+  }
+
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("examScreen").classList.remove("hidden");
+  window.scrollTo(0, 0);
+
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(function() {
+    timeRemaining--;
+    var mins = Math.floor(timeRemaining / 60);
+    var secs = timeRemaining % 60;
+    document.getElementById("timerDisplay").textContent = (mins < 10 ? "0" : "") + mins + ":" + (secs < 10 ? "0" : "") + secs;
+    if (timeRemaining <= 0) {
+      clearInterval(timerInterval);
+      alert("Time is up! Submitting your exam automatically.");
+      window.submitExamNow();
+    }
+  }, 1000);
+};
+
+window.submitExamNow = function() {
+  if (timerInterval) clearInterval(timerInterval);
+  finalScore = 0;
+  aptScore = 0;
+  caScore = 0;
+  var attempted = 0;
+  var wrong = 0;
+
+  var keysheetContainer = document.getElementById("keysheetContainer");
+  keysheetContainer.innerHTML = "";
+
+  for (var i = 0; i < questions.length; i++) {
+    var item = questions[i];
+    var selected = document.querySelector('input[name="q_' + i + '"]:checked');
+    var userVal = selected ? parseInt(selected.value, 10) : -1;
+    if (userVal !== -1) attempted++;
+
+    var isCorrect = userVal === item.answer;
+    if (isCorrect) {
+      finalScore++;
+      if (item.section === "Aptitude") aptScore++;
+      else caScore++;
+    } else if (userVal !== -1) {
+      wrong++;
+    }
+
+    var userText = userVal === -1 ? "Not Answered" : item.options[userVal];
+    var correctText = item.options[item.answer];
+
+    var reviewDiv = document.createElement("div");
+    reviewDiv.className = "review-item";
+    reviewDiv.innerHTML =
+      '<div style="font-weight: 600; margin-bottom: 6px; white-space: pre-line;">' + item.q + '</div>' +
+      '<div>Your Answer: <span class="' + (isCorrect ? 'correct-ans' : 'wrong-ans') + '">' + userText + '</span></div>' +
+      '<div>Correct Answer: <span class="correct-ans">' + correctText + '</span></div>' +
+      '<div class="explanation"><strong>Explanation:</strong> ' + item.exp + '</div>';
+    keysheetContainer.appendChild(reviewDiv);
+  }
+
+  var percentage = ((finalScore / questions.length) * 100).toFixed(1);
+  var unanswered = questions.length - attempted;
+
+  document.getElementById("scoreSummary").innerHTML =
+    '<p style="color:#111827; margin-bottom:6px; font-size:1.1rem;"><strong>Candidate:</strong> ' + studentName + '</p>' +
+    '<p style="color:#111827; margin-bottom:10px; font-size:1.15rem;"><strong>Total Score:</strong> ' + finalScore + ' / ' + questions.length + ' (' + percentage + '%)</p>' +
+    '<div class="score-grid">' +
+      '<div class="stat-card"><strong>Aptitude Score:</strong><br>' + aptScore + ' / 25</div>' +
+      '<div class="stat-card"><strong>Current Affairs &amp; GS:</strong><br>' + caScore + ' / 25</div>' +
+      '<div class="stat-card"><strong>Attempt Breakdown:</strong><br>Correct: ' + finalScore + ' | Wrong: ' + wrong + ' | Unanswered: ' + unanswered + '</div>' +
+    '</div>';
+
+  document.getElementById("examScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+  window.scrollTo(0, 0);
+};
+
+window.shareWhatsAppNow = function() {
+  var text = "*Day 26 Mock Test Result*\nCandidate: " + studentName + "\nTotal Score: " + finalScore + " / " + questions.length + "\nAptitude: " + aptScore + "/25 | Current Affairs & GS: " + caScore + "/25";
+  window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(text), "_blank");
+};
+</script>
+
+</body>
+</html>
