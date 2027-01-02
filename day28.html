@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 28 - Mensuration &amp; Geometry (Day 1 of 3) + Current Affairs &amp; GS Mock Test</title>
+  <style>
+    :root {
+      --primary: #1a56db;
+      --primary-dark: #1e429f;
+      --success: #0e9f6e;
+      --danger: #e02424;
+      --whatsapp: #25D366;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --badge-apt: #e0e7ff;
+      --badge-apt-text: #1e40af;
+      --badge-ca: #dcfce7;
+      --badge-ca-text: #166534;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 16px;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      padding: 24px;
+    }
+    h1 { font-size: 1.55rem; color: var(--primary-dark); margin-bottom: 8px; }
+    h2 { font-size: 1.25rem; margin-bottom: 12px; color: var(--text); }
+    p { margin-bottom: 12px; color: var(--muted); }
+    .hidden { display: none !important; }
+    .input-group { margin: 16px 0; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      touch-action: manipulation;
+      margin: 6px 6px 6px 0;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-whatsapp { background: var(--whatsapp); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    .exam-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--bg);
+      position: sticky;
+      top: 0;
+      background: var(--card);
+      z-index: 10;
+    }
+    .timer {
+      font-weight: 700;
+      color: var(--danger);
+      background: #fee2e2;
+      padding: 6px 14px;
+      border-radius: 6px;
+    }
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 18px;
+      background: #fff;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .badge-apt { background: var(--badge-apt); color: var(--badge-apt-text); }
+    .badge-ca { background: var(--badge-ca); color: var(--badge-ca-text); }
+    .q-title { font-weight: 600; margin-bottom: 14px; color: var(--text); white-space: pre-line; }
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .option-label input { margin-right: 10px; margin-top: 4px; transform: scale(1.15); }
+    .score-box {
+      background: #eff6ff;
+      border-left: 5px solid var(--primary);
+      padding: 18px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .stat-card {
+      background: #fff;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #dbeafe;
+    }
+    .review-item {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+      page-break-inside: avoid;
+    }
+    .correct-ans { color: var(--success); font-weight: 600; }
+    .wrong-ans { color: var(--danger); font-weight: 600; }
+    .explanation {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border-left: 3px solid #64748b;
+      font-size: 0.92rem;
+      color: #334155;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { box-shadow: none; max-width: 100%; padding: 10px; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div id="startScreen">
+    <h1>Day 28: UPSC &amp; Group 1/2 Standard Mock Test</h1>
+    <p><strong>Syllabus:</strong> Mensuration &amp; Geometry (Day 1 of 3) + Current Affairs &amp; GS (Polity, Economy, Environment, Science &amp; International Relations)</p>
+    <ul style="margin-left: 20px; margin-bottom: 16px; color: #374151;">
+      <li>Total Questions: <strong id="totalQCount">50</strong> (25 Quantitative Aptitude + 25 Current Affairs &amp; GS)</li>
+      <li>Duration: <strong>50 Minutes</strong></li>
+      <li>Marking Scheme: <strong>+1 mark</strong> for each correct answer (No negative marking).</li>
+    </ul>
+
+    <div class="input-group">
+      <label for="studentName">Enter Candidate Full Name *</label>
+      <input type="text" id="studentName" placeholder="e.g., Manikanta" />
+    </div>
+
+    <button type="button" id="startBtn" class="btn btn-primary" onclick="window.startExamNow()">Start Test</button>
+    <p id="errorMsg" style="color: #e02424; font-weight: 600; font-size: 0.95rem; margin-top: 10px;" class="hidden">Please enter your full name in the box above to start the exam.</p>
+  </div>
+
+  <div id="examScreen" class="hidden">
+    <div class="exam-header">
+      <div>
+        <strong id="displayStudentName">Candidate</strong>
+        <div style="font-size: 0.85rem; color: var(--muted);">Day 28 Mock Module (50 Questions)</div>
+      </div>
+      <div class="timer" id="timerDisplay">50:00</div>
+    </div>
+
+    <div id="questionsContainer"></div>
+
+    <button type="button" id="submitBtn" class="btn btn-success" onclick="window.submitExamNow()">Submit Exam</button>
+  </div>
+
+  <div id="resultScreen" class="hidden">
+    <h1>Day 28 Exam Result &amp; Detailed Keysheet</h1>
+    <div class="score-box" id="scoreSummary"></div>
+
+    <div class="no-print" style="margin-bottom: 20px;">
+      <button type="button" class="btn btn-primary" onclick="window.print()">Download / Save Keysheet PDF</button>
+      <button type="button" class="btn btn-whatsapp" onclick="window.shareWhatsAppNow()">Send Marks on WhatsApp</button>
+      <button type="button" class="btn btn-outline" onclick="window.location.reload()">Retake Test</button>
+    </div>
+
+    <h2>Detailed Answer Keysheet &amp; Explanations</h2>
+    <div id="keysheetContainer"></div>
+  </div>
+</div>
+
+<script>
+var questions = [{"section": "Aptitude", "q": "Q1. A solid metallic sphere of radius 6 cm is melted and recast into smaller solid spherical balls, each of radius 1.5 cm. Assuming zero wastage, how many smaller balls are formed?", "options": ["32", "48", "64", "96"], "answer": 2, "exp": "Number of spheres = (R / r)^3 = (6 / 1.5)^3 = 4^3 = 64."}, {"section": "Aptitude", "q": "Q2. A right circular cylinder and a right circular cone stand on equal base radii and have equal heights. If the volume of the cylinder is 270 cm^3, what is the volume of the cone?", "options": ["60 cm^3", "90 cm^3", "135 cm^3", "180 cm^3"], "answer": 1, "exp": "For equal base radius r and height h, V_cone = (1/3) * V_cylinder = 270 / 3 = 90 cm^3."}, {"section": "Aptitude", "q": "Q3. What is the length of the longest straight rod that can fit inside a closed rectangular room measuring 12 m x 9 m x 8 m?", "options": ["15 m", "16 m", "17 m", "19 m"], "answer": 2, "exp": "Space diagonal d = sqrt(12^2 + 9^2 + 8^2) = sqrt(144 + 81 + 64) = sqrt(289) = 17 m."}, {"section": "Aptitude", "q": "Q4. A circular park of radius 14 m is surrounded externally by a uniform walking track of width 7 m. Using pi = 22/7, what is the area of the walking track?", "options": ["616 m^2", "693 m^2", "770 m^2", "847 m^2"], "answer": 2, "exp": "Outer radius R = 14 + 7 = 21 m, inner radius r = 14 m. Track area = pi * (R^2 - r^2) = (22/7) * (441 - 196) = (22/7) * 245 = 22 * 35 = 770 m^2."}, {"section": "Aptitude", "q": "Q5. If the total surface area of a solid cube is 294 cm^2, what is its volume?", "options": ["216 cm^3", "294 cm^3", "343 cm^3", "512 cm^3"], "answer": 2, "exp": "6a^2 = 294 => a^2 = 49 => a = 7 cm. Volume = a^3 = 7^3 = 343 cm^3."}, {"section": "Aptitude", "q": "Q6. A conical canvas tent has a base radius of 7 m and a vertical height of 24 m. Using pi = 22/7, what area of canvas is required to build its curved wall?", "options": ["528 m^2", "550 m^2", "572 m^2", "616 m^2"], "answer": 1, "exp": "Slant height l = sqrt(7^2 + 24^2) = sqrt(625) = 25 m. Curved surface area = pi * r * l = (22/7) * 7 * 25 = 550 m^2."}, {"section": "Aptitude", "q": "Q7. The parallel sides of a trapezium measure 18 cm and 30 cm, and the perpendicular distance between them is 12 cm. What is the area of the trapezium?", "options": ["240 cm^2", "264 cm^2", "288 cm^2", "312 cm^2"], "answer": 2, "exp": "Area = (1/2) * (a + b) * h = (1/2) * (18 + 30) * 12 = 24 * 12 = 288 cm^2."}, {"section": "Aptitude", "q": "Q8. The diagonals of a rhombus measure 16 cm and 30 cm. What is the perimeter of the rhombus?", "options": ["60 cm", "64 cm", "68 cm", "72 cm"], "answer": 2, "exp": "Half-diagonals are 8 cm and 15 cm and intersect at right angles. Side s = sqrt(8^2 + 15^2) = sqrt(289) = 17 cm. Perimeter = 4 * 17 = 68 cm."}, {"section": "Aptitude", "q": "Q9. A sector of a circle of radius 21 cm subtends a central angle of 60 degrees. Using pi = 22/7, what is the area of this sector?", "options": ["154 cm^2", "198 cm^2", "231 cm^2", "264 cm^2"], "answer": 2, "exp": "Area = (theta / 360) * pi * r^2 = (60 / 360) * (22/7) * 441 = (1/6) * 22 * 63 = 231 cm^2."}, {"section": "Aptitude", "q": "Q10. A hollow cylindrical iron pipe is 21 cm long, with an external radius of 5 cm and an internal radius of 3 cm. Taking pi = 22/7, what is the volume of iron in the pipe?", "options": ["924 cm^3", "1,056 cm^3", "1,120 cm^3", "1,232 cm^3"], "answer": 1, "exp": "Volume = pi * (R^2 - r^2) * h = (22/7) * (25 - 9) * 21 = 22 * 16 * 3 = 1,056 cm^3."}, {"section": "Aptitude", "q": "Q11. A solid hemisphere has a radius of 7 cm. Taking pi = 22/7, what is its total surface area (curved surface plus flat circular base)?", "options": ["308 cm^2", "412 cm^2", "462 cm^2", "616 cm^2"], "answer": 2, "exp": "Total surface area of a solid hemisphere = 3 * pi * r^2 = 3 * (22/7) * 49 = 3 * 154 = 462 cm^2."}, {"section": "Aptitude", "q": "Q12. A bucket shaped like a frustum of a right circular cone has height 15 cm and circular end radii 14 cm and 7 cm. Using pi = 22/7, what is its capacity?", "options": ["4,850 cm^3", "5,120 cm^3", "5,390 cm^3", "5,640 cm^3"], "answer": 2, "exp": "V = (1/3) * pi * h * (R^2 + r^2 + R*r) = (1/3) * (22/7) * 15 * (196 + 49 + 98) = (110/7) * 343 = 110 * 49 = 5,390 cm^3."}, {"section": "Aptitude", "q": "Q13. What is the ratio of the area of the circumcircle to the area of the incircle of an equilateral triangle?", "options": ["2 : 1", "3 : 1", "4 : 1", "9 : 4"], "answer": 2, "exp": "In an equilateral triangle of side a, circumradius R = a / sqrt(3) and inradius r = a / (2*sqrt(3)), so R / r = 2. Area ratio = (R / r)^2 = 4 : 1."}, {"section": "Aptitude", "q": "Q14. A wire bent into the shape of a square encloses an area of 484 cm^2. If the same wire is rebent into a circle (using pi = 22/7), what area will the circle enclose?", "options": ["528 cm^2", "572 cm^2", "616 cm^2", "660 cm^2"], "answer": 2, "exp": "Square side = sqrt(484) = 22 cm, so wire length = 4 * 22 = 88 cm. Circle circumference 2*(22/7)*r = 88 => r = 14 cm. Area = (22/7) * 196 = 616 cm^2."}, {"section": "Aptitude", "q": "Q15. The perimeter of a right-angled triangle is 60 cm and its hypotenuse is 26 cm. What is the area of the triangle?", "options": ["108 cm^2", "120 cm^2", "130 cm^2", "156 cm^2"], "answer": 1, "exp": "Let legs be a and b: a + b = 60 - 26 = 34 and a^2 + b^2 = 26^2 = 676. Then 2ab = (a + b)^2 - (a^2 + b^2) = 1,156 - 676 = 480, so Area = (1/2)ab = 120 cm^2."}, {"section": "Aptitude", "q": "Q16. Three solid metal cubes of edges 3 cm, 4 cm, and 5 cm are melted together and recast into a single solid cube. What is the edge length of the new cube?", "options": ["5.5 cm", "6 cm", "6.5 cm", "7 cm"], "answer": 1, "exp": "Combined volume = 3^3 + 4^3 + 5^3 = 27 + 64 + 125 = 216 cm^3. Edge = 216^(1/3) = 6 cm."}, {"section": "Aptitude", "q": "Q17. A rectangular water tank 14 m long and 11 m wide receives water from a cylindrical pipe of radius 7 cm (0.07 m) at a steady flow speed of 5 m/s. Using pi = 22/7, how many minutes will it take for the water level in the tank to rise by 21 cm (0.21 m)?", "options": ["5 min", "6 min", "7 min", "8 min"], "answer": 2, "exp": "Required volume = 14 * 11 * 0.21 = 32.34 m^3. Pipe cross-section = (22/7) * 0.07 * 0.07 = 0.0154 m^2. Flow rate = 0.0154 * 5 = 0.077 m^3/s. Time = 32.34 / 0.077 = 420 s = 7 minutes."}, {"section": "Aptitude", "q": "Q18. Two regular polygons have sides in the ratio 1 : 2, and their interior angles are in the ratio 3 : 4. How many sides does the first polygon have?", "options": ["4", "5", "6", "8"], "answer": 1, "exp": "Let sides be n and 2n. Interior angle ratio: [(n - 2)/n] / [(2n - 2)/(2n)] = (n - 2) / (n - 1) = 3 / 4 => 4n - 8 = 3n - 3 => n = 5."}, {"section": "Aptitude", "q": "Q19. A solid right circular cylinder of base radius 7 cm and height 10 cm has a conical cavity of the same radius and height scooped out from one end. Using pi = 22/7, what is the volume of the remaining solid?", "options": ["920 cm^3", "1,026.67 cm^3", "1,120 cm^3", "1,232 cm^3"], "answer": 1, "exp": "Remaining volume = (2/3) * pi * r^2 * h = (2/3) * (22/7) * 49 * 10 = 3,080 / 3 = 1,026.67 cm^3."}, {"section": "Aptitude", "q": "Q20. If the base radius of a right circular cylinder is increased by 20% and its height is decreased by 25%, what is the net percentage change in its volume?", "options": ["4% increase", "8% increase", "5% decrease", "10% decrease"], "answer": 1, "exp": "Volume factor = (1.20)^2 * 0.75 = 1.44 * 0.75 = 1.08, which is an 8% increase."}, {"section": "Aptitude", "q": "Q21. A chord of length 24 cm lies inside a circle of radius 13 cm. What is the perpendicular distance from the centre of the circle to the chord?", "options": ["4 cm", "5 cm", "6 cm", "7 cm"], "answer": 1, "exp": "The perpendicular from the centre bisects the chord into 12 cm halves. Distance = sqrt(13^2 - 12^2) = sqrt(25) = 5 cm."}, {"section": "Aptitude", "q": "Q22. A right prism has a triangular base with sides 5 cm, 12 cm, and 13 cm, and a height of 10 cm. What is its total surface area?", "options": ["330 cm^2", "360 cm^2", "390 cm^2", "420 cm^2"], "answer": 1, "exp": "Since 5^2 + 12^2 = 13^2, base area = (1/2) * 5 * 12 = 30 cm^2 and perimeter = 30 cm. TSA = 2 * 30 + 30 * 10 = 60 + 300 = 360 cm^2."}, {"section": "Aptitude", "q": "Q23. A regular square pyramid has a base edge of 12 cm and a vertical height of 8 cm. What is its total surface area?", "options": ["336 cm^2", "360 cm^2", "384 cm^2", "408 cm^2"], "answer": 2, "exp": "Apothem of base = 12 / 2 = 6 cm. Slant height of each triangular face = sqrt(8^2 + 6^2) = 10 cm. TSA = 12^2 + 4 * (1/2 * 12 * 10) = 144 + 240 = 384 cm^2."}, {"section": "Aptitude", "q": "Q24. Four identical coins of radius 7 cm are placed flat on a table so that each coin touches two adjacent coins, forming a closed ring around a central gap. Using pi = 22/7, what is the area of the enclosed central gap?", "options": ["36 cm^2", "42 cm^2", "49 cm^2", "56 cm^2"], "answer": 1, "exp": "Centres form a square of side 2r = 14 cm (area = 196 cm^2). Four quarter-circles inside equal one full circle of radius 7 cm (area = 154 cm^2). Gap = 196 - 154 = 42 cm^2."}, {"section": "Aptitude", "q": "Q25. What is the ratio of the curved surface area of a sphere of radius r to the curved surface area of a right circular cylinder that tightly circumscribes it (base radius r and height 2r)?", "options": ["1 : 2", "2 : 3", "1 : 1", "4 : 3"], "answer": 2, "exp": "Sphere surface area = 4*pi*r^2. Circumscribing cylinder CSA = 2*pi*r*(2r) = 4*pi*r^2. Ratio = 1 : 1 (Archimedes' theorem)."}, {"section": "Current Affairs & GS", "q": "Q26. Consider the following statements regarding the 'Lokpal' under the Lokpal and Lokayuktas Act, 2013:\n1. The Lokpal consists of a Chairperson and up to eight members, of whom fifty percent must be Judicial Members.\n2. Not less than fifty percent of the members must belong to Scheduled Castes, Scheduled Tribes, Other Backward Classes, Minorities, and women.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements reflect Section 3(2) of the Lokpal and Lokayuktas Act, 2013."}, {"section": "Current Affairs & GS", "q": "Q27. Under which Article of the Constitution of India are the salaries, allowances, and pensions of the Judges of the Supreme Court charged upon the Consolidated Fund of India?", "options": ["Article 112(3)(d)", "Article 124(2)", "Article 131", "Article 142"], "answer": 0, "exp": "Article 112(3)(d) lists the salaries, allowances, and pensions of Supreme Court Judges as charged expenditure (non-votable by Parliament) to safeguard judicial independence."}, {"section": "Current Affairs & GS", "q": "Q28. Consider the following statements regarding the 'Calling Attention Motion' in Indian parliamentary procedure:\n1. It is an Indian innovation in parliamentary procedure introduced in 1954 to draw a Minister's attention to a matter of urgent public importance.\n2. Unlike an Adjournment Motion, it does not involve any element of censure against the Government.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct; Calling Attention is mentioned in the Rules of Procedure and Conduct of Business."}, {"section": "Current Affairs & GS", "q": "Q29. Which Article of the Constitution of India establishes the freedom of trade, commerce, and intercourse throughout the territory of India?", "options": ["Article 298", "Article 301", "Article 309", "Article 311"], "answer": 1, "exp": "Article 301 (Part XIII) declares that trade, commerce, and intercourse throughout the territory of India shall be free, subject to Articles 302 to 305."}, {"section": "Current Affairs & GS", "q": "Q30. Consider the following statements regarding 'Tribunals' under Part XIV-A of the Constitution of India:\n1. Articles 323A and 323B were added by the 42nd Constitutional Amendment Act, 1976.\n2. In L. Chandra Kumar v. Union of India (1997), the Supreme Court held that decisions of Tribunals remain subject to judicial review by Division Benches of the respective High Courts under Articles 226/227.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct; judicial review was reaffirmed as part of the Basic Structure."}, {"section": "Current Affairs & GS", "q": "Q31. In central bank liquidity management, what is the 'Market Stabilisation Scheme' (MSS) introduced in India in 2004?", "options": ["Issuing special Treasury Bills and dated government securities whose proceeds are impounded in a separate RBI account to sterilize persistent excess liquidity from large foreign-exchange inflows", "Subsidizing retail petrol prices during elections", "Granting unsecured overdrafts to municipal corporations", "Fixing minimum wages for port stevedores"], "answer": 0, "exp": "MSS securities absorb durable surplus liquidity without funding regular fiscal expenditure."}, {"section": "Current Affairs & GS", "q": "Q32. Consider the following statements regarding the 'J-Curve effect' in international trade:\n1. Immediately after a currency depreciation, a country's trade balance may initially worsen because import prices rise faster than export and import volumes adjust.\n2. Over time, as quantities respond and the Marshall-Lerner condition holds, net exports improve and trace a J-shaped trajectory.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements accurately describe the short-run price effect versus medium-run volume effect."}, {"section": "Current Affairs & GS", "q": "Q33. What is 'thin capitalization' addressed by interest-limitation rules (such as Section 94B of India's Income-tax Act)?", "options": ["Financing a subsidiary heavily with related-party debt rather than equity so that tax-deductible interest payments erode the domestic taxable base", "Operating rural bank branches with fewer than three counters", "Printing currency notes on thinner cotton paper", "Listing shares with low daily trading volume"], "answer": 0, "exp": "Interest-deduction caps follow OECD BEPS Action 4 recommendations."}, {"section": "Current Affairs & GS", "q": "Q34. What does the 'Engel Curve' illustrate in microeconomics?", "options": ["How household expenditure on a particular good varies with household income, holding prices constant (showing food's budget share falling as income rises)", "How bond yields shift with central bank vault depth", "How tariff collections respond to port crane speed", "How exchange rates track gold discoveries"], "answer": 0, "exp": "Engel's Law states that as household income rises, the proportion spent on food declines even if absolute food spending rises."}, {"section": "Current Affairs & GS", "q": "Q35. What is an 'Infrastructure Investment Trust' (InvIT) regulated by SEBI in India?", "options": ["A collective investment trust enabling direct pooling of capital into revenue-generating infrastructure assets (such as highways, transmission lines, and pipelines) with mandatory cash-flow distribution rules", "A short-term crop insurance pool for dryland farmers", "A non-convertible deposit scheme run only by district treasuries", "A customs bond warehouse for rough diamonds"], "answer": 0, "exp": "InvITs recycle operational infrastructure capital into greenfield construction."}, {"section": "Current Affairs & GS", "q": "Q36. Consider the following statements regarding the 'Espoo Convention':\n1. It is a UNECE treaty requiring Parties to assess the environmental impact of certain activities at an early stage of planning.\n2. It specifically establishes obligations to notify and consult neighbouring states on major projects likely to cause significant adverse transboundary environmental impact.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct; the Kiev Protocol on Strategic Environmental Assessment supplements it."}, {"section": "Current Affairs & GS", "q": "Q37. What is 'agrivoltaics' (dual-use solar agriculture)?", "options": ["Co-locating elevated or spaced solar photovoltaic panels above active cropland or grazing pastures so electricity generation and shaded crop production share the same land parcel", "Burning dried crop stubble inside coal boilers", "Replacing drip irrigation pipes with copper busbars", "Spraying liquid silicon on paddy leaves"], "answer": 0, "exp": "Partial shading can lower soil evaporation and heat stress for shade-tolerant crops while panel transpiration cooling boosts PV efficiency."}, {"section": "Current Affairs & GS", "q": "Q38. Which wildlife sanctuary in the Eastern Ghats of Andhra Pradesh (spanning parts of Eluru and Alluri Sitharama Raju districts) is noted for semi-evergreen hill forests and lies near the Godavari gorge?", "options": ["Papikonda National Park and Wildlife Sanctuary", "Dachigam National Park", "Khangchendzonga National Park", "Desert National Park"], "answer": 0, "exp": "Papikonda lies along the Godavari basin in the Eastern Ghats of Andhra Pradesh."}, {"section": "Current Affairs & GS", "q": "Q39. Consider the following statements regarding 'Compensatory Afforestation Fund Management and Planning Authority' (CAMPA) under the 2016 Act:\n1. It establishes both a National Compensatory Afforestation Fund under the Public Account of India and State Compensatory Afforestation Funds under the Public Accounts of the States.\n2. Funds collected when forest land is diverted for non-forest use are split 90% to the concerned State Fund and 10% to the National Fund.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct under the Compensatory Afforestation Fund Act, 2016."}, {"section": "Current Affairs & GS", "q": "Q40. What is 'thermal expansion of seawater' (thermosteric sea-level rise)?", "options": ["Increase in ocean water volume as seawater absorbs excess heat from the atmosphere and warms, accounting for a major share of observed global mean sea-level rise alongside land-ice melt", "Expansion of river deltas solely from monsoon silt", "Boiling of surface water along the Equator", "Tidal bulges caused solely by Jupiter's gravity"], "answer": 0, "exp": "Warmer water is less dense and occupies greater volume even without adding mass from glaciers and ice sheets."}, {"section": "Current Affairs & GS", "q": "Q41. What is 'gravitational wave interferometry' used by observatories such as LIGO and LIGO-India?", "options": ["Measuring picometre-scale differential changes in the arm lengths of perpendicular laser interferometers induced by passing ripples in spacetime curvature", "Counting sunspots using cardboard pinhole boxes", "Measuring barometric pressure inside deep coal shafts", "Detecting radio echoes off commercial aircraft"], "answer": 0, "exp": "LIGO-India is planned at Aundha in Hingoli district, Maharashtra, expanding the global detector network's sky localization."}, {"section": "Current Affairs & GS", "q": "Q42. What is a 'solid oxide fuel cell' (SOFC)?", "options": ["A high-temperature electrochemical device using a dense ceramic oxide electrolyte to convert hydrogen, biogas, or natural gas directly into electricity with high efficiency and usable waste heat", "A lead-acid starter battery filled with sulphuric acid", "A flywheel spinning inside a wooden crate", "A solar water heater with painted tin tubes"], "answer": 0, "exp": "Operating around 600\u20131,000 C allows internal reforming and combined heat and power (CHP) operation."}, {"section": "Current Affairs & GS", "q": "Q43. What is 'base editing' in precision genome engineering?", "options": ["Using a catalytically impaired Cas enzyme fused to a deaminase domain to chemically convert one DNA base pair directly into another (such as C-G to T-A or A-T to G-C) without making double-strand breaks", "Cutting chromosomes randomly with ultrasound waves", "Boiling bacterial cultures to fuse cell walls", "Inserting whole yeast chromosomes into pollen"], "answer": 0, "exp": "Cytosine base editors (CBEs) and adenine base editors (ABEs) address single-nucleotide point mutations cleanly."}, {"section": "Current Affairs & GS", "q": "Q44. What is 'federated learning' in privacy-preserving machine learning?", "options": ["Training a shared statistical model collaboratively across decentralized devices or institutions that compute local gradient updates without transferring raw private datasets to a central server", "Publishing raw hospital records on open websites", "Disabling password checks on database clusters", "Storing model weights solely on floppy disks"], "answer": 0, "exp": "Federated learning is widely combined with differential privacy and secure aggregation in healthcare and banking."}, {"section": "Current Affairs & GS", "q": "Q45. What is a 'Hohmann transfer orbit' in interplanetary and orbital astrodynamics?", "options": ["A two-impulse elliptical transfer trajectory tangent to both an initial coplanar circular orbit and a target coplanar circular orbit, generally minimizing propellant delta-v", "A straight-line vertical climb at constant speed", "A spiral dive straight into the Sun's photosphere", "A polar orbit hovering over one latitude"], "answer": 0, "exp": "One burn enters the transfer ellipse and a second burn at the opposite apse circularizes into the target orbit."}, {"section": "Current Affairs & GS", "q": "Q46. Consider the following statements regarding the 'Pacific Alliance' (Alianza del Pacifico):\n1. Its four founding member states are Chile, Colombia, Mexico, and Peru.\n2. It is a Latin American trade initiative oriented toward deep integration and Asia-Pacific commerce.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct; it was launched in 2011."}, {"section": "Current Affairs & GS", "q": "Q47. Which strait separates the island of Java from the island of Sumatra in Indonesia and links the Java Sea to the Indian Ocean?", "options": ["Sunda Strait", "Lombok Strait", "Makassar Strait", "Bering Strait"], "answer": 0, "exp": "Sunda Strait lies between Java and Sumatra and contains the Krakatoa volcanic island group."}, {"section": "Current Affairs & GS", "q": "Q48. Consider the following statements regarding the 'International Telecommunication Union' (ITU):\n1. Headquartered in Geneva, it is the UN specialized agency responsible for information and communication technologies.\n2. It coordinates global allocation of radio-frequency spectrum and satellite orbital slots.\n\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": 2, "exp": "Both statements are correct; ITU traces its origins to the 1865 International Telegraph Union."}, {"section": "Current Affairs & GS", "q": "Q49. What is the 'Hague Code of Conduct against Ballistic Missile Proliferation' (HCOC)?", "options": ["A voluntary, politically binding transparency instrument calling for restraint in ballistic missile development and pre-launch notifications of ballistic missile and space-launch vehicle launches", "A fishing treaty covering the North Sea herring stock", "A railway gauge agreement among Alpine republics", "A copyright convention for sheet music"], "answer": 0, "exp": "Launched in 2002, HCOC complements the MTCR through confidence-building measures; India joined HCOC in 2016."}, {"section": "Current Affairs & GS", "q": "Q50. Which city hosts the headquarters of the 'Universal Postal Union' (UPU)?", "options": ["Bern, Switzerland", "Vienna, Austria", "Brussels, Belgium", "Madrid, Spain"], "answer": 0, "exp": "Established by the 1874 Treaty of Bern, the Universal Postal Union is headquartered in Bern, Switzerland."}];
+var timerInterval = null;
+var timeRemaining = 3000;
+var studentName = "";
+var finalScore = 0;
+var aptScore = 0;
+var caScore = 0;
+
+window.startExamNow = function() {
+  var nameEl = document.getElementById("studentName");
+  var errorMsg = document.getElementById("errorMsg");
+  var nameInput = nameEl ? nameEl.value.trim() : "";
+
+  if (!nameInput) {
+    if (errorMsg) errorMsg.classList.remove("hidden");
+    if (nameEl) {
+      nameEl.style.borderColor = "#e02424";
+      nameEl.focus();
+    }
+    alert("Please enter your full name first, then tap Start Test.");
+    return;
+  }
+
+  if (errorMsg) errorMsg.classList.add("hidden");
+  studentName = nameInput;
+  document.getElementById("displayStudentName").textContent = "Candidate: " + studentName;
+
+  var container = document.getElementById("questionsContainer");
+  container.innerHTML = "";
+  for (var i = 0; i < questions.length; i++) {
+    var item = questions[i];
+    var card = document.createElement("div");
+    card.className = "q-card";
+    var badgeClass = item.section === "Aptitude" ? "badge-apt" : "badge-ca";
+    var optionsHTML = "";
+    for (var j = 0; j < item.options.length; j++) {
+      optionsHTML += '<label class="option-label"><input type="radio" name="q_' + i + '" value="' + j + '" /><span>' + item.options[j] + '</span></label>';
+    }
+    card.innerHTML = '<span class="badge ' + badgeClass + '">' + item.section + '</span><div class="q-title">' + item.q + '</div><div>' + optionsHTML + '</div>';
+    container.appendChild(card);
+  }
+
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("examScreen").classList.remove("hidden");
+  window.scrollTo(0, 0);
+
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(function() {
+    timeRemaining--;
+    var mins = Math.floor(timeRemaining / 60);
+    var secs = timeRemaining % 60;
+    document.getElementById("timerDisplay").textContent = (mins < 10 ? "0" : "") + mins + ":" + (secs < 10 ? "0" : "") + secs;
+    if (timeRemaining <= 0) {
+      clearInterval(timerInterval);
+      alert("Time is up! Submitting your exam automatically.");
+      window.submitExamNow();
+    }
+  }, 1000);
+};
+
+window.submitExamNow = function() {
+  if (timerInterval) clearInterval(timerInterval);
+  finalScore = 0;
+  aptScore = 0;
+  caScore = 0;
+  var attempted = 0;
+  var wrong = 0;
+
+  var keysheetContainer = document.getElementById("keysheetContainer");
+  keysheetContainer.innerHTML = "";
+
+  for (var i = 0; i < questions.length; i++) {
+    var item = questions[i];
+    var selected = document.querySelector('input[name="q_' + i + '"]:checked');
+    var userVal = selected ? parseInt(selected.value, 10) : -1;
+    if (userVal !== -1) attempted++;
+
+    var isCorrect = userVal === item.answer;
+    if (isCorrect) {
+      finalScore++;
+      if (item.section === "Aptitude") aptScore++;
+      else caScore++;
+    } else if (userVal !== -1) {
+      wrong++;
+    }
+
+    var userText = userVal === -1 ? "Not Answered" : item.options[userVal];
+    var correctText = item.options[item.answer];
+
+    var reviewDiv = document.createElement("div");
+    reviewDiv.className = "review-item";
+    reviewDiv.innerHTML =
+      '<div style="font-weight: 600; margin-bottom: 6px; white-space: pre-line;">' + item.q + '</div>' +
+      '<div>Your Answer: <span class="' + (isCorrect ? 'correct-ans' : 'wrong-ans') + '">' + userText + '</span></div>' +
+      '<div>Correct Answer: <span class="correct-ans">' + correctText + '</span></div>' +
+      '<div class="explanation"><strong>Explanation:</strong> ' + item.exp + '</div>';
+    keysheetContainer.appendChild(reviewDiv);
+  }
+
+  var percentage = ((finalScore / questions.length) * 100).toFixed(1);
+  var unanswered = questions.length - attempted;
+
+  document.getElementById("scoreSummary").innerHTML =
+    '<p style="color:#111827; margin-bottom:6px; font-size:1.1rem;"><strong>Candidate:</strong> ' + studentName + '</p>' +
+    '<p style="color:#111827; margin-bottom:10px; font-size:1.15rem;"><strong>Total Score:</strong> ' + finalScore + ' / ' + questions.length + ' (' + percentage + '%)</p>' +
+    '<div class="score-grid">' +
+      '<div class="stat-card"><strong>Aptitude Score:</strong><br>' + aptScore + ' / 25</div>' +
+      '<div class="stat-card"><strong>Current Affairs &amp; GS:</strong><br>' + caScore + ' / 25</div>' +
+      '<div class="stat-card"><strong>Attempt Breakdown:</strong><br>Correct: ' + finalScore + ' | Wrong: ' + wrong + ' | Unanswered: ' + unanswered + '</div>' +
+    '</div>';
+
+  document.getElementById("examScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+  window.scrollTo(0, 0);
+};
+
+window.shareWhatsAppNow = function() {
+  var text = "*Day 28 Mock Test Result*\nCandidate: " + studentName + "\nTotal Score: " + finalScore + " / " + questions.length + "\nAptitude: " + aptScore + "/25 | Current Affairs & GS: " + caScore + "/25";
+  window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(text), "_blank");
+};
+</script>
+
+</body>
+</html>
